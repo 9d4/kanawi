@@ -1,0 +1,15 @@
+import type { BankEntry } from '../core/source';
+import type { HistoryStore } from '../store/history';
+import type { SettingsStore } from '../store/settings';
+
+/** Everything pages need from the app, passed explicitly instead of via globals. */
+export interface AppContext {
+  settings: SettingsStore;
+  history: HistoryStore;
+  bank: readonly BankEntry[];
+  navigate(path: '/' | '/stats' | '/settings' | '/about'): void;
+  openPalette(): void;
+  isPaletteOpen(): boolean;
+  /** Set by the test page while it is mounted. */
+  restartTest: (() => void) | null;
+}

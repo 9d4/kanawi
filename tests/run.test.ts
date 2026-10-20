@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+import { Run } from '../src/core/run';
+import { computeStats } from '../src/core/stats';
+import type { Limit, OnMistake, Sentence } from '../src/core/types';
+
+function makeRun(texts: string[], limit: Limit = { type: 'count', amount: texts.length }, mode: OnMistake = 'continue') {
+  let i = 0;
+  return new Run(() => ({ text: texts[i++ % texts.length] }) as Sentence, limit, mode);
+}
+
+function type(run: Run, keys: string, startAt = 0, step = 100): number {
+  let t = startAt;
+  for (const k of keys) run.press(k, (t += step));
+  return t;
+}
+
+describe('Run', () => {
+  it('finishes a count run after the last sentence', () => {
+    const run = makeRun(['かな', 'ねこ']);
+    type(run, 'kananeko');
+    expect(run.finished).toBe(true);
+    expect(run.sentencesDone).toBe(2);
+    expect(run.wrongKeystrokes).toBe(0);
+  });
+
+  it('accepts alternate spellings', () => {
+    const run = makeRun(['しつ']);
+    type(run, 'shitsu');
+    expect(run.finished).toBe(true);
+  });
+
+  it('continues past a mistake and marks the kana wrong', () => {
+    const run = makeRun(['かな']);
+    type(run, 'xna');
+    expect(run.finished).toBe(true);
+    expect(run.status).toEqual(['wrong', 'correct']);
+    expect(run.wrongKeystrokes).toBe(1);
+    expect(run.kana.get('か')?.mix).toEqual({ x: 1 });
+  });
+
+  it('stops on a mistake until it is typed right', () => {
+    const run = makeRun(['かな'], undefined, 'stop');
+    type(run, 'x');
+    expect(run.idx).toBe(0);
+    type(run, 'kana');
+    expect(run.finished).toBe(true);
+    expect(run.status).toEqual(['wrong', 'correct']);
+  });
+
+  it('treats a lone n as complete when the next key starts the next kana', () => {
+    const run = makeRun(['んか']);
+    type(run, 'nka');
+    expect(run.finished).toBe(true);
+    expect(run.wrongKeystrokes).toBe(0);
+  });
+
+  it('accepts nn for ん', () => {
+    const run = makeRun(['んか']);
+    type(run, 'nnka');
+    expect(run.finished).toBe(true);
+    expect(run.wrongKeystrokes).toBe(0);
+  });
+
+  it('backspace clears typed letters, then steps back a kana', () => {
+    const run = makeRun(['かな']);
+    type(run, 'k');
+    run.backspace();
+    expect(run.buf).toBe('');
+    type(run, 'ka');
+    expect(run.idx).toBe(1);
+    run.backspace();
+    expect(run.idx).toBe(0);
+  });
+
+  it('ends a timed run when the clock runs out', () => {
+    const run = makeRun(['かな'], { type: 'time', amount: 1 });
+    run.press('k', 1000);
+    expect(run.tick(1500)).toBe(false);
+    expect(run.tick(2100)).toBe(true);
+    expect(run.finished).toBe(true);
+  });
+});
+
+describe('computeStats', () => {
+  it('computes speed and accuracy', () => {
+    const run = makeRun(['かな']);
+    const end = type(run, 'kana', 0, 500);
+    const s = computeStats(run, end);
+    expect(s.accuracy).toBe(100);
+    expect(s.kana).toBe(2);
+    expect(s.kpm).toBeGreaterThan(0);
+    expect(s.series.kpm.length).toBeGreaterThan(0);
+  });
+
+  it('lowers accuracy for mistakes', () => {
+    const run = makeRun(['かな']);
+    const end = type(run, 'xna', 0, 500);
+    expect(computeStats(run, end).accuracy).toBeLessThan(100);
+  });
+});

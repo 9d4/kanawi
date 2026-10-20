@@ -1,0 +1,118 @@
+import { THEMES } from '../../data/themes';
+import { CHOICES, scriptLabel } from '../../store/settings';
+import type { AppContext } from '../context';
+import { field, segmented } from '../controls';
+import { h, type Page } from '../dom';
+
+export function settingsPage(ctx: AppContext): Page {
+  const { settings, history } = ctx;
+  const el = h('section', { class: 'settings' });
+  const message = h('p', { class: 'muted', role: 'status' });
+
+  function render(): void {
+    const s = settings.get();
+    const themes = h(
+      'div',
+      { class: 'themes' },
+      ...THEMES.map((t) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'theme' + (t.id === s.theme ? ' on' : ''),
+            'aria-pressed': String(t.id === s.theme),
+            style: `background:${t.bg};color:${t.text};--c-main:${t.main};--c-sub:${t.sub};--c-err:${t.error}`,
+            onClick: () => settings.set('theme', t.id),
+          },
+          h('span', { class: 'name' }, t.name),
+          h(
+            'span',
+            { class: 'dots' },
+            h('i', { style: `background:${t.main}` }),
+            h('i', { style: `background:${t.sub}` }),
+            h('i', { style: `background:${t.error}` }),
+          ),
+        ),
+      ),
+    );
+
+    el.replaceChildren(
+      h('h2', {}, 'theme'),
+      themes,
+      h('h2', {}, 'behaviour'),
+      field(
+        'on mistake',
+        'continue moves on to the next kana (like Monkeytype). stop waits until you type it right.',
+        segmented(CHOICES.onMistake, s.onMistake, (v) => settings.set('onMistake', v)),
+      ),
+      field(
+        'sentence script',
+        'mixed keeps each sentence as written (hiragana, plus katakana for foreign words). hiragana or katakana converts everything to one script.',
+        segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel),
+      ),
+      field(
+        'show romaji',
+        'prints the expected romaji under each kana. good while learning.',
+        segmented(['off', 'on'] as const, s.showRomaji ? 'on' : 'off', (v) => settings.set('showRomaji', v === 'on')),
+      ),
+      field(
+        'meaning',
+        'show the kanji version and English translation of sentences.',
+        segmented(
+          CHOICES.meaning,
+          s.meaning,
+          (v) => settings.set('meaning', v),
+          (v) => (v === 'after' ? 'after finishing' : v),
+        ),
+      ),
+      field(
+        'text size',
+        undefined,
+        segmented(CHOICES.fontSize, s.fontSize, (v) => settings.set('fontSize', v)),
+      ),
+      h('h2', {}, 'your data'),
+      h('p', { class: 'muted' }, 'Everything stays in this browser. Export a backup to move it to another device.'),
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { type: 'button', class: 'btn', onClick: exportData }, 'export'),
+        h('button', { type: 'button', class: 'btn', onClick: () => file.click() }, 'import'),
+        h('button', { type: 'button', class: 'btn danger', onClick: clearData }, 'delete all history'),
+      ),
+      message,
+      file,
+    );
+  }
+
+  const file = h('input', { type: 'file', accept: 'application/json', hidden: true, onChange: importData });
+
+  function exportData(): void {
+    const blob = new Blob([JSON.stringify(history.export(settings.get()), null, 2)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: `kanawi-${new Date().toISOString().slice(0, 10)}.json` });
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  async function importData(): Promise<void> {
+    const f = file.files?.[0];
+    if (!f) return;
+    try {
+      const data = history.import(JSON.parse(await f.text()));
+      if (data.settings) settings.replace(data.settings);
+      message.textContent = `Imported ${data.history.length} ${data.history.length === 1 ? 'test' : 'tests'}.`;
+    } catch (e) {
+      message.textContent = e instanceof SyntaxError || !(e instanceof Error) ? 'That file is not a kanawi backup.' : e.message;
+    }
+    file.value = '';
+  }
+
+  function clearData(): void {
+    if (!confirm('Delete all saved tests and kana statistics? This cannot be undone.')) return;
+    history.clear();
+    message.textContent = 'History deleted.';
+  }
+
+  const unsubscribe = settings.subscribe(render);
+  render();
+  return { el, destroy: unsubscribe };
+}
