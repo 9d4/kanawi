@@ -266,14 +266,23 @@ export function soundReasons(text: string): Array<SoundReason | null> {
       return make('palatalisation', 'ㄷ or ㅌ before 이 is said ㅈ or ㅊ: 같이 is said 가치.');
     }
     if (w.initial === 'ㅇ' && pw?.final && ps && ps.final !== pw.final) {
-      return make('linking', 'A final consonant moves onto the next syllable when that one starts with ㅇ (no sound), so 밥을 is said 바블.');
+      return make(
+        'linking',
+        'A final consonant moves onto the next syllable when that one starts with ㅇ (no sound), so 밥을 is said 바블.',
+      );
     }
     if (s.initial !== w.initial) {
       if (TENSE_OF[w.initial] === s.initial) {
-        return make('tensification', 'After a final ㄱ, ㄷ or ㅂ sound, a plain ㄱ, ㄷ, ㅂ, ㅅ or ㅈ is said tense: 숟가락 is said 숟까락.');
+        return make(
+          'tensification',
+          'After a final ㄱ, ㄷ or ㅂ sound, a plain ㄱ, ㄷ, ㅂ, ㅅ or ㅈ is said tense: 숟가락 is said 숟까락.',
+        );
       }
       if ('ㅋㅌㅍㅊ'.includes(s.initial)) {
-        return make('aspiration', 'ㅎ next to ㄱ, ㄷ, ㅂ or ㅈ merges with it into the aspirated sound ㅋ, ㅌ, ㅍ or ㅊ: 좋다 is said 조타.');
+        return make(
+          'aspiration',
+          'ㅎ next to ㄱ, ㄷ, ㅂ or ㅈ merges with it into the aspirated sound ㅋ, ㅌ, ㅍ or ㅊ: 좋다 is said 조타.',
+        );
       }
       if ('ㄴㅁ'.includes(s.initial)) {
         return make('nasalisation', 'A final ㄱ, ㄷ or ㅂ before ㄴ or ㅁ is said as its nasal ㅇ, ㄴ or ㅁ: 국물 is said 궁물.');
@@ -286,16 +295,27 @@ export function soundReasons(text: string): Array<SoundReason | null> {
       }
     }
     if (s.final !== w.final) {
-      if (nw?.initial === 'ㅇ' && nw.vowel === 'ㅣ' && (w.final === 'ㄷ' || w.final === 'ㅌ') && 'ㅈㅊ'.includes(said[i + 1] ? (decompose(said[i + 1] as string)?.initial ?? '') : '')) {
+      if (
+        nw?.initial === 'ㅇ' &&
+        nw.vowel === 'ㅣ' &&
+        (w.final === 'ㄷ' || w.final === 'ㅌ') &&
+        'ㅈㅊ'.includes(said[i + 1] ? (decompose(said[i + 1] as string)?.initial ?? '') : '')
+      ) {
         return make('palatalisation', 'ㄷ or ㅌ before 이 is said ㅈ or ㅊ: 같이 is said 가치.');
       }
       if (nw?.initial === 'ㅇ') {
-        return make('linking', 'A final consonant moves onto the next syllable when that one starts with ㅇ (no sound), so 밥을 is said 바블.');
+        return make(
+          'linking',
+          'A final consonant moves onto the next syllable when that one starts with ㅇ (no sound), so 밥을 is said 바블.',
+        );
       }
       if ('ㅇㄴㅁㄹ'.includes(s.final)) {
         return make('nasalisation', 'A final ㄱ, ㄷ or ㅂ before ㄴ or ㅁ is said as its nasal ㅇ, ㄴ or ㅁ: 국물 is said 궁물.');
       }
-      return make('final sound', 'Only seven final sounds exist (ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ). Other final letters are said as the nearest one: 부엌 is said 부억, 옷 is said 옫.');
+      return make(
+        'final sound',
+        'Only seven final sounds exist (ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ). Other final letters are said as the nearest one: 부엌 is said 부억, 옷 is said 옫.',
+      );
     }
     return make('sound change', 'This syllable is said differently from how it is written.');
   });

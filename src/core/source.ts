@@ -13,7 +13,11 @@ export type Script = 'as-is' | 'hiragana' | 'katakana';
 export type BankEntry = readonly [string, string, string, string?, string?];
 
 /** The sentence without punctuation (and without trailing spaces), keeping its grammar marks lined up with the text. */
-export function withoutPunctuation(kana: string, annotated: string, marks: string | undefined): { kana: string; annotated: string; marks?: string } {
+export function withoutPunctuation(
+  kana: string,
+  annotated: string,
+  marks: string | undefined,
+): { kana: string; annotated: string; marks?: string } {
   const chars = Array.from(kana);
   const letters = marks !== undefined && Array.from(marks).length === chars.length ? Array.from(marks) : null;
   let keep = chars.map((c) => !PUNCTUATION.test(c));

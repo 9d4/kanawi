@@ -107,7 +107,7 @@ export async function mountApp(
     const r = currentRoute();
     page = r === '/stats' ? statsPage(ctx) : r === '/settings' ? settingsPage(ctx) : r === '/about' ? aboutPage() : testPage(ctx);
     const title = r === '/' ? 'Typing test' : r.slice(1);
-    document.title = r === '/' ? 'kanawi' : `${title} | kanawi`;
+    document.title = r === '/' ? 'kanawi: learn to read hiragana, katakana and hangul by typing' : `${title} | kanawi`;
     main.replaceChildren(h('h1', { class: 'sr-only' }, title), page.el);
     nav.replaceChildren(
       ...ROUTES.map((x) =>

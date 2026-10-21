@@ -312,7 +312,8 @@ export function testPage(ctx: AppContext): Page {
           ? grammarOf(run.units, run.sentence.marks)
           : koreanGrammar(run.sentence)
         : null;
-    soundGroups = s.patterns && s.language === 'ko' && s.source === 'sentences' ? soundReasons(run.sentence.text).map((r) => r?.group ?? null) : [];
+    soundGroups =
+      s.patterns && s.language === 'ko' && s.source === 'sentences' ? soundReasons(run.sentence.text).map((r) => r?.group ?? null) : [];
     unitNotes = s.notes && s.source === 'sentences' ? notesByUnit(run.sentence) : [];
     hideTip();
     paint();
@@ -447,16 +448,18 @@ export function testPage(ctx: AppContext): Page {
       const status = run.status[i];
       const pending = status !== 'wrong' && status !== 'correct';
       const tint =
-        pending && grammar?.[i] && grammar[i] !== 'plain' ? ` g-${grammar[i]}${grammar[i] === 'sound' && soundGroups[i] ? ` s-${soundGroups[i]}` : ''}` : '';
+        pending && grammar?.[i] && grammar[i] !== 'plain'
+          ? ` g-${grammar[i]}${grammar[i] === 'sound' && soundGroups[i] ? ` s-${soundGroups[i]}` : ''}`
+          : '';
       const cls =
         'u' +
         tint +
-        (status === 'wrong' ? ' wrong' : status === 'correct' ? ' ok' : '') +
+        (status === 'wrong' && !run.corrected[i] ? ' wrong' : status === 'correct' || status === 'wrong' ? ' ok' : '') +
         (i === run.idx ? ` cur${wrong ? ' bad' : ''}` : '');
       for (const el of els) el.className = cls;
     });
     for (const { el, units } of kanjiEls) {
-      const wrongOne = units.some((u) => run.status[u] === 'wrong');
+      const wrongOne = units.some((u) => run.status[u] === 'wrong' && !run.corrected[u]);
       const done = units.every((u) => run.status[u] === 'correct' || run.status[u] === 'wrong');
       el.className = 'kb' + (wrongOne ? ' wrong' : done ? ' ok' : units.includes(run.idx) ? ' cur' : '');
     }
@@ -634,7 +637,9 @@ export function testPage(ctx: AppContext): Page {
     if (ctx.isPaletteOpen() || (isTextField(e.target) && e.target !== capture)) return;
     // A button the user reached with the keyboard keeps its normal behaviour: space and enter activate it.
     const focused = document.activeElement;
-    const keyboardFocus = focused instanceof HTMLElement && focused !== document.body && focused.matches(':focus-visible');
+    // The hidden typing field always matches :focus-visible, but it is not something the user tabbed to.
+    const keyboardFocus =
+      focused instanceof HTMLElement && focused !== document.body && focused !== capture && focused.matches(':focus-visible');
     if (keyboardFocus && (e.key === ' ' || e.key === 'Enter') && focused.matches('button, a')) return;
     if (e.key === 'Tab') {
       // First tab jumps to restart (tab + enter); once something is focused, tab moves on as usual.

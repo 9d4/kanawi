@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <!-- Source of public/og.png. Edit in Figma, Inkscape or a text editor, then run: npm run og -->
+ <style>.mono { font-family: &#x27;JetBrainsMono Nerd Font Mono&#x27;, &#x27;JetBrains Mono&#x27;, monospace; font-weight: 500; }
+    .cjk { font-family: &#x27;Droid Sans Fallback&#x27;, &#x27;Noto Sans CJK JP&#x27;, &#x27;Noto Sans JP&#x27;, sans-serif; }</style>
+ <!-- title and tagline -->
+ <!-- sample sentence: the underline marks the kana being typed -->
+ <!-- corner glyphs -->
+ <g class="layer">
+  <title>Layer 1</title>
+  <rect width="1200" height="630" fill="#1c1f2a" id="svg_1"/>
+  <text x="80" y="200" class="mono" font-size="140" fill="#f2a65a" id="svg_2" transform="matrix(1 0 0 1 -6 86)">kanawi</text>
+  <text x="84" y="285" class="mono" font-size="40" fill="#d7dae0" id="svg_3" transform="matrix(1 0 0 1 -2 102)">read hiragana, katakana and hangul</text>
+  <text x="84" y="339" class="mono" font-size="40" fill="#d7dae0" id="svg_4" transform="matrix(1 0 0 1 -2 102)">by typing romaji</text>
+ </g>
+</svg>

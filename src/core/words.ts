@@ -22,7 +22,12 @@ function spans(kana: string, marks: string): Array<{ text: string; letter: strin
 }
 
 /** The words of a sentence, or undefined when the stored words do not line up with the marks. */
-export function wordsOf(kana: string, marks: string | undefined, stored: string | undefined, convert: (s: string) => string = (s) => s): Word[] | undefined {
+export function wordsOf(
+  kana: string,
+  marks: string | undefined,
+  stored: string | undefined,
+  convert: (s: string) => string = (s) => s,
+): Word[] | undefined {
   if (!marks || !stored) return undefined;
   const pieces = spans(kana, marks)?.filter((p) => !Array.from(p.text).every((c) => PUNCTUATION.test(c) || c.trim() === ''));
   const pairs = stored.split('|');
@@ -33,7 +38,16 @@ export function wordsOf(kana: string, marks: string | undefined, stored: string 
     const lemma = at < 0 ? undefined : pair.slice(at + 1);
     const piece = pieces[i] as { text: string; letter: string };
     const kind = piece.letter === 'p' || piece.letter === 'x' ? 'particle' : piece.letter === 'v' ? 'ending' : undefined;
-    return { surface, ...(lemma ? { lemma } : {}), ...(kind ? { kind } : {}), reading: convert(Array.from(piece.text).filter((c) => !PUNCTUATION.test(c)).join('')) };
+    return {
+      surface,
+      ...(lemma ? { lemma } : {}),
+      ...(kind ? { kind } : {}),
+      reading: convert(
+        Array.from(piece.text)
+          .filter((c) => !PUNCTUATION.test(c))
+          .join(''),
+      ),
+    };
   });
 }
 

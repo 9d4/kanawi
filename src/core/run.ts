@@ -30,6 +30,8 @@ export class Run {
   sentence!: Sentence;
   units: Unit[] = [];
   status: UnitStatus[] = [];
+  /** Units typed right after a wrong key: still a miss in the statistics, but fine to look at while typing. */
+  corrected: boolean[] = [];
   idx = 0;
   buf = '';
   sentencesDone = 0;
@@ -108,6 +110,7 @@ export class Run {
     } else if (this.onMistake === 'continue' && this.idx > 0 && this.status[this.idx - 1] === 'wrong') {
       this.idx--;
       this.status[this.idx] = 'pending';
+      this.corrected[this.idx] = false;
     }
   }
 
@@ -245,6 +248,7 @@ export class Run {
     }
     this.completions.push({ t, kana: unit.disp.length, keys: this.buf.length, wrong });
     this.status[this.idx] = wrong ? 'wrong' : 'correct';
+    this.corrected[this.idx] = wrong && !forcedWrong;
     this.lastDone = t;
     this.hadError = false;
     this.typed[this.idx] = wrong ? '' : this.buf;
@@ -269,6 +273,7 @@ export class Run {
     this.units = hasHangul(this.sentence.text) ? parseHangul(this.sentence.text) : parseKana(this.sentence.text);
     if (this.spoken) allowSpoken(this.units, this.sentence.text, this.sentence.marks);
     this.status = this.units.map(() => 'pending');
+    this.corrected = [];
     this.idx = 0;
     this.buf = '';
     this.typed = [];

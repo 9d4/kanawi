@@ -8,7 +8,12 @@ export function noteCard(note: Note): HTMLElement {
   return h(
     'div',
     { class: `note-card kind-${note.kind}` },
-    h('div', { class: 'note-head' }, h('strong', { lang }, note.title), h('span', {}, note.kind === 'sound' ? note.name : `${note.name} (${note.kind})`)),
+    h(
+      'div',
+      { class: 'note-head' },
+      h('strong', { lang }, note.title),
+      h('span', {}, note.kind === 'sound' ? note.name : `${note.name} (${note.kind})`),
+    ),
     h('p', {}, note.says),
     h('p', { class: 'note-use' }, note.use),
     ...(note.examples.length

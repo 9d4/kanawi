@@ -25,7 +25,11 @@ describe('wordsOf', () => {
       const words = wordsOf(kana, marks, stored);
       expect(words, kana).toBeDefined();
       withWords++;
-      expect(words?.map((w) => w.reading).join('')).toBe(Array.from(kana).filter((c) => !PUNCTUATION.test(c) && c.trim() !== '').join(''));
+      expect(words?.map((w) => w.reading).join('')).toBe(
+        Array.from(kana)
+          .filter((c) => !PUNCTUATION.test(c) && c.trim() !== '')
+          .join(''),
+      );
     }
     expect(withWords).toBe(marked);
   });

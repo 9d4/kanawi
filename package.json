@@ -14,6 +14,7 @@
     "test": "vitest run",
     "pretypecheck": "npm run fonts",
     "typecheck": "tsc --noEmit",
+    "og": "scripts/build_og.sh",
     "data": "scripts/.cache/venv/bin/python -W ignore scripts/build_sentences.py && scripts/.cache/venv/bin/python -W ignore scripts/build_korean.py",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

@@ -45,6 +45,8 @@ describe('Run', () => {
     type(run, 'kana');
     expect(run.finished).toBe(true);
     expect(run.status).toEqual(['wrong', 'correct']);
+    expect(run.corrected).toEqual([true, false]);
+    expect(run.records[0]?.status).toEqual(['wrong', 'correct']);
   });
 
   it('treats a lone n as complete when the next key starts the next kana', () => {
