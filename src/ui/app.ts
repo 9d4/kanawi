@@ -1,7 +1,7 @@
-import type { BankEntry } from '../core/source';
+import type { BankEntry, Language } from '../core/source';
 import { applyTheme, THEMES, themeById } from '../data/themes';
 import { HistoryStore } from '../store/history';
-import { CHOICES, scriptLabel, SettingsStore } from '../store/settings';
+import { CHOICES, languageLabel, scriptLabel, SOURCES, SettingsStore } from '../store/settings';
 import type { AppContext } from './context';
 import { h, type Page } from './dom';
 import { aboutPage } from './pages/about';
@@ -18,16 +18,31 @@ const ROUTES: Array<{ path: Route; label: string }> = [
   { path: '/about', label: 'about' },
 ];
 
-export function mountApp(root: HTMLElement, bank: readonly BankEntry[]): void {
+export async function mountApp(root: HTMLElement, loadBank: (language: Language) => Promise<readonly BankEntry[]>): Promise<void> {
   const settings = new SettingsStore(THEMES.map((t) => t.id));
   const history = new HistoryStore();
   let paletteOpen = false;
   let page: Page | null = null;
+  const banks = new Map<Language, readonly BankEntry[]>();
+  const ensureBank = async (language: Language): Promise<void> => {
+    if (!banks.has(language)) banks.set(language, await loadBank(language));
+  };
+  await ensureBank(settings.get().language);
 
   const ctx: AppContext = {
     settings,
     history,
-    bank,
+    bank: () => banks.get(settings.get().language) ?? [],
+    setLanguage: async (language) => {
+      try {
+        await ensureBank(language);
+      } catch {
+        alert('Could not load the sentences for that language. Check your connection and try again.');
+        return false;
+      }
+      settings.set('language', language);
+      return true;
+    },
     navigate: (path) => {
       location.hash = path;
     },
@@ -88,8 +103,20 @@ export function mountApp(root: HTMLElement, bank: readonly BankEntry[]): void {
     return [
       { group: 'test', title: 'restart', run: () => (ctx.restartTest ? ctx.restartTest() : ctx.navigate('/')) },
       ...ROUTES.map((r) => ({ group: 'go to', title: r.label, run: () => ctx.navigate(r.path) })),
-      ...setting('source', 'source', String),
-      ...setting('script', 'script', scriptLabel),
+      ...CHOICES.language.map((l) => ({
+        group: 'language',
+        title: languageLabel(l),
+        run: () => void ctx.setLanguage(l).then((ok) => ok && ctx.navigate('/')),
+      })),
+      ...SOURCES[s.language].map((v) => ({
+        group: 'source',
+        title: String(v),
+        run: () => {
+          settings.set('source', v);
+          ctx.navigate('/');
+        },
+      })),
+      ...(s.language === 'ja' ? setting('script', 'script', scriptLabel) : []),
       ...setting('mode', 'mode', String),
       ...setting('sentences', 'count', String),
       ...setting('seconds', 'seconds', (v) => `${v}s`),
@@ -122,6 +149,10 @@ export function mountApp(root: HTMLElement, bank: readonly BankEntry[]): void {
   });
   window.addEventListener('hashchange', route);
   settings.subscribe(applyAppearance);
+  // An import can switch language; make sure its sentences load, then redraw.
+  settings.subscribe((s) => {
+    if (!banks.has(s.language)) void ensureBank(s.language).then(route, () => undefined);
+  });
   applyAppearance();
   route();
 }

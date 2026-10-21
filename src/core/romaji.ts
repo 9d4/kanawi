@@ -6,6 +6,11 @@ export interface Unit {
   disp: string;
   /** Accepted romaji spellings, canonical first. */
   opts: string[];
+  /**
+   * Letters this unit is made of, with the length of each in the canonical spelling. Used to credit
+   * statistics to letters instead of whole syllables. Defaults to the unit itself.
+   */
+  parts?: Array<{ key: string; len: number }>;
 }
 
 const uniq = <T>(a: T[]): T[] => [...new Set(a)];

@@ -6,7 +6,8 @@
   --text: #d7dae0;
   --error: #e5575f;
   --radius: 8px;
-  --jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', system-ui, sans-serif;
+  --jp:
+    'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   --mono: ui-monospace, 'JetBrains Mono', 'Roboto Mono', Menlo, Consolas, monospace;
   --word-size: clamp(26px, 5vw, 42px);
 }
@@ -778,4 +779,7 @@ td {
   header {
     padding: 16px 0;
   }
+}
+.about h3 {
+  margin-top: 20px;
 }

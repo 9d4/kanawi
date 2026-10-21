@@ -1,5 +1,5 @@
 import { THEMES } from '../../data/themes';
-import { CHOICES, scriptLabel } from '../../store/settings';
+import { CHOICES, languageLabel, scriptLabel } from '../../store/settings';
 import type { AppContext } from '../context';
 import { field, segmented } from '../controls';
 import { h, type Page } from '../dom';
@@ -41,18 +41,27 @@ export function settingsPage(ctx: AppContext): Page {
       themes,
       h('h2', {}, 'behaviour'),
       field(
+        'language',
+        'what you practise. each language keeps its own sentences and drills.',
+        segmented(CHOICES.language, s.language, (v) => void ctx.setLanguage(v), languageLabel),
+      ),
+      field(
         'on mistake',
         'continue moves on to the next kana (like Monkeytype). stop waits until you type it right.',
         segmented(CHOICES.onMistake, s.onMistake, (v) => settings.set('onMistake', v)),
       ),
-      field(
-        'sentence script',
-        'mixed keeps each sentence as written (hiragana, plus katakana for foreign words). hiragana or katakana converts everything to one script.',
-        segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel),
-      ),
+      ...(s.language === 'ja'
+        ? [
+            field(
+              'sentence script',
+              'mixed keeps each sentence as written (hiragana, plus katakana for foreign words). hiragana or katakana converts everything to one script.',
+              segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel),
+            ),
+          ]
+        : []),
       field(
         'show romaji',
-        'prints the expected romaji under each kana. good while learning.',
+        'prints the expected romaji under each kana or Hangul syllable. good while learning.',
         segmented(['off', 'on'] as const, s.showRomaji ? 'on' : 'off', (v) => settings.set('showRomaji', v === 'on')),
       ),
       field(

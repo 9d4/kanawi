@@ -1,8 +1,8 @@
 # kanawi
 
-A free, Monkeytype-style typing trainer for **reading hiragana and katakana**. You see Japanese in kana and type it as plain romaji. No Japanese input method needed.
+A free, Monkeytype-style typing trainer for **reading hiragana, katakana and Hangul**. You see Japanese in kana (or Korean in Hangul) and type it as plain romaji. No Japanese or Korean input method needed.
 
-- Real example sentences (with kanji and English shown after each one), kana drills, and a "weak kana" drill built from your own mistakes
+- Real example sentences (with kanji and English shown after each one), kana drills, and a "weak" drill built from your own mistakes, and a Korean mode with Revised Romanization typing (letter drills, batchim drills and 9,985 sentences)
 - Continue-on-mistake (default) or stop-on-mistake
 - `tab` + `enter` restarts, `esc` opens a command line (themes, modes, pages)
 - 16 themes
@@ -33,10 +33,10 @@ src/core/     pure logic, no DOM or storage, fully unit-tested
   analytics.ts  summaries over saved results
   kanastats.ts  per-kana statistics
 src/store/    localStorage persistence (settings, history), never throws
-src/data/     sentences.json, themes, kana chart layouts
+src/data/     sentences.json, sentences-ko.json, themes, chart layouts
 src/ui/       DOM pages (test, stats, settings, about), command palette, chart
 tests/        vitest
-scripts/      build_sentences.py regenerates the sentence bank from Tatoeba
+scripts/      build_sentences.py (Japanese) and build_korean.py regenerate the sentence banks from Tatoeba
 ```
 
 Add a theme: append an entry to `src/data/themes.ts`. Change the sentence bank: `scripts/build_sentences.py` (see its header), then `npm test` verifies every sentence can be typed.

@@ -1,4 +1,4 @@
-import type { BankEntry } from '../core/source';
+import type { BankEntry, Language } from '../core/source';
 import type { HistoryStore } from '../store/history';
 import type { SettingsStore } from '../store/settings';
 
@@ -6,7 +6,10 @@ import type { SettingsStore } from '../store/settings';
 export interface AppContext {
   settings: SettingsStore;
   history: HistoryStore;
-  bank: readonly BankEntry[];
+  /** The sentences for the active language. Always loaded before a page is shown. */
+  bank(): readonly BankEntry[];
+  /** Loads the language's sentences, then switches to it. Resolves false if they could not be loaded. */
+  setLanguage(language: Language): Promise<boolean>;
   navigate(path: '/' | '/stats' | '/settings' | '/about'): void;
   openPalette(): void;
   isPaletteOpen(): boolean;

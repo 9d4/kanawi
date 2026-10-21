@@ -1,15 +1,15 @@
-import { modeLabel, personalBests, type TestResult } from '../../core/analytics';
+import { modeLabel, personalBests, unitWords, type TestResult } from '../../core/analytics';
 import { Run } from '../../core/run';
 import { createSupplier } from '../../core/source';
 import { computeStats, type RunStats } from '../../core/stats';
 import type { Sentence } from '../../core/types';
-import { CHOICES, scriptLabel } from '../../store/settings';
+import { CHOICES, languageLabel, scriptLabel, SOURCES } from '../../store/settings';
 import type { AppContext } from '../context';
 import { segmented } from '../controls';
 import { lineChart } from '../chart';
 import { h, type Page } from '../dom';
 
-const RESTART_KEYS = ['source', 'script', 'mode', 'count', 'seconds', 'onMistake'];
+const RESTART_KEYS = ['language', 'source', 'script', 'mode', 'count', 'seconds', 'onMistake'];
 const isTextField = (t: EventTarget | null): boolean => t instanceof HTMLElement && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
 
 export function testPage(ctx: AppContext): Page {
@@ -74,8 +74,11 @@ export function testPage(ctx: AppContext): Page {
   function buildConfig(): void {
     const s = settings.get();
     configBar.replaceChildren(
-      segmented(CHOICES.source, s.source, (v) => settings.set('source', v)),
-      s.source === 'sentences' ? segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel) : '',
+      segmented(CHOICES.language, s.language, (v) => void ctx.setLanguage(v), languageLabel),
+      segmented(SOURCES[s.language], s.source, (v) => settings.set('source', v)),
+      s.language === 'ja' && s.source === 'sentences'
+        ? segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel)
+        : '',
       segmented(
         CHOICES.mode,
         s.mode,
@@ -97,7 +100,7 @@ export function testPage(ctx: AppContext): Page {
     const s = settings.get();
     window.clearInterval(ticker);
     run = new Run(
-      createSupplier({ source: s.source, script: s.script, bank: ctx.bank, stats: () => history.kanaStats() }),
+      createSupplier({ source: s.source, script: s.script, language: s.language, bank: ctx.bank(), stats: () => history.kanaStats() }),
       s.mode === 'time' ? { type: 'time', amount: s.seconds } : { type: 'count', amount: s.count },
       s.onMistake,
     );
@@ -111,6 +114,7 @@ export function testPage(ctx: AppContext): Page {
   }
 
   function buildSentence(): void {
+    words.lang = settings.get().language;
     words.replaceChildren(...run.units.map((u) => h('span', { class: 'u', 'data-r': u.opts[0] }, u.disp)));
     paint();
     const next = run.sentence;
@@ -118,7 +122,7 @@ export function testPage(ctx: AppContext): Page {
       settings.get().meaning === 'always' ? describe(next) : previous && settings.get().meaning === 'after' ? describe(previous) : '';
   }
 
-  const describe = (s: Sentence): string => (s.english ? `${s.original ?? ''}  |  ${s.english}`.trim() : '');
+  const describe = (s: Sentence): string => (s.english ? (s.original ? `${s.original}  |  ${s.english}` : s.english) : '');
 
   function paint(wrong = false): void {
     words.classList.toggle('romaji', settings.get().showRomaji);
@@ -156,6 +160,7 @@ export function testPage(ctx: AppContext): Page {
       ts: Date.now(),
       mode: s.mode,
       amount: s.mode === 'time' ? s.seconds : s.count,
+      language: s.language,
       source: s.source,
       script: s.script,
       kpm: stats.kpm,
@@ -183,7 +188,7 @@ export function testPage(ctx: AppContext): Page {
         { label: 'raw', values: stats.series.raw, color: 'var(--sub)', dashed: true },
       ],
       labels: stats.series.kpm.map((_, i) => String(i + 1)),
-      summary: `Kana per minute for each second of the test. Final speed ${stats.kpm}, raw ${stats.raw}, ${stats.errors} mistakes.`,
+      summary: `${unitWords(result.language).perMin} for each second of the test. Final speed ${stats.kpm}, raw ${stats.raw}, ${stats.errors} mistakes.`,
       markers: stats.series.errors.flatMap((n, i) => Array<number>(Math.min(n, 3)).fill(i)),
     });
     const stat = (label: string, value: string, big = false): HTMLElement =>
@@ -209,7 +214,7 @@ export function testPage(ctx: AppContext): Page {
         h(
           'div',
           { class: 'result-main' },
-          stat('kpm', String(stats.kpm), true),
+          stat(unitWords(result.language).rate, String(stats.kpm), true),
           stat('wpm', String(stats.wpm), true),
           stat('accuracy', `${stats.accuracy}%`, true),
           isBest ? h('div', { class: 'badge' }, 'new personal best') : null,
@@ -221,7 +226,7 @@ export function testPage(ctx: AppContext): Page {
           h(
             'div',
             { class: 'legend' },
-            h('span', { class: 'k main' }, 'kana/min'),
+            h('span', { class: 'k main' }, unitWords(result.language).perMin),
             h('span', { class: 'k sub' }, 'raw'),
             h('span', { class: 'k miss' }, '× mistake'),
           ),
@@ -235,7 +240,7 @@ export function testPage(ctx: AppContext): Page {
         stat('raw wpm', String(stats.rawWpm)),
         stat('consistency', `${stats.consistency}%`),
         stat('time', `${stats.seconds}s`),
-        stat('kana', String(stats.kana)),
+        stat(unitWords(result.language).unit, String(stats.kana)),
         stat('mistakes', String(stats.errors)),
       ),
       h('div', { class: 'result-actions' }, again, weakBtn),

@@ -1,9 +1,9 @@
-import { formatDuration, modeLabel, personalBests, summarize } from '../../core/analytics';
+import { formatDuration, modeLabel, personalBests, summarize, unitWords } from '../../core/analytics';
 import { kanaRows } from '../../core/kanastats';
 import { weakness } from '../../core/drills';
 import type { KanaStat } from '../../core/types';
 import { HEAT_MAX } from '../../data/themes';
-import { DAKUTEN, GOJUON, YOON } from '../../data/grid';
+import { DAKUTEN, GOJUON, HANGUL_CONSONANTS, HANGUL_VOWELS, YOON } from '../../data/grid';
 import type { AppContext } from '../context';
 import { segmented } from '../controls';
 import { lineChart } from '../chart';
@@ -17,7 +17,9 @@ export function statsPage(ctx: AppContext): Page {
   const el = h('section', { class: 'stats' });
 
   function render(): void {
-    const results = ctx.history.results();
+    const language = ctx.settings.get().language;
+    const words = unitWords(language);
+    const results = ctx.history.results().filter((r) => (r.language ?? 'ja') === language);
     if (results.length === 0) {
       el.replaceChildren(
         h(
@@ -41,10 +43,10 @@ export function statsPage(ctx: AppContext): Page {
         { class: 'cards' },
         card('tests', String(sum.tests)),
         card('time typing', formatDuration(sum.seconds)),
-        card('kana typed', String(sum.kana)),
-        card('best kpm', String(sum.bestKpm)),
+        card(`${words.unit} typed`, String(sum.kana)),
+        card(`best ${words.rate}`, String(sum.bestKpm)),
         card('best wpm', sum.bestWpm ? String(sum.bestWpm) : '-'),
-        card('avg kpm (last 10)', String(sum.avgKpm)),
+        card(`avg ${words.rate} (last 10)`, String(sum.avgKpm)),
         card('avg accuracy (last 10)', `${sum.avgAccuracy}%`),
       ),
       h('h2', {}, 'speed'),
@@ -54,7 +56,7 @@ export function statsPage(ctx: AppContext): Page {
         lineChart({
           series: [{ label: 'kpm', values: recent.map((r) => r.kpm), color: 'var(--main)' }],
           labels,
-          summary: `Kana per minute over your last ${recent.length} ${recent.length === 1 ? 'test' : 'tests'}, newest on the right. Latest ${recent[recent.length - 1]?.kpm ?? 0}.`,
+          summary: `${words.perMin} over your last ${recent.length} ${recent.length === 1 ? 'test' : 'tests'}, newest on the right. Latest ${recent[recent.length - 1]?.kpm ?? 0}.`,
         }),
       ),
       h('h2', {}, 'accuracy'),
@@ -69,10 +71,10 @@ export function statsPage(ctx: AppContext): Page {
       ),
       h('h2', {}, 'personal bests'),
       table(
-        ['test', 'kpm', 'accuracy'],
+        ['test', words.rate, 'accuracy'],
         personalBests(results).map((b) => [b.label, String(b.kpm), `${b.accuracy}%`]),
       ),
-      h('h2', {}, 'kana'),
+      h('h2', {}, language === 'ko' ? 'letters' : 'kana'),
       h(
         'div',
         { class: 'row' },
@@ -82,11 +84,11 @@ export function statsPage(ctx: AppContext): Page {
         }),
         h('span', { class: 'muted' }, metric === 'accuracy' ? 'redder means more mistakes' : 'redder means slower'),
       ),
-      heatmap(ctx.history.kanaStats(), metric),
-      weakList(ctx.history.kanaStats()),
+      heatmap(ctx.history.kanaStats(), metric, ctx.settings.get().language),
+      weakList(ctx.history.kanaStats(), language),
       h('h2', {}, 'recent tests'),
       table(
-        ['when', 'test', 'kpm', 'wpm', 'accuracy', 'consistency'],
+        ['when', 'test', words.rate, 'wpm', 'accuracy', 'consistency'],
         results
           .slice(-15)
           .reverse()
@@ -119,7 +121,7 @@ function table(head: string[], rows: string[][]): HTMLElement {
   );
 }
 
-function heatmap(stats: Record<string, KanaStat>, metric: Metric): HTMLElement {
+function heatmap(stats: Record<string, KanaStat>, metric: Metric, language: string): HTMLElement {
   const rows = new Map(kanaRows(stats).map((r) => [r.kana, r]));
   const slowest = Math.max(1, ...[...rows.values()].map((r) => r.avgMs));
   const cell = (kana: string) => {
@@ -146,12 +148,21 @@ function heatmap(stats: Record<string, KanaStat>, metric: Metric): HTMLElement {
         cell,
       ),
     );
+  if (language === 'ko') {
+    return h(
+      'div',
+      { class: 'heat' },
+      h('div', { class: 'heat-block' }, h('h3', {}, 'consonants'), kanaGrid(HANGUL_CONSONANTS, 'hiragana', cell)),
+      h('div', { class: 'heat-block' }, h('h3', {}, 'vowels'), kanaGrid(HANGUL_VOWELS, 'hiragana', cell)),
+    );
+  }
   return h('div', { class: 'heat' }, block('hiragana', 'hiragana'), block('katakana', 'katakana'));
 }
 
-function weakList(stats: Record<string, KanaStat>): HTMLElement {
+function weakList(stats: Record<string, KanaStat>, language: string): HTMLElement {
+  const own = language === 'ko' ? /^[ㄱ-ㅣ]$/ : /^[ぁ-ヺー]+$/;
   const worst = Object.entries(stats)
-    .filter(([, s]) => s.n >= 3 && s.e > 0)
+    .filter(([k, s]) => own.test(k) && s.n >= 3 && s.e > 0)
     .sort(([, a], [, b]) => weakness(b) - weakness(a))
     .slice(0, 8);
   if (worst.length === 0)
@@ -159,9 +170,9 @@ function weakList(stats: Record<string, KanaStat>): HTMLElement {
   return h(
     'div',
     {},
-    h('h3', {}, 'weakest kana'),
+    h('h3', {}, language === 'ko' ? 'weakest letters' : 'weakest kana'),
     table(
-      ['kana', 'accuracy', 'avg speed', 'you often typed'],
+      [language === 'ko' ? 'letter' : 'kana', 'accuracy', 'avg speed', 'you often typed'],
       worst.map(([k, s]) => [
         k,
         `${Math.round(((s.n - s.e) / s.n) * 100)}%`,

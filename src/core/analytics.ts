@@ -6,6 +6,8 @@ export interface TestResult {
   amount: number;
   source: string;
   script: string;
+  /** Missing in results saved before Korean existed, meaning Japanese. */
+  language?: string;
   kpm: number;
   /** Missing in results saved before wpm existed. */
   wpm?: number;
@@ -43,8 +45,8 @@ export function summarize(history: readonly TestResult[], recent = 10): Summary 
   };
 }
 
-export const modeLabel = (r: Pick<TestResult, 'mode' | 'amount' | 'source'>): string =>
-  `${r.mode === 'time' ? `${r.amount}s` : `${r.amount} ${r.source === 'sentences' ? 'sentences' : 'drills'}`} · ${r.source}`;
+export const modeLabel = (r: Pick<TestResult, 'mode' | 'amount' | 'source' | 'language'>): string =>
+  `${r.mode === 'time' ? `${r.amount}s` : `${r.amount} ${r.source === 'sentences' ? 'sentences' : 'drills'}`} · ${r.language === 'ko' ? 'ko ' : ''}${r.source}`;
 
 export function personalBests(history: readonly TestResult[]): Array<{ label: string; kpm: number; accuracy: number; ts: number }> {
   const best = new Map<string, TestResult>();
@@ -64,3 +66,7 @@ export function formatDuration(totalSeconds: number): string {
   if (m) return `${m}m ${s % 60}s`;
   return `${s}s`;
 }
+
+/** What a "kana" is called for each language, so Korean results say syllables per minute. */
+export const unitWords = (language: string | undefined): { rate: string; unit: string; perMin: string } =>
+  language === 'ko' ? { rate: 'spm', unit: 'syllables', perMin: 'syllables/min' } : { rate: 'kpm', unit: 'kana', perMin: 'kana/min' };

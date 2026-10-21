@@ -1,4 +1,5 @@
 /** One typing test: feeds keys through sentences, tracks mistakes and timing. No DOM, no storage. */
+import { hasHangul, parseHangul } from './hangul';
 import { parseKana, type Unit } from './romaji';
 import type { KanaStat, Limit, OnMistake, Sentence, UnitStatus } from './types';
 
@@ -109,7 +110,7 @@ export class Run {
     this.wrongKeystrokes++;
     this.hadError = true;
     this.mistakes.push({ t });
-    this.recordMiss(unit.disp, attempt);
+    this.recordMiss(unit, attempt);
     if (this.onMistake === 'continue') this.completeUnit(t, now, true);
     return 'wrong';
   }
@@ -124,8 +125,24 @@ export class Run {
     return s;
   }
 
-  private recordMiss(disp: string, attempt: string): void {
-    const s = this.stat(disp);
+  /** Letters that statistics are credited to: the unit's parts, or the unit itself. */
+  private keysOf(unit: Unit): string[] {
+    return unit.parts?.length ? unit.parts.map((p) => p.key) : [unit.disp];
+  }
+
+  /** A mistake belongs to the letter being typed when the wrong key was pressed. */
+  private missedKey(unit: Unit, position: number): string {
+    if (!unit.parts?.length) return unit.disp;
+    let end = 0;
+    for (const p of unit.parts) {
+      end += p.len;
+      if (position < end) return p.key;
+    }
+    return (unit.parts[unit.parts.length - 1] as { key: string }).key;
+  }
+
+  private recordMiss(unit: Unit, attempt: string): void {
+    const s = this.stat(this.missedKey(unit, attempt.length - 1));
     s.e++;
     s.mix ??= {};
     s.mix[attempt] = (s.mix[attempt] ?? 0) + 1;
@@ -134,11 +151,13 @@ export class Run {
   private completeUnit(t: number, now: number, forcedWrong: boolean): void {
     const unit = this.units[this.idx] as Unit;
     const wrong = forcedWrong || this.hadError;
-    const s = this.stat(unit.disp);
-    s.n++;
-    if (!wrong) {
-      s.ms += Math.max(0, t - this.lastDone);
-      s.t++;
+    for (const key of this.keysOf(unit)) {
+      const s = this.stat(key);
+      s.n++;
+      if (!wrong) {
+        s.ms += Math.max(0, t - this.lastDone);
+        s.t++;
+      }
     }
     this.completions.push({ t, kana: unit.disp.length, keys: this.buf.length, wrong });
     this.status[this.idx] = wrong ? 'wrong' : 'correct';
@@ -160,7 +179,7 @@ export class Run {
 
   private loadSentence(): void {
     this.sentence = this.next();
-    this.units = parseKana(this.sentence.text);
+    this.units = hasHangul(this.sentence.text) ? parseHangul(this.sentence.text) : parseKana(this.sentence.text);
     this.status = this.units.map(() => 'pending');
     this.idx = 0;
     this.buf = '';

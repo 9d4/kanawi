@@ -1,8 +1,9 @@
-import type { Script, Source } from '../core/source';
+import type { Language, Script, Source } from '../core/source';
 import type { OnMistake } from '../core/types';
 import { readJson, writeJson } from './storage';
 
 export interface Settings {
+  language: Language;
   theme: string;
   source: Source;
   script: Script;
@@ -16,6 +17,7 @@ export interface Settings {
 }
 
 export const DEFAULTS: Settings = {
+  language: 'ja',
   theme: 'kanawi',
   source: 'sentences',
   script: 'as-is',
@@ -32,7 +34,8 @@ export const DEFAULTS: Settings = {
 export const scriptLabel = (v: string): string => (v === 'as-is' ? 'mixed' : v);
 
 export const CHOICES = {
-  source: ['sentences', 'hiragana', 'katakana', 'weak'],
+  language: ['ja', 'ko'],
+  source: ['sentences', 'hiragana', 'katakana', 'weak', 'basic', 'batchim'],
   script: ['as-is', 'hiragana', 'katakana'],
   mode: ['count', 'time'],
   count: [5, 10, 25, 50],
@@ -42,6 +45,14 @@ export const CHOICES = {
   fontSize: ['small', 'medium', 'large'],
 } as const;
 
+/** Which sources make sense for each language. */
+export const SOURCES: Record<Language, readonly Source[]> = {
+  ja: ['sentences', 'hiragana', 'katakana', 'weak'],
+  ko: ['sentences', 'basic', 'batchim', 'weak'],
+};
+
+export const languageLabel = (v: string): string => (v === 'ja' ? 'japanese' : 'korean');
+
 /** Keeps only values that are valid for their key, so stale or edited storage can't break the app. */
 function sanitize(raw: Partial<Record<keyof Settings, unknown>>, themeIds: readonly string[]): Settings {
   const out: Settings = { ...DEFAULTS };
@@ -50,6 +61,7 @@ function sanitize(raw: Partial<Record<keyof Settings, unknown>>, themeIds: reado
     if (allowed.includes(raw[k])) (out as unknown as Record<string, unknown>)[k] = raw[k];
   };
   (Object.keys(CHOICES) as Array<keyof typeof CHOICES>).forEach(choice);
+  if (!SOURCES[out.language].includes(out.source)) out.source = 'sentences';
   if (typeof raw.theme === 'string' && themeIds.includes(raw.theme)) out.theme = raw.theme;
   if (typeof raw.showRomaji === 'boolean') out.showRomaji = raw.showRomaji;
   return out;
