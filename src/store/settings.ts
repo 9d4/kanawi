@@ -12,6 +12,12 @@ export interface Settings {
   seconds: number;
   onMistake: OnMistake;
   showRomaji: boolean;
+  /** Tint the untyped kana by grammar: particles, endings, and particles read differently from their spelling. */
+  patterns: boolean;
+  /** Show how the sentence sounds after each sentence. */
+  pronunciation: boolean;
+  hints: boolean;
+  notes: boolean;
   meaning: 'off' | 'after' | 'always';
   fontSize: 'small' | 'medium' | 'large';
   /** How kanji are shown: with furigana above (the kana you type), as small text above the kana, or not at all. */
@@ -35,6 +41,10 @@ export const DEFAULTS: Settings = {
   seconds: 30,
   onMistake: 'continue',
   showRomaji: false,
+  patterns: true,
+  pronunciation: true,
+  hints: true,
+  notes: true,
   meaning: 'after',
   fontSize: 'medium',
   font: 'sans',
@@ -96,6 +106,10 @@ function sanitize(raw: Partial<Record<keyof Settings, unknown>>, themeIds: reado
   if (!SOURCES[out.language].includes(out.source)) out.source = 'sentences';
   if (typeof raw.theme === 'string' && themeIds.includes(raw.theme)) out.theme = raw.theme;
   if (typeof raw.showRomaji === 'boolean') out.showRomaji = raw.showRomaji;
+  if (typeof raw.patterns === 'boolean') out.patterns = raw.patterns;
+  if (typeof raw.pronunciation === 'boolean') out.pronunciation = raw.pronunciation;
+  if (typeof raw.hints === 'boolean') out.hints = raw.hints;
+  if (typeof raw.notes === 'boolean') out.notes = raw.notes;
   return out;
 }
 

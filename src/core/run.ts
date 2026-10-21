@@ -1,4 +1,5 @@
 /** One typing test: feeds keys through sentences, tracks mistakes and timing. No DOM, no storage. */
+import { allowSpoken } from './grammar';
 import { hasHangul, parseHangul } from './hangul';
 import { parseKana, type Unit } from './romaji';
 import type { KanaStat, Limit, OnMistake, Sentence, UnitStatus } from './types';
@@ -49,14 +50,34 @@ export class Run {
   wrongKeystrokes = 0;
 
   private hadError = false;
+  /** The letters typed for each completed unit of this sentence, or '' for one that was wrong. */
+  private typed: string[] = [];
   private lastDone = 0;
+  /** Wrong keys pressed on each unit of this sentence, kept across backspaces. */
+  private misses: number[] = [];
 
   constructor(
     private readonly next: () => Sentence,
     readonly limit: Limit,
     private readonly onMistake: OnMistake,
+    /** Also accept how a sentence is said (は as wa, 입니다 as imnida), not only how it is written. */
+    private readonly spoken = false,
   ) {
     this.loadSentence();
+  }
+
+  /** Misses on the same unit before a hint is offered. */
+  static readonly STRUGGLE = 2;
+
+  /** The unit being typed, once it has been missed repeatedly (including across backspaces). */
+  get struggling(): Unit | null {
+    if ((this.misses[this.idx] ?? 0) >= Run.STRUGGLE) return this.units[this.idx] ?? null;
+    // In continue mode the second miss moves on; the hint stays on that kana for the backspace that returns to it.
+    const back = this.idx - 1;
+    if (this.onMistake === 'continue' && this.status[back] === 'wrong' && (this.misses[back] ?? 0) >= Run.STRUGGLE) {
+      return this.units[back] ?? null;
+    }
+    return null;
   }
 
   get started(): boolean {
@@ -125,12 +146,57 @@ export class Run {
       return this.feed(key, t, now);
     }
 
+    if (this.resegment(key)) {
+      const unit2 = this.units[this.idx] as Unit;
+      const exact = unit2.opts.includes(this.buf);
+      const longer = unit2.opts.some((o) => o.length > this.buf.length && o.startsWith(this.buf));
+      if (exact && (!longer || this.isLastUnit())) this.completeUnit(t, now, false);
+      return 'ok';
+    }
+
     this.wrongKeystrokes++;
     this.hadError = true;
+    this.misses[this.idx] = (this.misses[this.idx] ?? 0) + 1;
     this.mistakes.push({ t });
     this.recordMiss(unit, attempt);
     if (this.onMistake === 'continue') this.completeUnit(t, now, true);
     return 'wrong';
+  }
+
+  /**
+   * Some letters fit two readings: "neuj" can end 늦 or start 저 of a sound-changed 늦었. When a key does not fit
+   * the current unit, look at the last few units again: if their letters plus this key can be cut up differently so
+   * that every unit still gets a spelling it accepts, take that reading instead.
+   */
+  private resegment(key: string): boolean {
+    for (let back = 1; back <= 3 && back <= this.idx; back++) {
+      const from = this.idx - back;
+      const window = this.typed.slice(from, this.idx);
+      if (window.some((w) => !w)) return false;
+      const letters = window.join('') + this.buf + key;
+      const cut = this.cut(letters, from, this.idx);
+      if (!cut) continue;
+      for (let j = 0; j < back; j++) {
+        const done = this.completions[this.completions.length - back + j];
+        if (done) done.keys = (cut[j] as string).length;
+        this.typed[from + j] = cut[j] as string;
+      }
+      this.buf = cut[back] as string;
+      return true;
+    }
+    return false;
+  }
+
+  /** Splits letters over units from..to: each unit before the last gets one of its spellings, the last a start of one. */
+  private cut(letters: string, from: number, to: number, at = from): string[] | null {
+    const unit = this.units[at] as Unit;
+    if (at === to) return unit.opts.some((o) => o.startsWith(letters)) ? [letters] : null;
+    for (const o of unit.opts) {
+      if (!letters.startsWith(o)) continue;
+      const rest = this.cut(letters.slice(o.length), from, to, at + 1);
+      if (rest) return [o, ...rest];
+    }
+    return null;
   }
 
   private isLastUnit(): boolean {
@@ -181,6 +247,7 @@ export class Run {
     this.status[this.idx] = wrong ? 'wrong' : 'correct';
     this.lastDone = t;
     this.hadError = false;
+    this.typed[this.idx] = wrong ? '' : this.buf;
     this.buf = '';
     this.idx++;
     if (this.idx >= this.units.length) this.sentenceComplete(now);
@@ -200,9 +267,12 @@ export class Run {
     this.sentence = this.next();
     this.sentences.push(this.sentence);
     this.units = hasHangul(this.sentence.text) ? parseHangul(this.sentence.text) : parseKana(this.sentence.text);
+    if (this.spoken) allowSpoken(this.units, this.sentence.text, this.sentence.marks);
     this.status = this.units.map(() => 'pending');
     this.idx = 0;
     this.buf = '';
+    this.typed = [];
+    this.misses = [];
     this.hadError = false;
   }
 

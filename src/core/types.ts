@@ -1,3 +1,15 @@
+/** One word of a sentence, for the word-by-word breakdown. */
+export interface Word {
+  /** As written in the original sentence, kanji included. */
+  surface: string;
+  /** Dictionary form, when the word is conjugated (持つ for 持っ). */
+  lemma?: string;
+  /** A particle, or a verb ending that is a word of its own (ます, た), as the grammar marks say. */
+  kind?: 'particle' | 'ending';
+  /** How it is typed, in the script of the sentence. */
+  reading: string;
+}
+
 export interface Sentence {
   /** Kana-only text that is shown and typed. */
   text: string;
@@ -7,6 +19,10 @@ export interface Sentence {
   ruby?: string;
   /** English translation, when known. */
   english?: string;
+  /** One letter per kana saying which grammar it belongs to (see core/grammar.ts), when known. */
+  marks?: string;
+  /** The words of the sentence in order, when known. */
+  words?: Word[];
 }
 
 export type OnMistake = 'continue' | 'stop';

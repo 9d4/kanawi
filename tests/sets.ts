@@ -1,5 +1,5 @@
 /** Every sentence set of a language, read straight from src/data/sets (the files the app loads on demand). */
-export type Entry = [string, string, string];
+export type Entry = [string, string, string, string?, string?];
 
 const files = import.meta.glob('../src/data/sets/*.json', { eager: true, import: 'default' }) as Record<string, Entry[]>;
 

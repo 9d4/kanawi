@@ -70,6 +70,48 @@ export function settingsPage(ctx: AppContext): Page {
         segmented(['off', 'on'] as const, s.showRomaji ? 'on' : 'off', (v) => settings.set('showRomaji', v === 'on')),
       ),
       field(
+        'grammar colours',
+        s.language === 'ja'
+          ? 'tints the kana you have not typed yet: particles, verb and adjective endings, and particles read differently from how they are written (は wa, へ e, を o).'
+          : 'tints the syllables you have not typed yet: particles, verb and adjective endings, and syllables that are said differently from how they are written, in a colour for each kind of change (밥을 is said 바블).',
+        h(
+          'div',
+          { class: 'legend-wrap' },
+          segmented(['off', 'on'] as const, s.patterns ? 'on' : 'off', (v) => settings.set('patterns', v === 'on')),
+          h(
+            'p',
+            { class: 'legend', lang: s.language },
+            h('span', { class: 'g-particle' }, 'particle'),
+            ...(s.language === 'ja'
+              ? [h('span', { class: 'g-sound' }, 'read differently')]
+              : [
+                  h('span', { class: 'g-sound s-link' }, 'batchim moves on'),
+                  h('span', { class: 'g-sound s-harden' }, 'harder'),
+                  h('span', { class: 'g-sound s-nasal' }, 'nasal, ㄹ'),
+                  h('span', { class: 'g-sound s-final' }, 'batchim changes'),
+                ]),
+            h('span', { class: 'g-ending' }, 'ending'),
+          ),
+        ),
+      ),
+      field(
+        'pronunciation',
+        s.language === 'ja'
+          ? 'also accepts how a sentence is said, not only how it is written: the particles は, へ and を can be typed wa, e and o.'
+          : 'also accepts how a sentence is said, not only how it is written: 입니다 can be typed imnida as well as ibnida.',
+        segmented(['off', 'on'] as const, s.pronunciation ? 'on' : 'off', (v) => settings.set('pronunciation', v === 'on')),
+      ),
+      field(
+        'grammar notes',
+        'hover a tinted particle or ending to see what it does, how to use it and examples. After each sentence, chips for its particles and endings let you read them again, and tap works on touch screens.',
+        segmented(['off', 'on'] as const, s.notes ? 'on' : 'off', (v) => settings.set('notes', v === 'on')),
+      ),
+      field(
+        'struggle hints',
+        'after you miss the same syllable twice (backspace included), shows what to type for it. The miss still counts.',
+        segmented(['off', 'on'] as const, s.hints ? 'on' : 'off', (v) => settings.set('hints', v === 'on')),
+      ),
+      field(
         'meaning',
         'show the kanji version and English translation of sentences.',
         segmented(

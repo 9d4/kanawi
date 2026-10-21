@@ -147,3 +147,31 @@ describe('computeStats', () => {
     expect(computeStats(run, end).accuracy).toBeLessThan(100);
   });
 });
+
+describe('struggle hint', () => {
+  const make = (mode: 'stop' | 'continue') => new Run(() => ({ text: 'あい' }), { type: 'count', amount: 1 }, mode);
+
+  it('appears after two misses on the same kana in stop mode', () => {
+    const run = make('stop');
+    run.press('x', 0);
+    expect(run.struggling).toBeNull();
+    run.backspace();
+    run.press('x', 1);
+    expect(run.struggling?.disp).toBe('あ');
+    run.press('a', 2);
+    expect(run.struggling).toBeNull();
+  });
+
+  it('counts a miss, backspace, miss loop in continue mode', () => {
+    const run = make('continue');
+    run.press('x', 0);
+    run.backspace();
+    expect(run.struggling).toBeNull();
+    run.press('x', 1);
+    expect(run.struggling?.disp).toBe('あ');
+    run.backspace();
+    expect(run.struggling?.disp).toBe('あ');
+    run.press('a', 2);
+    expect(run.struggling).toBeNull();
+  });
+});

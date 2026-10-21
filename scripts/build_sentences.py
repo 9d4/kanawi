@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Builds the Japanese sentence sets src/data/sets/ja-n5.json .. ja-n1.json from Tatoeba exports.
 
-Each entry is [kana_only, original_with_furigana, english]. Kanji are converted to
+Each entry is [kana_only, original_with_furigana, english, marks]. Kanji are converted to
 hiragana; sentences already written in kana or katakana keep their script. The second field is the original
 with each kanji word followed by its reading, like [私|わたし]は, which the app shows as furigana.
+
+The fourth field has one letter per kana of the first, saying what grammar the kana belongs to: n plain, p particle,
+x particle read differently from how it is written (は wa, へ e, を o), v verb or adjective ending and auxiliaries
+(ます, た, ない). An upper-case letter starts a new word. It is dropped when Sudachi's words do not line up with the kana.
 
 A sentence goes in the set of its hardest word: every content word is looked up in the JLPT vocabulary lists
 (scripts/.cache/jlpt/n5.csv .. n1.csv, from github.com/jamsinclair/open-anki-jlpt-decks, MIT, itself based on
@@ -30,6 +34,7 @@ FILES = {
     "eng": f"{BASE}/eng/eng_sentences.tsv.bz2",
     "links": f"{BASE}/jpn/jpn-eng_links.tsv.bz2",
 }
+PUNCTUATION = re.compile(r"[。、，．！？!?.,「」『』（）()・…~〜:;：；\"“”‘’]+")
 KANJI = re.compile(r"[一-鿿々]")
 BAD = re.compile(r"[A-Za-z0-9０-９Ａ-Ｚａ-ｚ「」『』（）()\"“”\[\]|]")
 
@@ -42,6 +47,55 @@ def fetch(name: str) -> Path:
         raw = urllib.request.urlopen(FILES[name]).read()
         path.write_bytes(bz2.decompress(raw))
     return path
+
+
+JMDICT_API = "https://api.github.com/repos/scriptin/jmdict-simplified/releases/latest"
+
+
+def jmdict() -> list[dict]:
+    """JMdict (EDRDG, CC BY-SA 4.0) through jmdict-simplified, cached in scripts/.cache."""
+    path = CACHE / "jmdict-eng.json"
+    if not path.exists():
+        import io, tarfile
+
+        print("downloading jmdict-simplified...", file=sys.stderr)
+        release = json.load(urllib.request.urlopen(JMDICT_API))
+        asset = next(a for a in release["assets"] if re.fullmatch(r"jmdict-eng-\d.*\.json\.tgz", a["name"]))
+        raw = urllib.request.urlopen(asset["browser_download_url"]).read()
+        with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
+            member = next(m for m in tar.getmembers() if m.name.endswith(".json"))
+            path.write_bytes(tar.extractfile(member).read())  # type: ignore[union-attr]
+    return json.loads(path.read_text(encoding="utf8"))["words"]
+
+
+def gloss_of(entry: dict) -> str:
+    """A short meaning: the first gloss of up to two senses, for example "wound; injury"."""
+    out: list[str] = []
+    for sense in entry["sense"][:3]:
+        for g in sense["gloss"][:1]:
+            text = g["text"]
+            if text not in out and len(text) <= 40:
+                out.append(text)
+        if len(out) >= 2:
+            break
+    return "; ".join(out)
+
+
+def build_gloss(pools: dict[int, list[list[str]]]) -> dict[str, str]:
+    """A meaning for every word the sentence sets use, keyed by dictionary form (or the word itself)."""
+    keys: set[str] = set()
+    for entries in pools.values():
+        for e in entries:
+            for word in filter(None, e[4].split("|")):
+                keys.add(word.split(":")[-1])
+    index: dict[str, dict] = {}
+    for entry in jmdict():
+        # Common words first, so 橋 is the bridge and not a rarer reading.
+        common = any(f.get("common") for f in entry["kanji"] + entry["kana"])
+        for form in [f["text"] for f in entry["kanji"]] + [f["text"] for f in entry["kana"]]:
+            if form in keys and (form not in index or (common and not index[form]["common"])):
+                index[form] = {"common": common, "gloss": gloss_of(entry)}
+    return {k: index[k]["gloss"] for k in sorted(index) if index[k]["gloss"]}
 
 
 def rows(path: Path):
@@ -105,6 +159,61 @@ def main() -> None:
     tok = dictionary.Dictionary().create()
     vocab = load_vocab()
 
+    def annotate(orig: str, hira: str) -> str:
+        """One word: its kanji with the reading in brackets; kana it shares with its reading stays outside."""
+        head = 0
+        while head < len(orig) and not KANJI.search(orig[head]) and hira[head : head + 1] == orig[head]:
+            head += 1
+        tail = 0
+        while (
+            tail < len(orig) - head
+            and not KANJI.search(orig[len(orig) - 1 - tail])
+            and hira[len(hira) - 1 - tail] == orig[len(orig) - 1 - tail]
+        ):
+            tail += 1
+        core, reading = orig[head : len(orig) - tail], hira[head : len(hira) - tail]
+        return orig[:head] + (f"[{core}|{reading}]" if core and reading else core) + orig[len(orig) - tail :]
+
+    def split_words(orig: str, hira: str) -> str | None:
+        """Annotates a compound word by word (日本独特 as 日本 and 独特), or None when the word readings do not add up.
+
+        A word alone can be read differently from inside the compound (日本 is にっぽん alone, にほん here), so one
+        word whose reading does not fit gets whatever the others leave over.
+        """
+        morphemes = list(tok.tokenize(orig, tokenizer.Tokenizer.SplitMode.A))
+        if len(morphemes) < 2:
+            return None
+        surfaces = [m.surface() for m in morphemes]
+
+        def options(i: int) -> list[str]:
+            """How the word may be read: as kakasi reads it, or as Sudachi does (kana-only words read as written)."""
+            spoken = kks_hira("".join(t["hira"] for t in kks.convert(surfaces[i])))
+            return [spoken, kks_hira(morphemes[i].reading_form())]
+
+        readings: list[str | None] = [None] * len(surfaces)
+        front = 0
+        for i in range(len(surfaces)):
+            fit = next((r for r in options(i) if r and hira.startswith(r, front)), None)
+            if fit is None:
+                break
+            readings[i] = fit
+            front += len(fit)
+        back = len(hira)
+        for i in range(len(surfaces) - 1, -1, -1):
+            if readings[i] is not None:
+                break
+            fit = next((r for r in options(i) if r and hira.endswith(r) and back - len(r) >= front), None)
+            if fit is None:
+                break
+            readings[i] = fit
+            back -= len(fit)
+        missing = [i for i, r in enumerate(readings) if r is None]
+        if len(missing) == 1:
+            readings[missing[0]] = hira[front:back]
+        if any(not r for r in readings) or "".join(r or "" for r in readings) != hira:
+            return None
+        return "".join(annotate(surf, r or "") for surf, r in zip(surfaces, readings))
+
     def convert(sentence: str) -> tuple[str, str]:
         """Returns the kana-only text and the original with readings next to each kanji word."""
         kana, annotated = "", ""
@@ -115,20 +224,46 @@ def main() -> None:
                 annotated += orig
                 continue
             kana += hira
-            # Kana the word shares with its reading at either end (okurigana) stays outside the brackets.
-            head = 0
-            while head < len(orig) and not KANJI.search(orig[head]) and hira[head : head + 1] == orig[head]:
-                head += 1
-            tail = 0
-            while (
-                tail < len(orig) - head
-                and not KANJI.search(orig[len(orig) - 1 - tail])
-                and hira[len(hira) - 1 - tail] == orig[len(orig) - 1 - tail]
-            ):
-                tail += 1
-            core, reading = orig[head : len(orig) - tail], hira[head : len(hira) - tail]
-            annotated += orig[:head] + (f"[{core}|{reading}]" if core and reading else core) + orig[len(orig) - tail :]
+            annotated += split_words(orig, hira) or annotate(orig, hira)
         return kana, annotated
+
+    def kks_hira(katakana: str) -> str:
+        return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in katakana)
+
+    def marks_for(original: str, kana: str) -> tuple[str, str]:
+        """One letter per kana (see the module docs), and the words as surface:dictionary form pairs joined with |.
+
+        Both are empty when Sudachi's words do not add up to the kana.
+        """
+        out, joined = "", ""
+        words: list[str] = []
+        for m in tok.tokenize(original, tokenizer.Tokenizer.SplitMode.A):
+            surface = m.surface()
+            # A word alone can be read differently from the same word in the sentence, so take the reading that fits.
+            readings = [convert(surface)[0], kks_hira(m.reading_form())]
+            k = next((r for r in readings if r and kana.startswith(r, len(joined))), readings[0])
+            pos = m.part_of_speech()
+            letters = ["n"] * len(k)
+            if pos[0] == "助詞":
+                letters = ["x" if surface in ("は", "へ", "を") and pos[1] in ("係助詞", "格助詞") else "p"] * len(k)
+            elif pos[0] == "助動詞":
+                letters = ["v"] * len(k)
+            elif pos[0] in ("動詞", "形容詞"):
+                dictionary_form = m.dictionary_form()
+                stem = 0
+                while stem < min(len(surface), len(dictionary_form)) and surface[stem] == dictionary_form[stem]:
+                    stem += 1
+                tail = surface[stem:]
+                if stem and tail and not KANJI.search(tail) and len(tail) <= len(k):
+                    letters[len(k) - len(tail) :] = ["v"] * len(tail)
+            if letters:
+                letters[0] = letters[0].upper()
+            out += "".join(letters)
+            joined += k
+            if not PUNCTUATION.fullmatch(k) and pos[0] not in ("補助記号", "空白"):
+                lemma = m.dictionary_form()
+                words.append(surface if lemma in ("", surface) else f"{surface}:{lemma}")
+        return (out, "|".join(words)) if joined == kana else ("", "")
 
     candidates = []
     for sid, original in jpn.items():
@@ -142,6 +277,7 @@ def main() -> None:
     random.Random(args.seed).shuffle(candidates)
     pools: dict[int, list[list[str]]] = {n: [] for n in range(1, 6)}
     seen: set[str] = set()
+    skipped = 0
     for original, english in candidates:
         if all(len(p) >= args.per_set for p in pools.values()):
             break
@@ -152,7 +288,9 @@ def main() -> None:
         if KANJI.search(kana) or not (8 <= len(kana) <= 42) or kana in seen:
             continue
         seen.add(kana)
-        pools[level].append([kana, annotated, english])
+        marks, words = marks_for(original, kana)
+        pools[level].append([kana, annotated, english, marks, words])
+        skipped += 0 if marks else 1
 
     target = ROOT / "src" / "data" / "sets"
     target.mkdir(parents=True, exist_ok=True)
@@ -162,6 +300,12 @@ def main() -> None:
         path = target / f"ja-n{number}.json"
         path.write_text(json.dumps(pools[number], ensure_ascii=False, separators=(",", ":")), encoding="utf8")
         print(f"{path.relative_to(ROOT)}: {len(pools[number])} sentences")
+    print(f"{skipped} sentences without grammar marks")
+    gloss = build_gloss(pools)
+    gdir = ROOT / "src" / "data" / "gloss"
+    gdir.mkdir(parents=True, exist_ok=True)
+    (gdir / "ja.json").write_text(json.dumps(gloss, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    print(f"{len(gloss)} word meanings")
 
 
 if __name__ == "__main__":

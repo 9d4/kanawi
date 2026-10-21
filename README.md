@@ -37,11 +37,11 @@ src/data/     sets/ (the sentence sets, one small file each), themes, chart layo
 src/ui/       DOM pages (test, stats, settings, about), command palette, chart
 tests/        vitest
 scripts/      build-fonts.mjs trims the @fontsource fonts to the slices the app needs (runs before dev and build)
-scripts/      build_sentences.py (Japanese, split into JLPT levels) and build_korean.py (split into length bands) regenerate the sentence sets from Tatoeba. `npm run data` runs both (needs the venv in the script header)
+scripts/      build_sentences.py (Japanese, split into JLPT levels) and build_korean.py (split into length bands) regenerate the sentence sets from Tatoeba, with grammar marks, word splits and word meanings (JMdict, and the English Wiktionary through kaikki.org, about 200 MB, both cached in `scripts/.cache`) from Sudachi and Kiwi. `npm run data` runs both (needs the venv in the script header plus `pip install kiwipiepy`)
 ```
 
 Add a theme: append an entry to `src/data/themes.ts`. Change the sentences: `npm run data` (see the headers of the two scripts), then `npm test` verifies every sentence can be typed.
 
 ## Credits and licence
 
-Code: MIT. Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody) are SIL OFL 1.1, see `public/fonts/LICENSES.txt`. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. JLPT levels are worked out from the [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) word lists (MIT, based on tanos.co.uk) with [Sudachi](https://github.com/WorksApplications/SudachiPy); only the resulting level labels are used, no list text is shipped. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.
+Code: MIT. Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody) are SIL OFL 1.1, see `public/fonts/LICENSES.txt`. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. Word meanings in `src/data/gloss`: [JMdict](https://www.edrdg.org/jmdict/edict_doc.html) (EDRDG, CC BY-SA 4.0, via jmdict-simplified) and the English Wiktionary via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0). JLPT levels are worked out from the [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) word lists (MIT, based on tanos.co.uk) with [Sudachi](https://github.com/WorksApplications/SudachiPy); only the resulting level labels are used, no list text is shipped. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.

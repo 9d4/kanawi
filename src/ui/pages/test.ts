@@ -1,5 +1,11 @@
 import { modeLabel, personalBests, unitWords, type TestResult } from '../../core/analytics';
 import { Run } from '../../core/run';
+import { grammarOf, type Grammar } from '../../core/grammar';
+import { findNote, pieces, type Note } from '../../core/grammar-notes';
+import { breakdown, loadGloss } from '../breakdown';
+import { noteCard, noteChips } from '../notes';
+import { jamoRoman } from '../../core/hangul';
+import { pronounceKorean, soundReasons, type SoundGroup } from '../../core/korean-sound';
 import { parseRuby } from '../../core/ruby';
 import { createSupplier } from '../../core/source';
 import { computeStats, type RunStats } from '../../core/stats';
@@ -12,7 +18,7 @@ import { h, type Page } from '../dom';
 
 const setHint = (language: string): string => (language === 'ja' ? 'JLPT level of the sentences' : 'sentence length, short to long');
 
-const RESTART_KEYS = ['language', 'source', 'jaSet', 'koSet', 'script', 'mode', 'count', 'seconds', 'onMistake'];
+const RESTART_KEYS = ['language', 'source', 'jaSet', 'koSet', 'script', 'mode', 'count', 'seconds', 'onMistake', 'pronunciation'];
 const isTextField = (t: EventTarget | null): boolean => t instanceof HTMLElement && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
 
 export function testPage(ctx: AppContext): Page {
@@ -25,8 +31,30 @@ export function testPage(ctx: AppContext): Page {
   const live = h('div', { class: 'live', 'aria-live': 'off' });
   const words = h('div', { class: 'words', lang: 'ja' });
   const typed = h('div', { class: 'typed', 'aria-hidden': 'true' });
-  const meaning = h('div', { class: 'meaning' });
+  const meaning = h('button', { type: 'button', class: 'meaning', 'aria-expanded': 'false', title: 'click for a word-by-word breakdown' });
+  /** The sentence the meaning line is showing, so its breakdown matches it. */
+  let shown: Sentence | null = null;
+  const parts = h('div', { class: 'breakdown-slot' });
+  const modalTitle = h('p', { class: 'modal-title' });
+  const modalEnglish = h('p', { class: 'modal-english', lang: 'en' });
+  const modal = h(
+    'div',
+    { class: 'overlay modal', hidden: true },
+    h('div', { class: 'modal-backdrop', onClick: () => closeBreakdown() }),
+    h(
+      'div',
+      { class: 'modal-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'word by word breakdown' },
+      modalTitle,
+      modalEnglish,
+      parts,
+      h('button', { type: 'button', class: 'btn modal-close', onClick: () => closeBreakdown() }, 'close'),
+    ),
+  );
   const notice = h('div', { class: 'notice', role: 'status' });
+  const help = h('div', { class: 'help', 'aria-live': 'polite' });
+  const notes = h('div', { class: 'notes-slot' });
+  const tip = h('div', { class: 'note-tip', role: 'tooltip' });
+  let tipTimer = 0;
   const restartBtn = h(
     'button',
     { type: 'button', class: 'restart', title: 'restart test (tab + enter)', 'aria-label': 'restart test', onClick: () => start() },
@@ -39,6 +67,9 @@ export function testPage(ctx: AppContext): Page {
     words,
     typed,
     meaning,
+    help,
+    notes,
+    tip,
     notice,
     h('div', { class: 'restart-row' }, restartBtn),
     h('p', { class: 'hint' }, 'tab + enter: restart · esc: command line'),
@@ -88,7 +119,7 @@ export function testPage(ctx: AppContext): Page {
   const noHover = window.matchMedia('(hover: none)');
   const sheet = h('div', { class: 'sheet', hidden: true });
   const summary = h('button', { type: 'button', class: 'config-summary', 'aria-haspopup': 'dialog', onClick: () => openSheet() });
-  const el = h('section', { class: 'test' }, configBar, summary, play, results, sheet, capture);
+  const el = h('section', { class: 'test' }, configBar, summary, play, results, sheet, modal, capture);
   play.append(tapHint);
 
   /** Compact screens trade the pill rows for one summary line that opens the same choices in a sheet. */
@@ -187,6 +218,7 @@ export function testPage(ctx: AppContext): Page {
         : createSupplier({ source: s.source, script: s.script, language: s.language, bank: ctx.bank(), stats: () => history.kanaStats() }),
       s.mode === 'time' ? { type: 'time', amount: s.seconds } : { type: 'count', amount: s.count },
       s.onMistake,
+      s.pronunciation,
     );
     previous = null;
     results.hidden = true;
@@ -199,6 +231,11 @@ export function testPage(ctx: AppContext): Page {
 
   /** Elements showing each typing unit (a unit can sit in two places when it crosses a kanji boundary). */
   let unitEls: HTMLElement[][] = [];
+  /** Grammar of each unit while the patterns setting is on. */
+  let grammar: Grammar[] | null = null;
+  let unitNotes: Array<Note | null> = [];
+  /** Korean: which colour family each sound-changed syllable gets. */
+  let soundGroups: Array<SoundGroup | null> = [];
   /** Kanji shown over the units that read them, coloured by how those units went. */
   let kanjiEls: Array<{ el: HTMLElement; units: number[] }> = [];
 
@@ -207,7 +244,7 @@ export function testPage(ctx: AppContext): Page {
     const s = settings.get();
     const sentence = run.sentence;
     const unit = (i: number, text: string, first: boolean): HTMLElement => {
-      const el = h('span', { class: 'u', ...(first ? { 'data-r': run.units[i]?.opts[0] } : {}) }, text);
+      const el = h('span', { class: 'u', 'data-i': i, ...(first ? { 'data-r': run.units[i]?.opts[0] } : {}) }, text);
       (unitEls[i] ??= []).push(el);
       return el;
     };
@@ -256,7 +293,7 @@ export function testPage(ctx: AppContext): Page {
         // Furigana: the kana you type above the kanji. Small kanji: the kana as usual with the kanji above it.
         return furigana
           ? h('span', { class: 'fseg' }, h('span', { class: 'rt' }, ...els), base)
-          : h('span', { class: 'fseg' }, h('span', { class: 'rt' }, base), h('span', { class: 'rb' }, ...els));
+          : h('span', { class: 'fseg bracket' }, h('span', { class: 'rt' }, base), h('span', { class: 'rb' }, ...els));
       })
       .concat(
         chars.length > pos
@@ -268,11 +305,139 @@ export function testPage(ctx: AppContext): Page {
   function buildSentence(): void {
     words.lang = settings.get().language;
     words.replaceChildren(...buildWords());
+    const s = settings.get();
+    grammar =
+      s.patterns && s.source === 'sentences'
+        ? s.language === 'ja'
+          ? grammarOf(run.units, run.sentence.marks)
+          : koreanGrammar(run.sentence)
+        : null;
+    soundGroups = s.patterns && s.language === 'ko' && s.source === 'sentences' ? soundReasons(run.sentence.text).map((r) => r?.group ?? null) : [];
+    unitNotes = s.notes && s.source === 'sentences' ? notesByUnit(run.sentence) : [];
+    hideTip();
     paint();
     const next = run.sentence;
-    meaning.textContent =
-      settings.get().meaning === 'always' ? describe(next) : previous && settings.get().meaning === 'after' ? describe(previous) : '';
+    // Notes are for the sentence just finished, so they never give away the one being typed.
+    const chips = s.notes && previous && s.source === 'sentences' ? noteChips(s.language, previous.text, previous.marks) : null;
+    notes.replaceChildren(...(chips ? [chips] : []));
+    shown = settings.get().meaning === 'always' ? next : previous && settings.get().meaning === 'after' ? previous : null;
+    meaning.textContent = shown ? describe(shown) : '';
+    meaning.disabled = !shown?.words?.length;
+    closeBreakdown(false);
   }
+
+  /** The grammar note of the particle or ending each unit belongs to, for the hover tooltip. */
+  function notesByUnit(sentence: Sentence): Array<Note | null> {
+    const out: Array<Note | null> = run.units.map(() => null);
+    const starts: number[] = [];
+    let at = 0;
+    for (const u of run.units) {
+      starts.push(at);
+      at += Array.from(u.disp).length;
+    }
+    for (const piece of pieces(sentence.text, sentence.marks)) {
+      const note: Note = findNote(s_language(), piece) ?? {
+        language: s_language(),
+        kind: piece.kind,
+        keys: [],
+        title: piece.text,
+        name: piece.kind === 'particle' ? 'particle, no detailed note yet' : 'verb or adjective form, no detailed note yet',
+        says:
+          piece.kind === 'particle'
+            ? 'A particle: a short word that marks the role of the word before it.'
+            : 'The part of a verb or adjective that changes when it is conjugated, for example り in 取り (from 取る). It is not a separate word; it is the same word in another form.',
+        use:
+          piece.kind === 'particle'
+            ? 'This one is marked in the sentence data but is not in the grammar notes yet.'
+            : 'Look at the dictionary form of the word to see which form this is. Endings that are words of their own, like ます or た, have their own notes.',
+        examples: [],
+      };
+      starts.forEach((start, i) => {
+        if (start >= piece.at && start < piece.at + piece.len) out[i] = note;
+      });
+    }
+    if (s_language() === 'ko') {
+      soundReasons(sentence.text).forEach((r, i) => {
+        if (!r || out[i] || !run.units[i]) return;
+        out[i] = {
+          language: 'ko',
+          kind: 'sound',
+          keys: [],
+          title: `${r.written} → ${r.said}`,
+          name: `sound change: ${r.rule}`,
+          says: `Written ${r.written}, said ${r.said}.`,
+          use: r.why,
+          examples: [],
+        };
+      });
+    }
+    return out;
+  }
+  const s_language = (): 'ja' | 'ko' => (settings.get().language === 'ko' ? 'ko' : 'ja');
+
+  function showTip(el: HTMLElement): void {
+    const i = Number(el.dataset.i);
+    const note = unitNotes[i];
+    if (!note || (run.status[i] !== 'pending' && run.status[i] !== undefined)) return hideTip();
+    tip.replaceChildren(noteCard(note));
+    window.clearTimeout(tipTimer);
+    tip.classList.add('show');
+    const box = el.getBoundingClientRect();
+    const host = play.getBoundingClientRect();
+    const width = Math.min(360, host.width);
+    tip.style.width = `${width}px`;
+    tip.style.left = `${Math.max(0, Math.min(box.left - host.left + box.width / 2 - width / 2, host.width - width))}px`;
+    // The tooltip starts right under the word (its own top padding is the gap), so the pointer can travel into it.
+    tip.style.top = `${box.bottom - host.top}px`;
+  }
+
+  /** Fades out after a short grace period, so the pointer can move from the word into the tooltip to select its text. */
+  function hideTip(now = true): void {
+    window.clearTimeout(tipTimer);
+    if (now) tip.classList.remove('show');
+    else tipTimer = window.setTimeout(() => tip.classList.remove('show'), 160);
+  }
+
+  /** Korean: particles from the sentence data, and the syllables that are said differently from how they are written. */
+  function koreanGrammar(sentence: Sentence): Grammar[] {
+    const base = grammarOf(run.units, sentence.marks);
+    const { changed } = pronounceKorean(sentence.text);
+    return run.units.map((_, i) => (changed[i] ? 'sound' : (base?.[i] ?? 'plain')));
+  }
+
+  /** Clicking the meaning line opens a dialog with the word-by-word breakdown of that sentence. */
+  function openBreakdown(): void {
+    if (!shown?.words?.length) return;
+    const sentence = shown;
+    const language = settings.get().language === 'ko' ? 'ko' : 'ja';
+    modalTitle.textContent = sentence.original ?? sentence.text;
+    modalTitle.lang = language;
+    modalEnglish.textContent = sentence.english ?? '';
+    parts.replaceChildren();
+    modal.hidden = false;
+    meaning.setAttribute('aria-expanded', 'true');
+    (modal.querySelector('.modal-close') as HTMLElement).focus({ preventScroll: true });
+    void loadGloss(language).then((gloss) => {
+      if (modal.hidden || shown !== sentence) return;
+      const list = breakdown(sentence, language, gloss);
+      parts.replaceChildren(...(list ? [list] : []));
+    });
+  }
+  function closeBreakdown(refocus = true): void {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    meaning.setAttribute('aria-expanded', 'false');
+    if (refocus) capture.focus({ preventScroll: true });
+  }
+  meaning.addEventListener('click', openBreakdown);
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      closeBreakdown();
+    }
+  });
+  // The dialog is text to read and copy: clicking in it must not hand focus to the typing field.
+  for (const type of ['pointerdown', 'click']) modal.addEventListener(type, (e) => e.stopPropagation());
 
   const describe = (s: Sentence): string => (s.english ? (s.original ? `${s.original}  |  ${s.english}` : s.english) : '');
 
@@ -280,8 +445,14 @@ export function testPage(ctx: AppContext): Page {
     words.classList.toggle('romaji', settings.get().showRomaji);
     unitEls.forEach((els, i) => {
       const status = run.status[i];
+      const pending = status !== 'wrong' && status !== 'correct';
+      const tint =
+        pending && grammar?.[i] && grammar[i] !== 'plain' ? ` g-${grammar[i]}${grammar[i] === 'sound' && soundGroups[i] ? ` s-${soundGroups[i]}` : ''}` : '';
       const cls =
-        'u' + (status === 'wrong' ? ' wrong' : status === 'correct' ? ' ok' : '') + (i === run.idx ? ` cur${wrong ? ' bad' : ''}` : '');
+        'u' +
+        tint +
+        (status === 'wrong' ? ' wrong' : status === 'correct' ? ' ok' : '') +
+        (i === run.idx ? ` cur${wrong ? ' bad' : ''}` : '');
       for (const el of els) el.className = cls;
     });
     for (const { el, units } of kanjiEls) {
@@ -290,6 +461,19 @@ export function testPage(ctx: AppContext): Page {
       el.className = 'kb' + (wrongOne ? ' wrong' : done ? ' ok' : units.includes(run.idx) ? ' cur' : '');
     }
     typed.textContent = run.buf;
+    paintHelp();
+  }
+
+  /** After repeated misses on one syllable: what to type for it, and for Hangul which letter is which. */
+  function paintHelp(): void {
+    const unit = settings.get().hints ? run.struggling : null;
+    if (!unit) return void help.replaceChildren();
+    const letters = unit.parts?.length ? unit.parts.map((p) => `${p.key} ${jamoRoman(p.key)}`).join('  ·  ') : '';
+    help.replaceChildren(
+      h('span', { class: 'help-kana', lang: settings.get().language }, unit.disp),
+      h('span', { class: 'help-keys' }, unit.opts[0] ?? ''),
+      ...(letters ? [h('span', { class: 'help-parts', lang: 'ko' }, letters)] : []),
+    );
   }
 
   const clock = (seconds: number): string => {
@@ -384,6 +568,7 @@ export function testPage(ctx: AppContext): Page {
             ),
           ),
           h('div', { class: 'review-meaning' }, describe(r.sentence)),
+          noteChips(lang === 'ko' ? 'ko' : 'ja', r.sentence.text, r.sentence.marks),
         ),
       ),
     );
@@ -445,6 +630,7 @@ export function testPage(ctx: AppContext): Page {
   }
 
   function onKeyDown(e: KeyboardEvent): void {
+    if (!modal.hidden) return;
     if (ctx.isPaletteOpen() || (isTextField(e.target) && e.target !== capture)) return;
     // A button the user reached with the keyboard keeps its normal behaviour: space and enter activate it.
     const focused = document.activeElement;
@@ -486,6 +672,7 @@ export function testPage(ctx: AppContext): Page {
   function pressChar(key: string): void {
     if (!results.hidden) return;
     notice.textContent = '';
+    hideTip();
     const wasStarted = run.started;
     const sentencesBefore = run.sentencesDone;
     const before = run.sentence;
@@ -521,6 +708,16 @@ export function testPage(ctx: AppContext): Page {
     }
   });
 
+  words.addEventListener('mouseover', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('.u[data-i]');
+    if (el) showTip(el);
+    else hideTip(false);
+  });
+  words.addEventListener('mouseleave', () => hideTip(false));
+  tip.addEventListener('mouseenter', () => window.clearTimeout(tipTimer));
+  tip.addEventListener('mouseleave', () => hideTip(false));
+  // Selecting the text of the tooltip must not hand the focus to the typing field or restart anything.
+  for (const type of ['pointerdown', 'click']) tip.addEventListener(type, (e) => e.stopPropagation());
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('mousemove', onMouseMove);
   ctx.restartTest = start;

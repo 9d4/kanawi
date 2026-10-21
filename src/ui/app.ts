@@ -167,6 +167,10 @@ export async function mountApp(
       ...(s.language === 'ja' ? setting('kanji', 'kanji', kanjiLabel) : []),
       ...setting('font', 'font', String),
       { group: 'toggle', title: 'show romaji', run: () => settings.set('showRomaji', !s.showRomaji) },
+      { group: 'toggle', title: 'grammar colours', run: () => settings.set('patterns', !s.patterns) },
+      { group: 'toggle', title: 'grammar notes', run: () => settings.set('notes', !s.notes) },
+      { group: 'toggle', title: 'struggle hints', run: () => settings.set('hints', !s.hints) },
+      { group: 'toggle', title: 'pronunciation', run: () => settings.set('pronunciation', !s.pronunciation) },
       ...THEMES.map((t) => ({
         group: 'theme',
         title: t.name,
