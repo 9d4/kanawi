@@ -6,6 +6,8 @@ export interface Completion {
   /** Milliseconds since the run started. */
   t: number;
   kana: number;
+  /** Letters typed for this unit (its romaji length). */
+  keys: number;
   wrong: boolean;
 }
 
@@ -138,7 +140,7 @@ export class Run {
       s.ms += Math.max(0, t - this.lastDone);
       s.t++;
     }
-    this.completions.push({ t, kana: unit.disp.length, wrong });
+    this.completions.push({ t, kana: unit.disp.length, keys: this.buf.length, wrong });
     this.status[this.idx] = wrong ? 'wrong' : 'correct';
     this.lastDone = t;
     this.hadError = false;

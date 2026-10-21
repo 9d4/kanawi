@@ -89,6 +89,9 @@ describe('computeStats', () => {
     expect(s.accuracy).toBe(100);
     expect(s.kana).toBe(2);
     expect(s.kpm).toBeGreaterThan(0);
+    // 4 correct letters (ka + na), 5 letters per word, like Monkeytype.
+    expect(s.wpm).toBe(Math.round((4 / 5 / s.seconds) * 60));
+    expect(s.rawWpm).toBe(s.wpm);
     expect(s.series.kpm.length).toBeGreaterThan(0);
   });
 

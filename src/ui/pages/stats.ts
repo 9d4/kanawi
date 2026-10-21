@@ -43,6 +43,7 @@ export function statsPage(ctx: AppContext): Page {
         card('time typing', formatDuration(sum.seconds)),
         card('kana typed', String(sum.kana)),
         card('best kpm', String(sum.bestKpm)),
+        card('best wpm', sum.bestWpm ? String(sum.bestWpm) : '-'),
         card('avg kpm (last 10)', String(sum.avgKpm)),
         card('avg accuracy (last 10)', `${sum.avgAccuracy}%`),
       ),
@@ -85,11 +86,18 @@ export function statsPage(ctx: AppContext): Page {
       weakList(ctx.history.kanaStats()),
       h('h2', {}, 'recent tests'),
       table(
-        ['when', 'test', 'kpm', 'accuracy', 'consistency'],
+        ['when', 'test', 'kpm', 'wpm', 'accuracy', 'consistency'],
         results
           .slice(-15)
           .reverse()
-          .map((r) => [new Date(r.ts).toLocaleString(), modeLabel(r), String(r.kpm), `${r.accuracy}%`, `${r.consistency}%`]),
+          .map((r) => [
+            new Date(r.ts).toLocaleString(),
+            modeLabel(r),
+            String(r.kpm),
+            r.wpm === undefined ? '-' : String(r.wpm),
+            `${r.accuracy}%`,
+            `${r.consistency}%`,
+          ]),
       ),
     );
   }

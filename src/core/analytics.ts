@@ -7,6 +7,8 @@ export interface TestResult {
   source: string;
   script: string;
   kpm: number;
+  /** Missing in results saved before wpm existed. */
+  wpm?: number;
   raw: number;
   accuracy: number;
   consistency: number;
@@ -20,6 +22,7 @@ export interface Summary {
   seconds: number;
   kana: number;
   bestKpm: number;
+  bestWpm: number;
   avgKpm: number;
   avgAccuracy: number;
 }
@@ -34,6 +37,7 @@ export function summarize(history: readonly TestResult[], recent = 10): Summary 
     seconds: history.reduce((a, r) => a + r.seconds, 0),
     kana: history.reduce((a, r) => a + r.kana, 0),
     bestKpm: history.reduce((m, r) => Math.max(m, r.kpm), 0),
+    bestWpm: history.reduce((m, r) => Math.max(m, r.wpm ?? 0), 0),
     avgKpm: Math.round(avg(last.map((r) => r.kpm))),
     avgAccuracy: Math.round(avg(last.map((r) => r.accuracy)) * 10) / 10,
   };

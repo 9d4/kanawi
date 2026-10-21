@@ -12,6 +12,9 @@ export interface Series {
 
 export interface RunStats {
   kpm: number;
+  /** Monkeytype-equivalent: correct letters typed, 5 letters per word. */
+  wpm: number;
+  rawWpm: number;
   raw: number;
   accuracy: number;
   consistency: number;
@@ -41,11 +44,13 @@ export function computeStats(run: Run, now: number): RunStats {
 
   let correct = 0;
   let all = 0;
+  let correctKeys = 0;
   for (const c of run.completions) {
     const b = Math.min(buckets - 1, Math.floor(c.t / 1000));
     rawPerSec[b] = (rawPerSec[b] ?? 0) + c.kana;
     all += c.kana;
     if (!c.wrong) {
+      correctKeys += c.keys;
       correctPerSec[b] = (correctPerSec[b] ?? 0) + c.kana;
       correct += c.kana;
     }
@@ -66,6 +71,8 @@ export function computeStats(run: Run, now: number): RunStats {
 
   return {
     kpm: Math.round((correct / seconds) * 60),
+    wpm: Math.round((correctKeys / 5 / seconds) * 60),
+    rawWpm: Math.round((run.keystrokes / 5 / seconds) * 60),
     raw: Math.round((all / seconds) * 60),
     accuracy: run.keystrokes === 0 ? 100 : Math.round(((run.keystrokes - run.wrongKeystrokes) / run.keystrokes) * 1000) / 10,
     consistency: consistency(rawSeries),
