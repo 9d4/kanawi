@@ -50,6 +50,7 @@ body {
   color: var(--text);
   font-family: var(--jp);
   min-height: 100vh;
+  min-height: 100dvh;
   transition:
     background-color 0.25s,
     color 0.25s;
@@ -95,6 +96,7 @@ button {
   margin: 0 auto;
   padding: 0 20px;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -190,6 +192,7 @@ body.typing .hint {
 
 /* typing */
 .play {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -781,9 +784,9 @@ td {
   border: 0;
 }
 .capture {
-  position: fixed;
+  position: absolute;
   left: 0;
-  bottom: 0;
+  top: 0;
   width: 1px;
   height: 1px;
   opacity: 0;
@@ -952,4 +955,103 @@ td {
 .rt .kb {
   padding: 0;
   border-bottom: 0;
+}
+
+/* compact config: one summary line that opens a sheet */
+.config-summary,
+.sheet {
+  display: none;
+}
+.config-summary {
+  background: var(--bg-alt);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--sub);
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin: 8px auto 28px;
+  max-width: 100%;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+.sheet:not([hidden]) {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.sheet-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--bg-alt);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sheet-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sheet-row > span {
+  color: var(--sub);
+  font-size: 13px;
+}
+.sheet-row .seg {
+  background: var(--bg);
+  flex-wrap: wrap;
+}
+.sheet-done {
+  align-self: stretch;
+  justify-content: center;
+}
+body.sheet-open {
+  overflow: hidden;
+}
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  .config {
+    display: none;
+  }
+  .config-summary {
+    display: block;
+  }
+  .tap-hint {
+    display: block;
+    text-align: center;
+    color: var(--sub);
+    font-size: 13px;
+    margin: 0;
+  }
+  .kbd-on .tap-hint {
+    visibility: hidden;
+  }
+  .play {
+    min-height: 40dvh;
+  }
+  body.typing .config-summary {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* On touch there is no mouse to bring the chrome back, so it leaves the layout while typing. */
+@media (hover: none) {
+  body.typing header,
+  body.typing footer,
+  body.typing .config-summary,
+  body.typing .hint {
+    display: none;
+  }
 }

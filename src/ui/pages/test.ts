@@ -69,37 +69,107 @@ export function testPage(ctx: AppContext): Page {
     if (!typedNow.startsWith(SENTINEL)) return;
     for (const ch of typedNow.slice(1)) pressChar(ch);
   });
-  const tapHint = h('p', { class: 'tap-hint' }, 'tap the sentence to open the keyboard');
-  words.addEventListener('pointerdown', () => capture.focus());
-  const el = h('section', { class: 'test' }, configBar, play, results, capture);
+  const tapHint = h('p', { class: 'tap-hint' }, 'tap here to open the keyboard');
+  // Focus from the click, not pointerdown: iOS only opens the keyboard from a click, and a focus set during
+  // pointerdown is undone by the browser's own tap handling, which closed the keyboard at once. Skipping the
+  // default on pointerdown keeps that handling from stealing the focus.
+  play.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' && !(e.target as HTMLElement).closest('button')) e.preventDefault();
+  });
+  play.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    capture.focus({ preventScroll: true });
+  });
+  const keyboardState = (): void => {
+    el.classList.toggle('kbd-on', document.activeElement === capture);
+  };
+  capture.addEventListener('focus', keyboardState);
+  capture.addEventListener('blur', keyboardState);
+  const noHover = window.matchMedia('(hover: none)');
+  const sheet = h('div', { class: 'sheet', hidden: true });
+  const summary = h('button', { type: 'button', class: 'config-summary', 'aria-haspopup': 'dialog', onClick: () => openSheet() });
+  const el = h('section', { class: 'test' }, configBar, summary, play, results, sheet, capture);
   play.append(tapHint);
+
+  /** Compact screens trade the pill rows for one summary line that opens the same choices in a sheet. */
+  function openSheet(): void {
+    sheet.hidden = false;
+    document.body.classList.add('sheet-open');
+    (sheet.querySelector('.sheet-done') as HTMLElement | null)?.focus({ preventScroll: true });
+  }
+  sheet.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      closeSheet();
+    }
+  });
+  function closeSheet(): void {
+    sheet.hidden = true;
+    document.body.classList.remove('sheet-open');
+    summary.focus({ preventScroll: true });
+  }
 
   function buildConfig(): void {
     const s = settings.get();
-    configBar.replaceChildren(
+    const sentences = s.source === 'sentences';
+    const timed = s.mode === 'time';
+    const groups: Array<[string, HTMLElement | null]> = [
+      ['language', segmented(CHOICES.language, s.language, (v) => void ctx.setLanguage(v), languageLabel)],
+      ['source', segmented(SOURCES[s.language], s.source, (v) => settings.set('source', v))],
+      [
+        'level',
+        sentences ? segmented(setsOf(s.language), activeSet(s), (v: SetId) => void ctx.setSet(v), setLabel, setHint(s.language)) : null,
+      ],
+      [
+        'script',
+        s.language === 'ja' && sentences ? segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel) : null,
+      ],
+      ['mode', segmented(CHOICES.mode, s.mode, (v) => settings.set('mode', v))],
+      [
+        timed ? 'seconds' : 'sentences',
+        timed
+          ? segmented(
+              CHOICES.seconds,
+              s.seconds,
+              (v) => settings.set('seconds', v),
+              (v) => `${v}s`,
+            )
+          : segmented(CHOICES.count, s.count, (v) => settings.set('count', v)),
+      ],
+    ];
+    configBar.replaceChildren(...groups.map(([, g]) => g ?? ''));
+    // The sheet needs its own controls: an element can only live in one place.
+    const rows = groups.filter(([, g]) => g).map(([label]) => label);
+    const again = [
       segmented(CHOICES.language, s.language, (v) => void ctx.setLanguage(v), languageLabel),
       segmented(SOURCES[s.language], s.source, (v) => settings.set('source', v)),
-      s.source === 'sentences'
-        ? segmented(setsOf(s.language), activeSet(s), (v: SetId) => void ctx.setSet(v), setLabel, setHint(s.language))
-        : '',
-      s.language === 'ja' && s.source === 'sentences'
-        ? segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel)
-        : '',
-      segmented(
-        CHOICES.mode,
-        s.mode,
-        (v) => settings.set('mode', v),
-        (v) => (v === 'count' ? 'count' : 'time'),
-      ),
-      s.mode === 'count'
-        ? segmented(CHOICES.count, s.count, (v) => settings.set('count', v))
-        : segmented(
+      sentences ? segmented(setsOf(s.language), activeSet(s), (v: SetId) => void ctx.setSet(v), setLabel, setHint(s.language)) : null,
+      s.language === 'ja' && sentences ? segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel) : null,
+      segmented(CHOICES.mode, s.mode, (v) => settings.set('mode', v)),
+      timed
+        ? segmented(
             CHOICES.seconds,
             s.seconds,
             (v) => settings.set('seconds', v),
             (v) => `${v}s`,
-          ),
+          )
+        : segmented(CHOICES.count, s.count, (v) => settings.set('count', v)),
+    ].filter((g): g is HTMLElement => g !== null);
+    sheet.replaceChildren(
+      h('div', { class: 'sheet-backdrop', onClick: closeSheet }),
+      h(
+        'div',
+        { class: 'sheet-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'test options' },
+        ...again.map((g, i) => h('div', { class: 'sheet-row' }, h('span', {}, rows[i] ?? ''), g)),
+        h('button', { type: 'button', class: 'btn sheet-done', onClick: closeSheet }, 'done'),
+      ),
     );
+    const parts = [languageLabel(s.language), s.source];
+    if (sentences) parts.push(setLabel(activeSet(s)));
+    if (s.language === 'ja' && sentences) parts.push(scriptLabel(s.script));
+    parts.push(timed ? `${s.seconds}s` : `${s.count} sentences`);
+    summary.textContent = parts.join(' · ');
+    summary.setAttribute('aria-label', `test options: ${parts.join(', ')}`);
   }
 
   /** Plays the same sentences again, in order, and starts over from the first if a timed run needs more. */
@@ -437,7 +507,10 @@ export function testPage(ctx: AppContext): Page {
     paintLive();
   }
 
-  const onMouseMove = (): void => document.body.classList.remove('typing');
+  // On touch the emulated mouse move after a tap would bring the header back mid-sentence and shift the layout.
+  const onMouseMove = (): void => {
+    if (!noHover.matches) document.body.classList.remove('typing');
+  };
   const unsubscribe = settings.subscribe((_, key) => {
     if (RESTART_KEYS.includes(key)) {
       buildConfig();
@@ -460,7 +533,7 @@ export function testPage(ctx: AppContext): Page {
       window.clearInterval(ticker);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('mousemove', onMouseMove);
-      document.body.classList.remove('typing');
+      document.body.classList.remove('typing', 'sheet-open');
       ctx.restartTest = null;
       unsubscribe();
     },
