@@ -54,12 +54,15 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
   const nav = h('nav', { 'aria-label': 'main' });
   const main = h('main', { id: 'main' });
   const header = h('header', {}, h('a', { class: 'logo', href: '#/' }, 'kana', h('b', {}, 'wi')), nav);
+  const themeBtn = h('button', { type: 'button', class: 'theme-btn', title: 'change theme (command line)', onClick: () => showPalette() });
   const footer = h(
     'footer',
     {},
     h('span', { class: 'kb-only' }, h('kbd', {}, 'tab'), ' + ', h('kbd', {}, 'enter'), ' restart'),
     h('span', { class: 'kb-only' }, h('kbd', {}, 'esc'), ' command line'),
     h('button', { type: 'button', class: 'cmd-btn', onClick: () => showPalette() }, 'command line'),
+    themeBtn,
+    h('span', { class: 'version' }, `v${__APP_VERSION__}`),
   );
   root.replaceChildren(header, main, footer);
 
@@ -86,6 +89,7 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
   function applyAppearance(): void {
     const s = settings.get();
     applyTheme(themeById(s.theme));
+    themeBtn.textContent = themeById(s.theme).name;
     document.documentElement.dataset.size = s.fontSize;
   }
 
@@ -121,6 +125,7 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
       ...setting('sentences', 'count', String),
       ...setting('seconds', 'seconds', (v) => `${v}s`),
       ...setting('on mistake', 'onMistake', String),
+      ...setting('main speed', 'headline', String),
       { group: 'toggle', title: 'show romaji', run: () => settings.set('showRomaji', !s.showRomaji) },
       ...THEMES.map((t) => ({
         group: 'theme',

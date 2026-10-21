@@ -6,6 +6,10 @@ export interface Series {
   kpm: number[];
   /** Kana per minute completed during each second, correct or not. */
   raw: number[];
+  /** Cumulative Monkeytype-style wpm (correct letters / 5), one value per elapsed second. */
+  wpm: number[];
+  /** Letters typed during each second, right or wrong, as wpm. */
+  rawWpm: number[];
   /** Mistakes made during each second. */
   errors: number[];
 }
@@ -21,6 +25,9 @@ export interface RunStats {
   seconds: number;
   kana: number;
   errors: number;
+  /** Letters typed correctly and in total, for the "letters" figure. */
+  correctKeys: number;
+  keystrokes: number;
   series: Series;
 }
 
@@ -41,6 +48,8 @@ export function computeStats(run: Run, now: number): RunStats {
   const rawPerSec = new Array<number>(buckets).fill(0);
   const correctPerSec = new Array<number>(buckets).fill(0);
   const errors = new Array<number>(buckets).fill(0);
+  const correctKeysPerSec = new Array<number>(buckets).fill(0);
+  const keysPerSec = new Array<number>(buckets).fill(0);
 
   let correct = 0;
   let all = 0;
@@ -51,9 +60,14 @@ export function computeStats(run: Run, now: number): RunStats {
     all += c.kana;
     if (!c.wrong) {
       correctKeys += c.keys;
+      correctKeysPerSec[b] = (correctKeysPerSec[b] ?? 0) + c.keys;
       correctPerSec[b] = (correctPerSec[b] ?? 0) + c.kana;
       correct += c.kana;
     }
+  }
+  for (const t of run.keyTimes) {
+    const b = Math.min(buckets - 1, Math.floor(t / 1000));
+    keysPerSec[b] = (keysPerSec[b] ?? 0) + 1;
   }
   for (const m of run.mistakes) {
     const b = Math.min(buckets - 1, Math.floor(m.t / 1000));
@@ -67,6 +81,12 @@ export function computeStats(run: Run, now: number): RunStats {
     acc += v;
     return Math.round((acc / Math.min(i + 1, seconds)) * 60);
   });
+  let keyAcc = 0;
+  const wpmSeries = correctKeysPerSec.map((v, i) => {
+    keyAcc += v;
+    return Math.round((keyAcc / 5 / Math.min(i + 1, seconds)) * 60);
+  });
+  const rawWpmSeries = keysPerSec.map((v, i) => Math.round((v / 5 / span(i)) * 60));
   const rawSeries = rawPerSec.map((v, i) => Math.round((v / span(i)) * 60));
 
   return {
@@ -79,6 +99,8 @@ export function computeStats(run: Run, now: number): RunStats {
     seconds: Math.round(seconds * 10) / 10,
     kana: correct,
     errors: run.wrongKeystrokes,
-    series: { kpm: kpmSeries, raw: rawSeries, errors },
+    correctKeys,
+    keystrokes: run.keystrokes,
+    series: { kpm: kpmSeries, raw: rawSeries, wpm: wpmSeries, rawWpm: rawWpmSeries, errors },
   };
 }

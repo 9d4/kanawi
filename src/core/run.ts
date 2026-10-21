@@ -16,6 +16,13 @@ export interface MistakeEvent {
   t: number;
 }
 
+/** A sentence as the player left it, kept for the review list on the results screen. */
+export interface SentenceRecord {
+  sentence: Sentence;
+  units: Unit[];
+  status: UnitStatus[];
+}
+
 export type PressResult = 'ok' | 'wrong' | 'ignored';
 
 export class Run {
@@ -32,6 +39,12 @@ export class Run {
   readonly completions: Completion[] = [];
   readonly mistakes: MistakeEvent[] = [];
   readonly kana = new Map<string, KanaStat>();
+  /** Every sentence started, in order, so a test can be repeated exactly. */
+  readonly sentences: Sentence[] = [];
+  /** Sentences finished (or, for a timed run, reached), with how each unit went. */
+  readonly records: SentenceRecord[] = [];
+  /** Milliseconds since the start of every counted keystroke. */
+  readonly keyTimes: number[] = [];
   keystrokes = 0;
   wrongKeystrokes = 0;
 
@@ -93,6 +106,7 @@ export class Run {
     const unit = this.units[this.idx];
     if (!unit) return 'ignored';
     this.keystrokes++;
+    this.keyTimes.push(t);
     const attempt = this.buf + key;
 
     if (unit.opts.some((o) => o.startsWith(attempt))) {
@@ -106,6 +120,7 @@ export class Run {
     // A pending unit ("n" while "nn" is also valid) is complete; the key belongs to the next one.
     if (this.buf && unit.opts.includes(this.buf) && !this.isLastUnit()) {
       this.keystrokes--;
+      this.keyTimes.pop();
       this.completeUnit(t, now, false);
       return this.feed(key, t, now);
     }
@@ -172,6 +187,7 @@ export class Run {
   }
 
   private sentenceComplete(now: number): void {
+    this.record();
     this.sentencesDone++;
     if (this.limit.type === 'count' && this.sentencesDone >= this.limit.amount) {
       this.finish(now);
@@ -182,6 +198,7 @@ export class Run {
 
   private loadSentence(): void {
     this.sentence = this.next();
+    this.sentences.push(this.sentence);
     this.units = hasHangul(this.sentence.text) ? parseHangul(this.sentence.text) : parseKana(this.sentence.text);
     this.status = this.units.map(() => 'pending');
     this.idx = 0;
@@ -189,7 +206,13 @@ export class Run {
     this.hadError = false;
   }
 
+  private record(): void {
+    this.records.push({ sentence: this.sentence, units: this.units, status: [...this.status] });
+  }
+
   private finish(now: number): void {
+    // A timed run stops mid-sentence; a count run already recorded its last sentence.
+    if (this.idx > 0 && this.idx < this.units.length) this.record();
     this.finished = true;
     this.endedAt = now;
   }

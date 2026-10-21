@@ -340,7 +340,8 @@ body.typing .hint {
 .result-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px 40px;
+  justify-content: space-between;
+  gap: 20px 32px;
 }
 .result-actions {
   display: flex;
@@ -353,10 +354,86 @@ body.typing .hint {
   border-radius: var(--radius);
   padding: 12px;
 }
+.chart-box {
+  position: relative;
+}
 .chart {
   width: 100%;
   height: auto;
   display: block;
+  touch-action: pan-y;
+}
+.chart:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
+}
+.chart .cross {
+  stroke: var(--sub);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.chart-tip {
+  position: absolute;
+  top: 8px;
+  transform: translateX(12px);
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--sub);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font: 13px var(--mono);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.chart-tip.flip {
+  transform: translateX(calc(-100% - 12px));
+}
+.chart-tip[hidden] {
+  display: none;
+}
+.tip-title {
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+.tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tip-row i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tip-row span {
+  flex: 1;
+  margin-right: 12px;
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.review[hidden] {
+  display: none;
+}
+.review-text {
+  font-size: 22px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+.review-text .ok {
+  color: var(--text);
+}
+.review-text .wrong {
+  color: var(--error);
+}
+.review-meaning {
+  color: var(--sub);
+  font-size: 14px;
 }
 .chart .grid {
   stroke: var(--sub);
@@ -707,12 +784,19 @@ td {
 .cmd-btn {
   display: none;
 }
-.cmd-btn {
+.cmd-btn,
+.theme-btn {
   background: none;
   border: 0;
   color: var(--sub);
   font-size: 13px;
   padding: 0 8px;
+}
+.theme-btn:hover {
+  color: var(--text);
+}
+.version {
+  align-self: center;
 }
 .links {
   display: flex;
@@ -753,7 +837,8 @@ td {
   .logo,
   .restart,
   .btn,
-  .cmd-btn {
+  .cmd-btn,
+  .theme-btn {
     min-height: 44px;
     display: inline-flex;
     align-items: center;

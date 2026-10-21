@@ -75,6 +75,11 @@ export function settingsPage(ctx: AppContext): Page {
         ),
       ),
       field(
+        'main speed',
+        'the big number on the results screen. wpm counts letters like Monkeytype (5 letters per word), so you can compare with it. native counts kana or syllables per minute.',
+        segmented(CHOICES.headline, s.headline, (v) => settings.set('headline', v)),
+      ),
+      field(
         'text size',
         undefined,
         segmented(CHOICES.fontSize, s.fontSize, (v) => settings.set('fontSize', v)),

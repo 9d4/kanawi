@@ -36,6 +36,8 @@ export function statsPage(ctx: AppContext): Page {
     const card = (label: string, value: string): HTMLElement => h('div', { class: 'card' }, h('span', {}, label), h('strong', {}, value));
     const recent = results.slice(-50);
     const labels = recent.map((_, i) => String(results.length - recent.length + i + 1));
+    const pointTitle = (i: number): string =>
+      `test ${labels[i]}, ${new Date(recent[i]?.ts ?? 0).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
 
     el.replaceChildren(
       h(
@@ -56,6 +58,8 @@ export function statsPage(ctx: AppContext): Page {
         lineChart({
           series: [{ label: 'kpm', values: recent.map((r) => r.kpm), color: 'var(--main)' }],
           labels,
+          pointTitle,
+          yLabel: words.perMin,
           summary: `${words.perMin} over your last ${recent.length} ${recent.length === 1 ? 'test' : 'tests'}, newest on the right. Latest ${recent[recent.length - 1]?.kpm ?? 0}.`,
         }),
       ),
@@ -66,6 +70,8 @@ export function statsPage(ctx: AppContext): Page {
         lineChart({
           series: [{ label: 'accuracy', values: recent.map((r) => r.accuracy), color: 'var(--text)' }],
           labels,
+          pointTitle,
+          yLabel: 'accuracy %',
           summary: `Accuracy percent over your last ${recent.length} ${recent.length === 1 ? 'test' : 'tests'}, newest on the right. Latest ${recent[recent.length - 1]?.accuracy ?? 0}%.`,
         }),
       ),

@@ -96,11 +96,19 @@ export function testPage(ctx: AppContext): Page {
     );
   }
 
-  function start(): void {
+  /** Plays the same sentences again, in order, and starts over from the first if a timed run needs more. */
+  function replaySupplier(list: readonly Sentence[]): () => Sentence {
+    let i = 0;
+    return () => list[i++ % list.length] as Sentence;
+  }
+
+  function start(replay?: readonly Sentence[]): void {
     const s = settings.get();
     window.clearInterval(ticker);
     run = new Run(
-      createSupplier({ source: s.source, script: s.script, language: s.language, bank: ctx.bank(), stats: () => history.kanaStats() }),
+      replay?.length
+        ? replaySupplier(replay)
+        : createSupplier({ source: s.source, script: s.script, language: s.language, bank: ctx.bank(), stats: () => history.kanaStats() }),
       s.mode === 'time' ? { type: 'time', amount: s.seconds } : { type: 'count', amount: s.count },
       s.onMistake,
     );
@@ -182,31 +190,70 @@ export function testPage(ctx: AppContext): Page {
   function showResults(result: TestResult, stats: RunStats, isBest: boolean): void {
     play.hidden = true;
     results.hidden = false;
+    const native = unitWords(result.language);
+    const useWpm = settings.get().headline === 'wpm';
+    const main = useWpm
+      ? { rate: 'wpm', value: stats.wpm, raw: stats.rawWpm, line: stats.series.wpm, rawLine: stats.series.rawWpm, axis: 'words per minute' }
+      : { rate: native.rate, value: stats.kpm, raw: stats.raw, line: stats.series.kpm, rawLine: stats.series.raw, axis: native.perMin };
+    const other = useWpm ? { rate: native.rate, value: stats.kpm } : { rate: 'wpm', value: stats.wpm };
     const chart = lineChart({
       series: [
-        { label: 'kpm', values: stats.series.kpm, color: 'var(--main)' },
-        { label: 'raw', values: stats.series.raw, color: 'var(--sub)', dashed: true },
+        { label: main.rate, values: main.line, color: 'var(--main)' },
+        { label: 'raw', values: main.rawLine, color: 'var(--sub)', dashed: true },
       ],
-      labels: stats.series.kpm.map((_, i) => String(i + 1)),
-      summary: `${unitWords(result.language).perMin} for each second of the test. Final speed ${stats.kpm}, raw ${stats.raw}, ${stats.errors} mistakes.`,
-      markers: stats.series.errors.flatMap((n, i) => Array<number>(Math.min(n, 3)).fill(i)),
+      errors: { label: 'mistakes', values: stats.series.errors },
+      yLabel: main.axis,
+      labels: main.line.map((_, i) => String(i + 1)),
+      pointTitle: (i) => `second ${i + 1}`,
+      summary: `${main.axis} for each second of the test. Final speed ${main.value}, raw ${main.raw}, ${stats.errors} mistakes. Use the left and right arrow keys to read each second.`,
     });
-    const stat = (label: string, value: string, big = false): HTMLElement =>
-      h('div', { class: big ? 'stat big' : 'stat' }, h('span', {}, label), h('strong', {}, value));
+    const stat = (label: string, value: string, big = false, hint?: string): HTMLElement =>
+      h('div', { class: big ? 'stat big' : 'stat', title: hint }, h('span', {}, label), h('strong', {}, value));
     const weakBtn = stats.errors
+      ? h(
+          'button',
+          { type: 'button', class: 'btn', onClick: () => settings.set('source', 'weak') },
+          `drill weak ${result.language === 'ko' ? 'letters' : 'kana'}`,
+        )
+      : null;
+    const again = h('button', { type: 'button', class: 'btn primary', id: 'again', onClick: () => start() }, 'next test  (enter)');
+    const repeat = h('button', { type: 'button', class: 'btn', onClick: () => start(run.sentences.slice()) }, 'repeat test');
+    const lang = result.language ?? 'ja';
+    const review = h(
+      'div',
+      { class: 'review', id: 'review', hidden: true },
+      ...run.records.map((r) =>
+        h(
+          'div',
+          { class: 'review-item' },
+          h(
+            'div',
+            { class: 'review-text', lang },
+            ...r.units.map((u, i) =>
+              h('span', { class: r.status[i] === 'wrong' ? 'wrong' : r.status[i] === 'correct' ? 'ok' : '' }, u.disp),
+            ),
+          ),
+          h('div', { class: 'review-meaning' }, describe(r.sentence)),
+        ),
+      ),
+    );
+    const reviewBtn = run.records.length
       ? h(
           'button',
           {
             type: 'button',
             class: 'btn',
+            'aria-expanded': 'false',
+            'aria-controls': 'review',
             onClick: () => {
-              settings.set('source', 'weak');
+              review.hidden = !review.hidden;
+              reviewBtn?.setAttribute('aria-expanded', String(!review.hidden));
+              if (reviewBtn) reviewBtn.textContent = review.hidden ? 'show sentences' : 'hide sentences';
             },
           },
-          'drill weak kana',
+          'show sentences',
         )
       : null;
-    const again = h('button', { type: 'button', class: 'btn primary', id: 'again', onClick: () => start() }, 'next test  (enter)');
     results.replaceChildren(
       h(
         'div',
@@ -214,9 +261,8 @@ export function testPage(ctx: AppContext): Page {
         h(
           'div',
           { class: 'result-main' },
-          stat(unitWords(result.language).rate, String(stats.kpm), true),
-          stat('wpm', String(stats.wpm), true),
-          stat('accuracy', `${stats.accuracy}%`, true),
+          stat(main.rate, String(main.value), true),
+          stat('acc', `${stats.accuracy}%`, true),
           isBest ? h('div', { class: 'badge' }, 'new personal best') : null,
         ),
         h(
@@ -226,7 +272,7 @@ export function testPage(ctx: AppContext): Page {
           h(
             'div',
             { class: 'legend' },
-            h('span', { class: 'k main' }, unitWords(result.language).perMin),
+            h('span', { class: 'k main' }, main.rate),
             h('span', { class: 'k sub' }, 'raw'),
             h('span', { class: 'k miss' }, '× mistake'),
           ),
@@ -236,14 +282,14 @@ export function testPage(ctx: AppContext): Page {
         'div',
         { class: 'result-row' },
         stat('test', modeLabel(result)),
-        stat('raw', String(stats.raw)),
-        stat('raw wpm', String(stats.rawWpm)),
+        stat(other.rate, String(other.value)),
+        stat('raw', String(main.raw)),
+        stat('letters', `${stats.correctKeys}/${stats.errors}`, false, 'correct letters / mistakes'),
         stat('consistency', `${stats.consistency}%`),
         stat('time', `${stats.seconds}s`),
-        stat(unitWords(result.language).unit, String(stats.kana)),
-        stat('mistakes', String(stats.errors)),
       ),
-      h('div', { class: 'result-actions' }, again, weakBtn),
+      h('div', { class: 'result-actions' }, again, repeat, reviewBtn, weakBtn),
+      review,
     );
     again.focus({ preventScroll: true });
   }

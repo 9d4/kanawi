@@ -97,6 +97,32 @@ describe('backspace', () => {
   });
 });
 
+describe('records', () => {
+  it('keeps every sentence and how each kana went', () => {
+    const run = makeRun(['かな', 'ねこ']);
+    type(run, 'xnaneko');
+    expect(run.sentences.map((x) => x.text)).toEqual(['かな', 'ねこ']);
+    expect(run.records).toHaveLength(2);
+    expect(run.records[0]?.status).toEqual(['wrong', 'correct']);
+    expect(run.records[1]?.status).toEqual(['correct', 'correct']);
+  });
+
+  it('keeps the unfinished sentence when a timed run ends', () => {
+    const run = makeRun(['かな'], { type: 'time', amount: 1 });
+    run.press('k', 100);
+    run.press('a', 200);
+    run.tick(1200);
+    expect(run.records).toHaveLength(1);
+    expect(run.records[0]?.status).toEqual(['correct', 'pending']);
+  });
+
+  it('times every counted keystroke', () => {
+    const run = makeRun(['んか']);
+    type(run, 'nka', 0, 100);
+    expect(run.keyTimes).toEqual([0, 100, 200]);
+  });
+});
+
 describe('computeStats', () => {
   it('computes speed and accuracy', () => {
     const run = makeRun(['かな']);
@@ -109,6 +135,10 @@ describe('computeStats', () => {
     expect(s.wpm).toBe(Math.round((4 / 5 / s.seconds) * 60));
     expect(s.rawWpm).toBe(s.wpm);
     expect(s.series.kpm.length).toBeGreaterThan(0);
+    expect(s.series.wpm).toHaveLength(s.series.kpm.length);
+    expect(s.series.rawWpm).toHaveLength(s.series.kpm.length);
+    expect(s.correctKeys).toBe(4);
+    expect(s.keystrokes).toBe(4);
   });
 
   it('lowers accuracy for mistakes', () => {

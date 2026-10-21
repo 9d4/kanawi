@@ -14,6 +14,8 @@ export interface Settings {
   showRomaji: boolean;
   meaning: 'off' | 'after' | 'always';
   fontSize: 'small' | 'medium' | 'large';
+  /** Which speed is the big number on the results screen. 'native' is kana or syllables per minute. */
+  headline: 'wpm' | 'native';
 }
 
 export const DEFAULTS: Settings = {
@@ -28,6 +30,7 @@ export const DEFAULTS: Settings = {
   showRomaji: false,
   meaning: 'after',
   fontSize: 'medium',
+  headline: 'wpm',
 };
 
 /** The stored value stays 'as-is' so saved settings keep working; this is what people see. */
@@ -43,6 +46,7 @@ export const CHOICES = {
   onMistake: ['continue', 'stop'],
   meaning: ['off', 'after', 'always'],
   fontSize: ['small', 'medium', 'large'],
+  headline: ['wpm', 'native'],
 } as const;
 
 /** Which sources make sense for each language. */
