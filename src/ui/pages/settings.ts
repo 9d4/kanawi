@@ -3,14 +3,19 @@ import { CHOICES, languageLabel, scriptLabel } from '../../store/settings';
 import type { AppContext } from '../context';
 import { field, segmented } from '../controls';
 import { h, type Page } from '../dom';
+import type { Language } from '../../core/source';
+import { FONT_NOTES, loadFont } from '../fonts';
 
 export function settingsPage(ctx: AppContext): Page {
   const { settings, history } = ctx;
   const el = h('section', { class: 'settings' });
+  // Which language the font preview shows; separate from the practice language so either can be compared.
+  let previewLang: Language = settings.get().language;
   const message = h('p', { class: 'muted', role: 'status' });
 
   function render(): void {
     const s = settings.get();
+    loadFont(s.font, previewLang);
     const themes = h(
       'div',
       { class: 'themes' },
@@ -78,6 +83,30 @@ export function settingsPage(ctx: AppContext): Page {
         'main speed',
         'the big number on the results screen. wpm counts letters like Monkeytype (5 letters per word), so you can compare with it. native counts kana or syllables per minute.',
         segmented(CHOICES.headline, s.headline, (v) => settings.set('headline', v)),
+      ),
+      field(
+        'font',
+        'the typeface of the practice text. The handwriting ones draw some letters the way people write them by hand: さ with its lower stroke joined or apart, ㅎ with a tick instead of a flat bar. Seeing both helps you read real handwriting.',
+        segmented(CHOICES.font, s.font, (v) => settings.set('font', v)),
+      ),
+      h(
+        'div',
+        { class: 'font-sample' },
+        h(
+          'div',
+          { class: 'font-sample-head' },
+          h('p', { class: 'muted' }, FONT_NOTES[s.font]),
+          segmented(
+            CHOICES.language,
+            previewLang,
+            (v) => {
+              previewLang = v;
+              render();
+            },
+            languageLabel,
+          ),
+        ),
+        h('p', { class: 'font-preview', lang: previewLang }, previewLang === 'ko' ? '하호히해 허흐 한국어' : 'さきらりふ ねわれめ きょう'),
       ),
       field(
         'text size',

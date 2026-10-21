@@ -9,7 +9,7 @@ export interface Command {
 }
 
 /** Monkeytype-style command line: filter, arrow keys, enter. Resolves when closed. */
-export function openPalette(commands: readonly Command[], onClose: () => void): void {
+export function openPalette(commands: readonly Command[], onClose: () => void, startTitle?: string): void {
   const input = h('input', {
     type: 'text',
     placeholder: 'type a command',
@@ -25,7 +25,10 @@ export function openPalette(commands: readonly Command[], onClose: () => void): 
   const box = h('div', { class: 'palette', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'command line' }, input, list);
   const overlay = h('div', { class: 'overlay', onMousedown: (e: Event) => e.target === overlay && close() }, box);
   let shown: Command[] = [];
-  let active = 0;
+  let active = Math.max(
+    0,
+    commands.findIndex((c) => c.title === startTitle),
+  );
 
   function render(): void {
     const q = input.value.trim().toLowerCase();

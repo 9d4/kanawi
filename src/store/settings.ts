@@ -14,6 +14,8 @@ export interface Settings {
   showRomaji: boolean;
   meaning: 'off' | 'after' | 'always';
   fontSize: 'small' | 'medium' | 'large';
+  /** Typeface of the practice text. 'system' uses whatever the device has. */
+  font: 'sans' | 'rounded' | 'serif' | 'handwriting' | 'pen' | 'system';
   /** Which speed is the big number on the results screen. 'native' is kana or syllables per minute. */
   headline: 'wpm' | 'native';
 }
@@ -30,6 +32,7 @@ export const DEFAULTS: Settings = {
   showRomaji: false,
   meaning: 'after',
   fontSize: 'medium',
+  font: 'sans',
   headline: 'wpm',
 };
 
@@ -46,6 +49,7 @@ export const CHOICES = {
   onMistake: ['continue', 'stop'],
   meaning: ['off', 'after', 'always'],
   fontSize: ['small', 'medium', 'large'],
+  font: ['sans', 'rounded', 'serif', 'handwriting', 'pen', 'system'],
   headline: ['wpm', 'native'],
 } as const;
 

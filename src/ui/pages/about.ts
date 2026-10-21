@@ -46,12 +46,13 @@ export function aboutPage(): Page {
     h(
       'p',
       {},
-      'Sentences and translations come from Tatoeba (CC BY 2.0 FR). The design is inspired by Monkeytype. kanawi is free and open source.',
+      'Sentences and translations come from Tatoeba (CC BY 2.0 FR). The practice fonts are open source (SIL Open Font License). The design is inspired by Monkeytype. kanawi is free and open source.',
     ),
     h(
       'div',
       { class: 'links' },
       h('a', { href: 'https://tatoeba.org', rel: 'noopener' }, 'Tatoeba, the sentence source'),
+      h('a', { href: './fonts/LICENSES.txt', rel: 'noopener' }, 'Font credits and licence'),
       h('a', { href: 'https://monkeytype.com', rel: 'noopener' }, 'Monkeytype, the inspiration'),
     ),
   );

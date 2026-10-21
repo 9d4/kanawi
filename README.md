@@ -36,6 +36,7 @@ src/store/    localStorage persistence (settings, history), never throws
 src/data/     sentences.json, sentences-ko.json, themes, chart layouts
 src/ui/       DOM pages (test, stats, settings, about), command palette, chart
 tests/        vitest
+scripts/      build-fonts.mjs trims the @fontsource fonts to the slices the app needs (runs before dev and build)
 scripts/      build_sentences.py (Japanese) and build_korean.py regenerate the sentence banks from Tatoeba
 ```
 
@@ -43,4 +44,4 @@ Add a theme: append an entry to `src/data/themes.ts`. Change the sentence bank: 
 
 ## Credits and licence
 
-Code: MIT. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.
+Code: MIT. Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody) are SIL OFL 1.1, see `public/fonts/LICENSES.txt`. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.

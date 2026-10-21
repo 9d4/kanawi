@@ -4,6 +4,7 @@ import { HistoryStore } from '../store/history';
 import { CHOICES, languageLabel, scriptLabel, SOURCES, SettingsStore } from '../store/settings';
 import type { AppContext } from './context';
 import { h, type Page } from './dom';
+import { loadFont } from './fonts';
 import { aboutPage } from './pages/about';
 import { settingsPage } from './pages/settings';
 import { statsPage } from './pages/stats';
@@ -54,7 +55,7 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
   const nav = h('nav', { 'aria-label': 'main' });
   const main = h('main', { id: 'main' });
   const header = h('header', {}, h('a', { class: 'logo', href: '#/' }, 'kana', h('b', {}, 'wi')), nav);
-  const themeBtn = h('button', { type: 'button', class: 'theme-btn', title: 'change theme (command line)', onClick: () => showPalette() });
+  const themeBtn = h('button', { type: 'button', class: 'theme-btn', title: 'change theme', onClick: () => showPalette('theme') });
   const footer = h(
     'footer',
     {},
@@ -91,6 +92,8 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
     applyTheme(themeById(s.theme));
     themeBtn.textContent = themeById(s.theme).name;
     document.documentElement.dataset.size = s.fontSize;
+    document.documentElement.dataset.font = s.font;
+    loadFont(s.font, s.language);
   }
 
   function commands(): Command[] {
@@ -126,6 +129,7 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
       ...setting('seconds', 'seconds', (v) => `${v}s`),
       ...setting('on mistake', 'onMistake', String),
       ...setting('main speed', 'headline', String),
+      ...setting('font', 'font', String),
       { group: 'toggle', title: 'show romaji', run: () => settings.set('showRomaji', !s.showRomaji) },
       ...THEMES.map((t) => ({
         group: 'theme',
@@ -136,13 +140,20 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
     ];
   }
 
-  function showPalette(): void {
+  /** With a group, only that group's commands are listed (the footer theme button opens just the themes). */
+  function showPalette(group?: string): void {
     if (paletteOpen) return;
     paletteOpen = true;
-    openPalette(commands(), () => {
-      paletteOpen = false;
-      applyAppearance();
-    });
+    const all = commands();
+    const list = group ? all.filter((c) => c.group === group) : all;
+    openPalette(
+      list,
+      () => {
+        paletteOpen = false;
+        applyAppearance();
+      },
+      group === 'theme' ? themeById(settings.get().theme).name : undefined,
+    );
   }
 
   window.addEventListener('keydown', (e) => {

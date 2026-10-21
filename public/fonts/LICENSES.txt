@@ -1,0 +1,18 @@
+Fonts bundled with kanawi
+=========================
+
+All fonts below are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). They are served from this site's own files, unmodified
+except for being split into slices by the @fontsource packages.
+
+Noto Sans JP, Noto Sans KR, Noto Serif JP, Noto Serif KR   Copyright Google Inc. / The Noto Project Authors
+Zen Maru Gothic                                            Copyright 2021 The Zen Maru Gothic Authors
+Gothic A1                                                  Copyright HanYang I&C Co., Ltd.
+Klee One                                                   Copyright 2020 The Klee Project Authors
+Yomogi                                                     Copyright 2020 The Yomogi Project Authors
+Nanum Pen Script                                           Copyright 2010 NHN Corporation, designed by Sandoll Communications
+Gaegu                                                      Copyright 2018 The Gaegu Project Authors
+Hi Melody                                                  Copyright YoonDesign Inc.
+
+The full licence text is in each package's LICENSE file (node_modules/@fontsource/<name>/LICENSE).
+Sentence text comes from Tatoeba (CC BY 2.0 FR).

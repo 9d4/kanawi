@@ -4,4 +4,4 @@ legacy
 scripts/.cache
 package-lock.json
 src/data/sentences.json
-anti-slop
+src/styles/fonts
