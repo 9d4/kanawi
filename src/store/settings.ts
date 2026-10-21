@@ -14,8 +14,13 @@ export interface Settings {
   showRomaji: boolean;
   meaning: 'off' | 'after' | 'always';
   fontSize: 'small' | 'medium' | 'large';
+  /** How kanji are shown: with furigana above (the kana you type), as small text above the kana, or not at all. */
+  kanji: 'furigana' | 'small' | 'off';
   /** Typeface of the practice text. 'system' uses whatever the device has. */
   font: 'sans' | 'rounded' | 'serif' | 'handwriting' | 'pen' | 'system';
+  /** Which sentence set to practise, per language: JLPT levels for Japanese, length bands (short to long) for Korean. */
+  jaSet: 'n5' | 'n4' | 'n3' | 'n2' | 'n1';
+  koSet: '1' | '2' | '3' | '4' | '5';
   /** Which speed is the big number on the results screen. 'native' is kana or syllables per minute. */
   headline: 'wpm' | 'native';
 }
@@ -33,7 +38,10 @@ export const DEFAULTS: Settings = {
   meaning: 'after',
   fontSize: 'medium',
   font: 'sans',
+  kanji: 'furigana',
   headline: 'wpm',
+  jaSet: 'n5',
+  koSet: '1',
 };
 
 /** The stored value stays 'as-is' so saved settings keep working; this is what people see. */
@@ -49,15 +57,31 @@ export const CHOICES = {
   onMistake: ['continue', 'stop'],
   meaning: ['off', 'after', 'always'],
   fontSize: ['small', 'medium', 'large'],
+  kanji: ['furigana', 'small', 'off'],
   font: ['sans', 'rounded', 'serif', 'handwriting', 'pen', 'system'],
   headline: ['wpm', 'native'],
+  jaSet: ['n5', 'n4', 'n3', 'n2', 'n1'],
+  koSet: ['1', '2', '3', '4', '5'],
 } as const;
+
+export type SetId = Settings['jaSet'] | Settings['koSet'];
+
+/** The sentence set in use for the current language. */
+export const activeSet = (s: Settings): SetId => (s.language === 'ja' ? s.jaSet : s.koSet);
+
+export const setsOf = (language: Language): readonly SetId[] => (language === 'ja' ? CHOICES.jaSet : CHOICES.koSet);
+
+export const setLabel = (id: string): string => (id.startsWith('n') ? id.toUpperCase() : id);
+
+export const setKey = (language: Language, id: string): string => `${language}-${id}`;
 
 /** Which sources make sense for each language. */
 export const SOURCES: Record<Language, readonly Source[]> = {
   ja: ['sentences', 'hiragana', 'katakana', 'weak'],
   ko: ['sentences', 'basic', 'batchim', 'weak'],
 };
+
+export const kanjiLabel = (v: string): string => (v === 'small' ? 'small kanji' : v === 'off' ? 'kana only' : v);
 
 export const languageLabel = (v: string): string => (v === 'ja' ? 'japanese' : 'korean');
 

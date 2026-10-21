@@ -912,3 +912,44 @@ td {
   color: var(--text);
   margin-top: 8px;
 }
+
+/* Kanji with the kana you type above it: each segment is a small column, reading over the written form. */
+.words.furi {
+  align-items: flex-end;
+}
+.fseg {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rt {
+  display: flex;
+  min-height: 1.1em;
+  font-size: max(0.45em, 11px);
+  line-height: 1.1;
+}
+.rt .u {
+  min-width: 0;
+}
+.kb {
+  color: var(--sub);
+  padding: 0 1px;
+  border-bottom: 3px solid transparent;
+}
+.kb.cur,
+.kb.ok {
+  color: var(--text);
+}
+.kb.wrong {
+  color: var(--error);
+}
+.rb {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Small kanji above the kana: the kanji row is quiet text, the kana stays the main line. */
+.rt .kb {
+  padding: 0;
+  border-bottom: 0;
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Builds src/data/sentences-ko.json from Tatoeba exports.
+"""Builds the Korean sentence sets src/data/sets/ko-1.json .. ko-5.json from Tatoeba exports.
 
-Each entry is [hangul, "", english]. Only sentences made of Hangul syllables, spaces and . , ? !
+Sets are bands of sentence length, from short (1) to long (5), up to PER_SET sentences each, so the app only
+loads the one that is being practised. Each entry is [hangul, "", english]. Only sentences made of Hangul syllables, spaces and . , ? !
 are kept, so every character can be typed as romanization.
 
 Usage:
@@ -23,6 +24,8 @@ FILES = {
     "eng": f"{BASE}/eng/eng_sentences.tsv.bz2",
 }
 TYPEABLE = re.compile(r"^[가-힣 .,?!]+$")
+SETS = 5
+PER_SET = 1000
 
 
 def fetch(name: str) -> Path:
@@ -58,10 +61,21 @@ def main() -> None:
         seen.add(text)
         out.append([text, "", english])
 
-    random.Random(1).shuffle(out)
-    target = ROOT / "src" / "data" / "sentences-ko.json"
-    target.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
-    print(f"wrote {len(out)} sentences to {target.relative_to(ROOT)}")
+    # Bands of equal size by number of syllables; a sample of each is kept.
+    out.sort(key=lambda e: (len(e[0].replace(" ", "")), e[0]))
+    rng = random.Random(1)
+    target = ROOT / "src" / "data" / "sets"
+    target.mkdir(parents=True, exist_ok=True)
+    for old in target.glob("ko-*.json"):
+        old.unlink()
+    size = len(out) // SETS
+    for i in range(SETS):
+        band = out[i * size : (i + 1) * size if i < SETS - 1 else len(out)]
+        picked = rng.sample(band, min(PER_SET, len(band)))
+        path = target / f"ko-{i + 1}.json"
+        path.write_text(json.dumps(picked, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+        lens = [len(e[0].replace(" ", "")) for e in picked]
+        print(f"{path.relative_to(ROOT)}: {len(picked)} sentences, {min(lens)}-{max(lens)} syllables")
 
 
 if __name__ == "__main__":

@@ -33,15 +33,15 @@ src/core/     pure logic, no DOM or storage, fully unit-tested
   analytics.ts  summaries over saved results
   kanastats.ts  per-kana statistics
 src/store/    localStorage persistence (settings, history), never throws
-src/data/     sentences.json, sentences-ko.json, themes, chart layouts
+src/data/     sets/ (the sentence sets, one small file each), themes, chart layouts
 src/ui/       DOM pages (test, stats, settings, about), command palette, chart
 tests/        vitest
 scripts/      build-fonts.mjs trims the @fontsource fonts to the slices the app needs (runs before dev and build)
-scripts/      build_sentences.py (Japanese) and build_korean.py regenerate the sentence banks from Tatoeba
+scripts/      build_sentences.py (Japanese, split into JLPT levels) and build_korean.py (split into length bands) regenerate the sentence sets from Tatoeba. `npm run data` runs both (needs the venv in the script header)
 ```
 
-Add a theme: append an entry to `src/data/themes.ts`. Change the sentence bank: `scripts/build_sentences.py` (see its header), then `npm test` verifies every sentence can be typed.
+Add a theme: append an entry to `src/data/themes.ts`. Change the sentences: `npm run data` (see the headers of the two scripts), then `npm test` verifies every sentence can be typed.
 
 ## Credits and licence
 
-Code: MIT. Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody) are SIL OFL 1.1, see `public/fonts/LICENSES.txt`. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.
+Code: MIT. Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody) are SIL OFL 1.1, see `public/fonts/LICENSES.txt`. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. JLPT levels are worked out from the [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) word lists (MIT, based on tanos.co.uk) with [Sudachi](https://github.com/WorksApplications/SudachiPy); only the resulting level labels are used, no list text is shipped. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.

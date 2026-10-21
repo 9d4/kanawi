@@ -1,15 +1,18 @@
 import { modeLabel, personalBests, unitWords, type TestResult } from '../../core/analytics';
 import { Run } from '../../core/run';
+import { parseRuby } from '../../core/ruby';
 import { createSupplier } from '../../core/source';
 import { computeStats, type RunStats } from '../../core/stats';
 import type { Sentence } from '../../core/types';
-import { CHOICES, languageLabel, scriptLabel, SOURCES } from '../../store/settings';
+import { activeSet, CHOICES, languageLabel, scriptLabel, setLabel, setsOf, SOURCES, type SetId } from '../../store/settings';
 import type { AppContext } from '../context';
 import { segmented } from '../controls';
 import { lineChart } from '../chart';
 import { h, type Page } from '../dom';
 
-const RESTART_KEYS = ['language', 'source', 'script', 'mode', 'count', 'seconds', 'onMistake'];
+const setHint = (language: string): string => (language === 'ja' ? 'JLPT level of the sentences' : 'sentence length, short to long');
+
+const RESTART_KEYS = ['language', 'source', 'jaSet', 'koSet', 'script', 'mode', 'count', 'seconds', 'onMistake'];
 const isTextField = (t: EventTarget | null): boolean => t instanceof HTMLElement && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
 
 export function testPage(ctx: AppContext): Page {
@@ -76,6 +79,9 @@ export function testPage(ctx: AppContext): Page {
     configBar.replaceChildren(
       segmented(CHOICES.language, s.language, (v) => void ctx.setLanguage(v), languageLabel),
       segmented(SOURCES[s.language], s.source, (v) => settings.set('source', v)),
+      s.source === 'sentences'
+        ? segmented(setsOf(s.language), activeSet(s), (v: SetId) => void ctx.setSet(v), setLabel, setHint(s.language))
+        : '',
       s.language === 'ja' && s.source === 'sentences'
         ? segmented(CHOICES.script, s.script, (v) => settings.set('script', v), scriptLabel)
         : '',
@@ -121,9 +127,77 @@ export function testPage(ctx: AppContext): Page {
     paintLive();
   }
 
+  /** Elements showing each typing unit (a unit can sit in two places when it crosses a kanji boundary). */
+  let unitEls: HTMLElement[][] = [];
+  /** Kanji shown over the units that read them, coloured by how those units went. */
+  let kanjiEls: Array<{ el: HTMLElement; units: number[] }> = [];
+
+  /** Kana only, or kanji with the kana you type above it. */
+  function buildWords(): HTMLElement[] {
+    const s = settings.get();
+    const sentence = run.sentence;
+    const unit = (i: number, text: string, first: boolean): HTMLElement => {
+      const el = h('span', { class: 'u', ...(first ? { 'data-r': run.units[i]?.opts[0] } : {}) }, text);
+      (unitEls[i] ??= []).push(el);
+      return el;
+    };
+    unitEls = [];
+    kanjiEls = [];
+    // Furigana needs the room under the kana for itself, so it gives way to the romaji hint; small kanji does not.
+    const furigana = s.kanji === 'furigana' && !s.showRomaji;
+    const small = s.kanji === 'small';
+    words.classList.toggle('furi', furigana && !!sentence.ruby);
+    if ((!furigana && !small) || !sentence.ruby || s.language !== 'ja') {
+      words.classList.remove('furi');
+      return run.units.map((u, i) => unit(i, u.disp, true));
+    }
+    // Walk the sentence by character, working out which unit each character belongs to.
+    const unitAt: number[] = [];
+    run.units.forEach((u, i) => unitAt.push(...Array.from(u.disp, () => i)));
+    const seen = new Set<number>();
+    const piece = (from: number, to: number): HTMLElement[] => {
+      const out: HTMLElement[] = [];
+      let i = from;
+      while (i < to) {
+        const u = unitAt[i] as number;
+        let j = i;
+        while (j < to && unitAt[j] === u) j++;
+        out.push(unit(u, [...run.sentence.text].slice(i, j).join(''), !seen.has(u)));
+        seen.add(u);
+        i = j;
+      }
+      return out;
+    };
+    const chars = [...sentence.text];
+    let pos = 0;
+    return parseRuby(sentence.ruby)
+      .map((seg) => {
+        if (!seg.reading) {
+          const len = [...seg.base].length;
+          const els = piece(pos, pos + len);
+          pos += len;
+          return h('span', { class: 'fseg' }, h('span', { class: 'rt' }), h('span', { class: 'rb' }, ...els));
+        }
+        const len = [...seg.reading].length;
+        const els = piece(pos, pos + len);
+        const base = h('span', { class: 'kb' }, seg.base);
+        kanjiEls.push({ el: base, units: [...new Set(unitAt.slice(pos, pos + len))] });
+        pos += len;
+        // Furigana: the kana you type above the kanji. Small kanji: the kana as usual with the kanji above it.
+        return furigana
+          ? h('span', { class: 'fseg' }, h('span', { class: 'rt' }, ...els), base)
+          : h('span', { class: 'fseg' }, h('span', { class: 'rt' }, base), h('span', { class: 'rb' }, ...els));
+      })
+      .concat(
+        chars.length > pos
+          ? [h('span', { class: 'fseg' }, h('span', { class: 'rt' }), h('span', { class: 'rb' }, ...piece(pos, chars.length)))]
+          : [],
+      );
+  }
+
   function buildSentence(): void {
     words.lang = settings.get().language;
-    words.replaceChildren(...run.units.map((u) => h('span', { class: 'u', 'data-r': u.opts[0] }, u.disp)));
+    words.replaceChildren(...buildWords());
     paint();
     const next = run.sentence;
     meaning.textContent =
@@ -134,11 +208,17 @@ export function testPage(ctx: AppContext): Page {
 
   function paint(wrong = false): void {
     words.classList.toggle('romaji', settings.get().showRomaji);
-    [...words.children].forEach((node, i) => {
+    unitEls.forEach((els, i) => {
       const status = run.status[i];
-      node.className =
+      const cls =
         'u' + (status === 'wrong' ? ' wrong' : status === 'correct' ? ' ok' : '') + (i === run.idx ? ` cur${wrong ? ' bad' : ''}` : '');
+      for (const el of els) el.className = cls;
     });
+    for (const { el, units } of kanjiEls) {
+      const wrongOne = units.some((u) => run.status[u] === 'wrong');
+      const done = units.every((u) => run.status[u] === 'correct' || run.status[u] === 'wrong');
+      el.className = 'kb' + (wrongOne ? ' wrong' : done ? ' ok' : units.includes(run.idx) ? ' cur' : '');
+    }
     typed.textContent = run.buf;
   }
 

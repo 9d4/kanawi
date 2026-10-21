@@ -1,13 +1,14 @@
 /** Chooses where test sentences come from: the sentence bank or generated drills. */
 import { batchimDrill, hangulDrill, hiraganaDrill, katakanaDrill, weakDrill, weakHangulDrill, type Rng } from './drills';
 import { toHiragana, toKatakana } from './kana';
+import { hasRuby, mapReadings, stripRuby } from './ruby';
 import type { KanaStat, Sentence } from './types';
 
 export type Language = 'ja' | 'ko';
 export type Source = 'sentences' | 'hiragana' | 'katakana' | 'weak' | 'basic' | 'batchim';
 export type Script = 'as-is' | 'hiragana' | 'katakana';
 
-/** Compact bank entry: [kana, original with kanji, english]. */
+/** Compact bank entry: [kana, original with kanji and inline furigana (see ruby.ts), english]. */
 export type BankEntry = readonly [string, string, string];
 
 export function shuffle<T>(items: readonly T[], rng: Rng = Math.random): T[] {
@@ -49,7 +50,13 @@ export function createSupplier({ language = 'ja', source, script, bank, stats, r
   let deck: BankEntry[] = [];
   return () => {
     if (deck.length === 0) deck = shuffle(bank, rng);
-    const [kana, original, english] = deck.pop() as BankEntry;
-    return { text: korean ? kana : applyScript(kana, script), original: original || undefined, english };
+    const [kana, annotated, english] = deck.pop() as BankEntry;
+    const original = stripRuby(annotated);
+    return {
+      text: korean ? kana : applyScript(kana, script),
+      original: original || undefined,
+      ruby: hasRuby(annotated) ? mapReadings(annotated, (r) => applyScript(r, script)) : undefined,
+      english,
+    };
   };
 }

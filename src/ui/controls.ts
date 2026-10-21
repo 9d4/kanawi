@@ -6,8 +6,9 @@ export function segmented<T extends string | number>(
   current: T,
   onPick: (v: T) => void,
   label: (v: T) => string = String,
+  name?: string,
 ): HTMLElement {
-  const group = h('div', { class: 'seg', role: 'group' });
+  const group = h('div', { class: 'seg', role: 'group', 'aria-label': name, title: name });
   for (const v of values) {
     group.append(
       h(

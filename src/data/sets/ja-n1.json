@@ -1,0 +1,3538 @@
+[
+  ["リストをつくってるんだ。", "リストを[作|つく]ってるんだ。", "I'm making a list."],
+  [
+    "もりにいったら、キノコがいっぱいあったよ。",
+    "[森|もり]に[行|い]ったら、キノコがいっぱいあったよ。",
+    "We went into the forest, and there were mushrooms, lots of them!"
+  ],
+  [
+    "はつめいのさいにとむそのだんせいがそのけんいあるしょうをはじめてじゅしょうした。",
+    "[発明|はつめい]の[才|さい]に[富|と]むその[男性|だんせい]がその[権威|けんい]ある[賞|しょう]を[初|はじ]めて[受賞|じゅしょう]した。",
+    "The ingenious man received the prestigious award for the first time."
+  ],
+  ["かれはむじつだった。", "[彼|かれ]は[無実|むじつ]だった。", "He was innocent of the crime."],
+  ["サミはだれのはなしもききません。", "サミは[誰|だれ]の[話|はなし]も[聞|き]きません。", "Sami listens to nobody."],
+  [
+    "クラブのきそくをやぶってばかりいるとじょめいされるぞ。",
+    "クラブの[規則|きそく]を[破|やぶ]ってばかりいると[除名|じょめい]されるぞ。",
+    "If you keep breaking the club rules, you'll get thrown out."
+  ],
+  ["きょうのがつはとりわけきれいだ。", "[今日|きょう]の[月|がつ]はとりわけきれいだ。", "The moon is especially beautiful today."],
+  [
+    "だれにもきかれないようにかれはつまさきでそっとあるいた。",
+    "[誰|だれ]にも[聞|き]かれないように[彼|かれ]はつま[先|さき]でそっと[歩|ある]いた。",
+    "He walked on tiptoe so that nobody would hear him."
+  ],
+  ["わたしたちはいぬをポチとなづけた。", "[私|わたし]たちは[犬|いぬ]をポチと[名|な]づけた。", "We named the dog Pochi."],
+  ["もうすぐバスがきます。", "もうすぐバスが[来|き]ます。", "The bus will come soon."],
+  ["わたしがにんしんした？", "[私|わたし]が[妊娠|にんしん]した？", "Am I pregnant?"],
+  ["つりかわにおつかまりください。", "[吊革|つりかわ]におつかまり[下|くだ]さい。", "Please hang onto the strap."],
+  [
+    "すみません、ちょっとまって。まことっすぐいって、それからみぎですね？",
+    "すみません、ちょっと[待|ま]って。[真|まこと]っすぐ[行|い]って、それから[右|みぎ]ですね？",
+    "Just a second, please. Straight and then to the right, is that it?"
+  ],
+  [
+    "もうはらペコだ。いったいいつになったらたべられるんだ。",
+    "もう[腹|はら]ペコだ。いったいいつになったら[食|た]べられるんだ。",
+    "I'm starving. When the hell do we eat?"
+  ],
+  [
+    "このくではぜんちしをしょうりゃくできる。",
+    "この[句|く]では[前置詞|ぜんちし]を[省略|しょうりゃく]できる。",
+    "You can omit the preposition in this phrase."
+  ],
+  [
+    "せいちすれば、そのとちはねだんがあがるだろう。",
+    "[整地|せいち]すれば、その[土地|とち]は[値段|ねだん]が[上|あ]がるだろう。",
+    "Cleared, the site will be valuable."
+  ],
+  [
+    "トムがわたしよりちょっとだけとしうえなのはしってるよ。",
+    "トムが[私|わたし]よりちょっとだけ[年上|としうえ]なのは[知|し]ってるよ。",
+    "I know Tom is a bit older than me."
+  ],
+  ["いつトムをクビにしたの？", "いつトムをクビにしたの？", "When did you fire Tom?"],
+  ["いざというときにかぜがふかなくなった。", "いざという[時|とき]に[風|かぜ]が[吹|ふ]かなくなった。", "The wind failed us."],
+  [
+    "ロシアごがすらすらとはなせるようになりたいです。",
+    "ロシア[語|ご]がすらすらと[話|はな]せるようになりたいです。",
+    "I want to be able to speak Russian fluently."
+  ],
+  ["かのじょはかれをたぶらかした。", "[彼女|かのじょ]は[彼|かれ]をたぶらかした。", "She fooled him."],
+  [
+    "じゅうやくたちはちょうしょくかいにあつまっています。",
+    "[重役|じゅうやく]たちは[朝食|ちょうしょく][会|かい]に[集|あつ]まっています。",
+    "The top execs are gathering for a power breakfast."
+  ],
+  [
+    "あのときいえをうらなかったトムはけんめいだった。",
+    "あの[時|とき][家|いえ]を[売|う]らなかったトムは[賢明|けんめい]だった。",
+    "Tom was smart not to sell his house at that time."
+  ],
+  [
+    "いいか。てんないではおとなしくしてるんだぞ。",
+    "いいか。[店内|てんない]では[大人|おとな]しくしてるんだぞ。",
+    "OK, you keep quiet while we're in the store."
+  ],
+  [
+    "きょう、だれでもきょういくはばんにんのけんりだとみなしている。",
+    "[今日|きょう]、[誰|だれ]でも[教育|きょういく]は[万人|ばんにん]の[権利|けんり]だとみなしている。",
+    "Today everyone regards education as a right for all."
+  ],
+  [
+    "にんげんはばんぶつのれいちょうである。",
+    "[人間|にんげん]は[万物|ばんぶつ]の[霊長|れいちょう]である。",
+    "Man is the lord of all creation."
+  ],
+  [
+    "おうじとどうけしはきょうつうてんがおおかった。",
+    "[王子|おうじ]と[道化師|どうけし]は[共通点|きょうつうてん]が[多|おお]かった。",
+    "The prince and the jester had a lot in common."
+  ],
+  ["かれはしつぎょうしてしまった。", "[彼|かれ]は[失業|しつぎょう]してしまった。", "He has lost his job."],
+  ["わたしはえいごにせいつうしています。", "[私|わたし]は[英語|えいご]に[精通|せいつう]しています。", "I'm at ease in English."],
+  [
+    "そのこうずいはのうさくぶつのしゅうかくにただいなそんがいをあたえた。",
+    "その[洪水|こうずい]は[農作物|のうさくぶつ]の[収穫|しゅうかく]に[多大|ただい]な[損害|そんがい]を[与|あた]えた。",
+    "The flood did a lot of harm to the crops."
+  ],
+  [
+    "としのにちじょうせいかつから、なまゴミはまいにちたいりょうにはっせいしている。",
+    "[都市|とし]の[日常生活|にちじょうせいかつ]から、[生|なま]ゴミは[毎日|まいにち][大量|たいりょう]に[発生|はっせい]している。",
+    "In the city, large quantities of garbage are being produced every day."
+  ],
+  [
+    "かのじょらのねたみはかのじょのうつくしさにむけられた。",
+    "[彼女|かのじょ]らの[妬|ねた]みは[彼女|かのじょ]の[美|うつく]しさに[向|む]けられた。",
+    "Their envy was directed toward her beauty."
+  ],
+  ["かれはまだほんのこどもだ。", "[彼|かれ]はまだほんの[子供|こども]だ。", "He is just a kid."],
+  ["やきたてのパンはいかがですか。", "[焼|や]き[立|た]てのパンはいかがですか。", "Won't you have some bread hot from the oven?"],
+  ["ここはとうきょうのビジネスまちだ。", "ここは[東京|とうきょう]のビジネス[街|まち]だ。", "This is a business section of Tokyo."],
+  [
+    "そのパイほんとうにじぶんでつくったの？",
+    "そのパイ[本当|ほんとう]に[自分|じぶん]で[作|つく]ったの？",
+    "Did you really bake the pie by yourself?"
+  ],
+  ["トムはレッカーがくるのをまってるんだ。", "トムはレッカーが[来|く]るのを[待|ま]ってるんだ。", "Tom is waiting for a tow truck."],
+  [
+    "かれはひやといろうどうしゃからちじになりあがった。",
+    "[彼|かれ]は[日雇|ひやと]い[労働者|ろうどうしゃ]から[知事|ちじ]になりあがった。",
+    "He rose from day laborer to governor."
+  ],
+  [
+    "トムにあいたかったのだが、かれはふざいだった。",
+    "トムに[会|あ]いたかったのだが、[彼|かれ]は[不在|ふざい]だった。",
+    "I wanted to see Tom, but he wasn't there."
+  ],
+  ["アプリをアップデートしてください。", "アプリをアップデートしてください。", "Update the app."],
+  ["トムはみじゅくじでうまれた。", "トムは[未熟|みじゅく][児|じ]で[生|う]まれた。", "Tom was born premature."],
+  ["いいにんだけどイマイチね。", "いい[人|にん]だけどイマイチね。", "He is nice, but he's not the one for me."],
+  ["あたまがこんがらがってきた。", "[頭|あたま]がこんがらがってきた。", "My head has become a tangle of confusion."],
+  [
+    "わたしはむすめがしけんにごうかくすることをかくしんしている。",
+    "[私|わたし]は[娘|むすめ]が[試験|しけん]に[合格|ごうかく]することを[確信|かくしん]している。",
+    "I'm convinced that my daughter will pass the exam."
+  ],
+  [
+    "てんもんがくはけっしてあたらしいかがくではない。",
+    "[天文学|てんもんがく]は[決|けっ]して[新|あたら]しい[科学|かがく]ではない。",
+    "Astronomy is by no means a new science."
+  ],
+  [
+    "でんきのむだづかいをしないようにおねがいします。",
+    "[電気|でんき]の[無駄遣|むだづか]いをしないようにお[願|ねが]いします。",
+    "Please don't waste electricity."
+  ],
+  [
+    "もしちちおやのえんじょがなかったら、かれはじぎょうにしっぱいしていただろう。",
+    "もし[父親|ちちおや]の[援助|えんじょ]がなかったら、[彼|かれ]は[事業|じぎょう]に[失敗|しっぱい]していただろう。",
+    "If it had not been for his father's help, he would have failed in business."
+  ],
+  [
+    "しゅしょうのとうべんはたまむしいろだった。",
+    "[首相|しゅしょう]の[答弁|とうべん]は[玉虫色|たまむしいろ]だった。",
+    "The prime minister's answer was equivocal."
+  ],
+  ["とつぜん、こどくをかんじた。", "[突然|とつぜん]、[孤独|こどく]を[感|かん]じた。", "I suddenly felt so lonely."],
+  ["かれはたやすくてがみをかいた。", "[彼|かれ]はたやすく[手紙|てがみ]を[書|か]いた。", "He wrote a letter with great facility."],
+  ["そうぞうせつはぎじかがくだ。", "[創造|そうぞう][説|せつ]は[擬似|ぎじ][科学|かがく]だ。", "Creationism is pseudoscience."],
+  ["あれは、バナナ。", "あれは、バナナ。", "That's a banana."],
+  [
+    "いちぎょうはそのやまのとざんにしっぱいした。",
+    "[一行|いちぎょう]はその[山|やま]の[登山|とざん]に[失敗|しっぱい]した。",
+    "The party did not succeed in climbing the mountain."
+  ],
+  ["おとうさんからことづけがあります。", "お[父|とう]さんからことづけがあります。", "I have a message for you from your father."],
+  ["それじゃあ、ほんねではなしあおうか。", "それじゃあ、[本音|ほんね]で[話し合|はなしあ]おうか。", "Well, let's talk turkey."],
+  ["このパン、カビがついてる。", "このパン、カビがついてる。", "This bread is moldy."],
+  ["かれはへとへとにつかれた。", "[彼|かれ]はへとへとに[疲|つか]れた。", "He was tired out."],
+  ["あなたのはつこいはいつでしたか。", "あなたの[初恋|はつこい]はいつでしたか。", "When was your first love?"],
+  [
+    "あなたがすぐにそこへいくことがひつようだ。",
+    "あなたがすぐにそこへ[行|い]くことが[必要|ひつよう]だ。",
+    "It is necessary for you to go there immediately."
+  ],
+  ["かのじょはきょうふでおびえていた。", "[彼女|かのじょ]は[恐怖|きょうふ]でおびえていた。", "She was pale with fear."],
+  [
+    "ドアにいちばんちかいちゅうしゃばしょはじゅうやくせんようです。",
+    "ドアにいちばん[近|ちか]い[駐車場所|ちゅうしゃばしょ]は[重役|じゅうやく][専用|せんよう]です。",
+    "The parking spaces nearest the door are reserved for executives."
+  ],
+  [
+    "かれはそのことについてうそをついたとひなんされた。",
+    "[彼|かれ]はそのことについてうそをついたと[非難|ひなん]された。",
+    "He was accused of having lied about the affair."
+  ],
+  ["トムにきずつけられた。", "トムに[傷|きず]つけられた。", "I was hurt by Tom."],
+  [
+    "オランダでは、どこへいってもふうしゃがみられる。",
+    "オランダでは、どこへ[行|い]っても[風車|ふうしゃ]が[見|み]られる。",
+    "Go where you will in Holland, you will see windmills."
+  ],
+  [
+    "びょうにんのようたいはかわりかけている。",
+    "[病人|びょうにん]の[容態|ようたい]は[変|か]わりかけている。",
+    "The condition of the patient is on the turn."
+  ],
+  [
+    "そのじこでかれがしななかったのはきせきだ。",
+    "その[事故|じこ]で[彼|かれ]が[死|し]ななかったのは[奇跡|きせき]だ。",
+    "It's a miracle that he wasn't killed in the accident."
+  ],
+  [
+    "くうひぶえんばんをみたことがありますか。",
+    "[空飛|くうひ]ぶ[円盤|えんばん]を[見|み]た[事|こと]がありますか。",
+    "Have you ever seen a UFO?"
+  ],
+  ["せいふもなすすべがないようだ。", "[政府|せいふ]もなすすべがないようだ。", "It sounds as if the government doesn't know what to do."],
+  ["エスペラントごはみんなのモノよ。", "エスペラント[語|ご]はみんなのモノよ。", "Esperanto belongs to everyone."],
+  [
+    "ことをはかるはにん、ことをなすはかみ。",
+    "[事|こと]を[計|はか]るは[人|にん]、[事|こと]を[成|な]すは[神|かみ]。",
+    "Man plans things, but the gods decide."
+  ],
+  [
+    "スプリンクラーがしばふのいちじょうのみずをふんしゅつしている。",
+    "スプリンクラーが[芝生|しばふ]の[一条|いちじょう]の[水|みず]を[噴出|ふんしゅつ]している。",
+    "The sprinkler is shooting out a stream of water onto the grass."
+  ],
+  [
+    "かのじょはそのクラブににゅうかいをゆるされた。",
+    "[彼女|かのじょ]はそのクラブに[入会|にゅうかい]を[許|ゆる]された。",
+    "She was admitted to the club."
+  ],
+  [
+    "もしよやくがあれば、いつでもチェックインできます。",
+    "もし[予約|よやく]があれば、いつでもチェックインできます。",
+    "Provided you have a reservation, you can check in anytime."
+  ],
+  [
+    "かれはあきらかににっぽんでもっともせいこうしたじつぎょうかのひとりだ。",
+    "[彼|かれ]は[明|あき]らかに[日本|にっぽん]で[最|もっと]も[成功|せいこう]した[実業家|じつぎょうか]の[一人|ひとり]だ。",
+    "He is without doubt one of the most successful businessmen in Japan."
+  ],
+  [
+    "たにんのしごとのあらさがしはかんたんだ。",
+    "[他人|たにん]の[仕事|しごと]のあらさがしは[簡単|かんたん]だ。",
+    "It is easy to find fault with the work of others."
+  ],
+  [
+    "かれはいちもくでむすめがないていたことがわかった。",
+    "[彼|かれ]は[一目|いちもく]で[娘|むすめ]が[泣|な]いていたことがわかった。",
+    "He saw at a glance that his daughter had been crying."
+  ],
+  ["しおづけキャベツをこまかくきる。", "[塩漬|しおづ]けキャベツを[細|こま]かく[切|き]る。", "Chop the pickled cabbage finely."],
+  ["ぼくは、あんもくのうちにりかいした。", "[僕|ぼく]は、[暗黙|あんもく]のうちに[理解|りかい]した。", "I could read between the lines."],
+  [
+    "ヨシオはせいかくはははおやに、ようぼうはちちおやににている。",
+    "ヨシオは[性格|せいかく]は[母親|ははおや]に、[容貌|ようぼう]は[父親|ちちおや]に[似|に]ている。",
+    "Yoshio resembles his mother in personality and his father in appearance."
+  ],
+  [
+    "まえにかれにあったことがあるので、すぐかれだとわかった。",
+    "[前|まえ]に[彼|かれ]にあった[事|こと]があるので、すぐ[彼|かれ]だと[分|わ]かった。",
+    "As I had met him before, I recognized him at once."
+  ],
+  [
+    "バターをつかうよりオリーブオイルのほうがいいな。",
+    "バターを[使|つか]うよりオリーブオイルの[方|ほう]がいいな。",
+    "I'd rather use olive oil than butter."
+  ],
+  [
+    "かのたえまないどりょくがへいわをもたらした。",
+    "[彼|か]の[絶え間|たえま][無|な]い[努力|どりょく]が[平和|へいわ]をもたらした。",
+    "His constant efforts brought about peace."
+  ],
+  [
+    "そのまちはせんそうちゅうにはかいされた。",
+    "その[町|まち]は[戦争中|せんそうちゅう]に[破壊|はかい]された。",
+    "The town was destroyed during the war."
+  ],
+  ["かれはしごとにおうぼした。", "[彼|かれ]は[仕事|しごと]に[応募|おうぼ]した。", "He applied for a job."],
+  [
+    "かれはわたしとおとうとをとりちがえた。",
+    "[彼|かれ]は[私|わたし]と[弟|おとうと]を[取り違|とりちが]えた。",
+    "He mistook me for my younger brother."
+  ],
+  [
+    "かれはうまれたときからめがみえなかった。",
+    "[彼|かれ]は[産|う]まれた[時|とき]から[眼|め]が[見|み]えなかった。",
+    "He was blind from birth."
+  ],
+  [
+    "わたしはかのじょのいしにそむいてかのじょにピアノをひかせた。",
+    "[私|わたし]は[彼女|かのじょ]の[意志|いし]にそむいて[彼女|かのじょ]にピアノをひかせた。",
+    "I made her play the piano against her will."
+  ],
+  [
+    "ヒートアイランドげんしょうのじったいかいせきとたいさくのありほうについて。",
+    "ヒートアイランド[現象|げんしょう]の[実体|じったい][解析|かいせき]と[対策|たいさく]のあり[方|ほう]について。",
+    "An analysis of the nature of the heat island phenomenon and countermeasures."
+  ],
+  [
+    "そのこうじょうでは、せつびはすべてさいしんしきのものだった。",
+    "その[工場|こうじょう]では、[設備|せつび]はすべて[最新式|さいしんしき]のものだった。",
+    "In the factory, all the equipment was up to date."
+  ],
+  [
+    "キャロルはらいげつマイアミをおとずれる。",
+    "キャロルは[来月|らいげつ]マイアミを[訪|おとず]れる。",
+    "Carol will visit Miami next month."
+  ],
+  ["そのこはこうきしんいっぱいだった。", "その[子|こ]は[好奇心|こうきしん]いっぱいだった。", "The child was full of curiosity."],
+  [
+    "かのじょはめんとむかっておっとをばった。",
+    "[彼女|かのじょ]は[面|めん]と[向|む]かって[夫|おっと]を[罵|ば]った。",
+    "She called her husband names to his face."
+  ],
+  [
+    "かいぎのぎだいがはいふされた。",
+    "[会議|かいぎ]の[議題|ぎだい]が[配布|はいふ]された。",
+    "The agenda for the meeting has been distributed."
+  ],
+  [
+    "たいしょくしゃは、じぶんたちをようなしでひせいさんてきとかんじることがおおい。",
+    "[退職者|たいしょくしゃ]は、[自分|じぶん]たちを[用|よう]なしで[非生産的|ひせいさんてき]と[感|かん]じることが[多|おお]い。",
+    "The retired often feel that they are useless and unproductive."
+  ],
+  ["めっちゃかっこよかったよね。", "めっちゃかっこよかったよね。", "You used to be so cool."],
+  [
+    "わたしはかれがいっていることはみとめますが、まだかれはまちがっているとおもいます。",
+    "[私|わたし]は[彼|かれ]が[言|い]っていることは[認|みと]めますが、まだ[彼|かれ]は[間違|まちが]っていると[思|おも]います。",
+    "Admitting what he says, I still think that he is in the wrong."
+  ],
+  [
+    "かれがわたしにディナーをおごるといいはることなどおもいもよらなかった。",
+    "[彼|かれ]が[私|わたし]にディナーをおごると[言|い]い[張|は]る[事|こと]など[思|おも]いもよらなかった。",
+    "It never occurred to me that he might insist on treating me to dinner."
+  ],
+  [
+    "かのじょはかんしんのあるひとびとやものごとについてはなしをした。",
+    "[彼女|かのじょ]は[関心|かんしん]のある[人々|ひとびと]や[物事|ものごと]について[話|はなし]をした。",
+    "She talked about the people and things that interested her."
+  ],
+  [
+    "うん。パジャマきてねてるけど。みんなそうじゃないの？",
+    "うん。パジャマ[着|き]て[寝|ね]てるけど。みんなそうじゃないの？",
+    "Yeah, I wear pajamas to sleep. Doesn't everyone?"
+  ],
+  [
+    "かのじょはそれをきいてすぐにここへきた。",
+    "[彼女|かのじょ]はそれを[聞|き]いてすぐにここへ[来|き]た。",
+    "She came here as soon as she heard it."
+  ],
+  ["こなべはすぐあつくなる。", "[小鍋|こなべ]はすぐ[熱|あつ]くなる。", "A little pot is soon hot."],
+  ["なんでそんなにりょうりじょうずいの？", "なんでそんなに[料理上手|りょうりじょうず]いの？", "Why are you so good at cooking?"],
+  ["すぐにさいはっこうしていただけますか。", "すぐに[再発行|さいはっこう]していただけますか。", "Can you reissue them right away?"],
+  [
+    "わたしといっしょに、スミスはかせをわがチームにかんげいしてください。",
+    "[私|わたし]と[一緒|いっしょ]に、スミス[博士|はかせ]を[我|わ]がチームに[歓迎|かんげい]してください。",
+    "Please join me in welcoming Dr Smith to our team."
+  ],
+  [
+    "じゃがいもはちゅうなんべいこうちがげんさんちである。",
+    "じゃがいもは[中南米|ちゅうなんべい][高地|こうち]が[原産地|げんさんち]である。",
+    "The potato is native to the highlands of Central and South America."
+  ],
+  [
+    "ダイエットしたいのですが、どうしてもかんしょくがやめられません。",
+    "ダイエットしたいのですが、どうしても[間食|かんしょく]がやめられません。",
+    "I want to go on a diet, but I just can't stop snacking."
+  ],
+  [
+    "どようびはいつもアメフトをしているのかとおもっていました。",
+    "[土曜日|どようび]はいつもアメフトをしているのかと[思|おも]っていました。",
+    "I thought you always played football on Saturday."
+  ],
+  [
+    "わたしはこのまえのきんようびにさいしゅうでんしゃにのりおくれた。",
+    "[私|わたし]はこの[前|まえ]の[金曜日|きんようび]に[最終電車|さいしゅうでんしゃ]に[乗|の]りおくれた。",
+    "I missed the last train last Friday."
+  ],
+  [
+    "このよに、せいぎなんてそんざいしないさ。",
+    "この[世|よ]に、[正義|せいぎ]なんて[存在|そんざい]しないさ。",
+    "There's no justice in this world."
+  ],
+  [
+    "ドイツにんって、かんぺきしゅぎものなのよ。",
+    "ドイツ[人|にん]って、[完璧主義|かんぺきしゅぎ][者|もの]なのよ。",
+    "Germans are perfectionists."
+  ],
+  [
+    "もりたさんはかりたきんをしきんにしてじぎょうをはじめた。",
+    "[森田|もりた]さんは[借|か]りた[金|きん]を[資金|しきん]にして[事業|じぎょう]を[始|はじ]めた。",
+    "Mr. Morita started a business by using borrowed money as capital."
+  ],
+  ["さかなはいかしておくよ。", "[魚|さかな]は[生|い]かしておくよ。", "I'll keep the fish alive."],
+  ["めのしたにくまができてるよ。", "[目|め]の[下|した]にくまができてるよ。", "You've got dark circles under your eyes."],
+  [
+    "かいぎはつぎのにちようびにかいさいされます。",
+    "[会議|かいぎ]は[次|つぎ]の[日曜日|にちようび]に[開催|かいさい]されます。",
+    "The meeting will take place next Sunday."
+  ],
+  [
+    "このイチゴジュースって、かにくもいっってるんだよ。",
+    "このイチゴジュースって、[果肉|かにく]も[入|いっ]ってるんだよ。",
+    "This strawberry juice also contains bits of strawberries."
+  ],
+  [
+    "わたしはつらいたちばにたえなければならなかった。",
+    "[私|わたし]はつらい[立場|たちば]にたえなければならなかった。",
+    "I had to stand a trying situation."
+  ],
+  ["カカオはとてもにがいことがある。", "カカオはとても[苦|にが]いことがある。", "Cocoa can be very bitter."],
+  [
+    "ようするに、かれはあまりにもしょうじきすぎた。",
+    "[要|よう]するに、[彼|かれ]はあまりにも[正直|しょうじき]すぎた。",
+    "In short, he was too honest."
+  ],
+  ["トムとはくちをききあうあいだがらだ。", "トムとは[口|くち]をきき[合|あ]う[間柄|あいだがら]だ。", "I am on speaking terms with Tom."],
+  [
+    "かれらはバリケードをつくってへやのなかにとじこもった。",
+    "[彼|かれ]らはバリケードをつくって[部屋|へや]の[中|なか]に[閉|と]じこもった。",
+    "They barricaded themselves in the room."
+  ],
+  ["クッキーをおひとつどうぞ。", "クッキーをお[一|ひと]つどうぞ。", "Take a cookie."],
+  ["かれはりんじやといをさいようした。", "[彼|かれ]は[臨時|りんじ][雇|やと]いを[採用|さいよう]した。", "He took on extra workers."],
+  [
+    "ガラスのコップをながしにおこうとしたらてがすべって、ガシャッとわれた。",
+    "ガラスのコップを[流|なが]しにおこうとしたら[手|て]が[滑|すべ]って、ガシャッと[割|わ]れた。",
+    "When I tried to set the glass down in the sink my hand slipped and it shattered to pieces."
+  ],
+  [
+    "たにんのかげぐちをきいてはいけません。",
+    "[他人|たにん]の[陰口|かげぐち]をきいてはいけません。",
+    "You must not speak ill of others behind their backs."
+  ],
+  [
+    "かのじょはでんわのそうわぐちをてでおおった。",
+    "[彼女|かのじょ]は[電話|でんわ]の[送話口|そうわぐち]を[手|て]でおおった。",
+    "She covered the mouthpiece of the phone with her hand."
+  ],
+  ["そのさかなはまみずにすむ。", "その[魚|さかな]は[真水|まみず]に[住|す]む。", "That fish lives in fresh water."],
+  [
+    "げんごがくしゅうには、はんぷくがじゅうようなやくわりをはたします。",
+    "[言語学|げんごがく][習|しゅう]には、[反復|はんぷく]が[重要|じゅうよう]な[役割|やくわり]を[果|は]たします。",
+    "Repetition plays an important role in language study."
+  ],
+  [
+    "かれをそんけいするせいともいたし、けいべつするせいともいた。",
+    "[彼|かれ]を[尊敬|そんけい]する[生徒|せいと]もいたし、[軽蔑|けいべつ]する[生徒|せいと]もいた。",
+    "Some of his students admired him, and others despised him."
+  ],
+  [
+    "はこはリニューアルしたけどなかみはかわらない。",
+    "[箱|はこ]はリニューアルしたけど[中身|なかみ]は[変|か]わらない。",
+    "The packaging has been updated but the contents are unchanged."
+  ],
+  [
+    "だいじょうぶですよ。もうすぐきゅうきゅうしゃがここにきますからね。",
+    "[大丈夫|だいじょうぶ]ですよ。もうすぐ[救急車|きゅうきゅうしゃ]がここに[来|き]ますからね。",
+    "Don't worry. The ambulance will be here soon."
+  ],
+  [
+    "かのじょのちちはかわをおよいでわたることができた。",
+    "[彼女|かのじょ]の[父|ちち]は[川|かわ]を[泳|およ]いで[渡|わた]ることが[出来|でき]た。",
+    "Her father was able to swim across the river."
+  ],
+  [
+    "わたしがレストランでガールフレンドとしょくじをしたのはせんしゅうきんようびのことだ。",
+    "[私|わたし]がレストランでガールフレンドと[食事|しょくじ]をしたのは[先週|せんしゅう][金曜日|きんようび]のことだ。",
+    "It was last Friday that I ate dinner with my girlfriend in a restaurant."
+  ],
+  ["あなたはすぐめのまえにいました。", "あなたはすぐ[目の前|めのまえ]にいました。", "You were right in front of me."],
+  [
+    "ここなんねんかいじょうきしょうがつづいている。",
+    "ここ[何年|なんねん]か[異常気象|いじょうきしょう]がつづいている。",
+    "We've been having strange weather the past few years."
+  ],
+  ["リンゴをあらってるの。", "リンゴを[洗|あら]ってるの。", "I'm washing my apple."],
+  ["トムね、げきやせしてた。", "トムね、[激|げき]やせしてた。", "Tom lost a lot of weight."],
+  [
+    "かのたすけがなかったらくんはしっぱいしていただろう。",
+    "[彼|か]の[助|たす]けがなかったら[君|くん]は[失敗|しっぱい]していただろう。",
+    "You would have failed but for his help."
+  ],
+  [
+    "かれはじぶんのどうさつりょくというりえきをかれらにあたえてやった。",
+    "[彼|かれ]は[自分|じぶん]の[洞察力|どうさつりょく]という[利益|りえき]を[彼|かれ]らに[与|あた]えてやった。",
+    "He gave them the benefit of his insight."
+  ],
+  [
+    "おきんそれじたいはなんのいみもないものだ。",
+    "お[金|きん]それ[自体|じたい]は[何|なん]の[意味|いみ]もないものだ。",
+    "Money, as such, has no meaning."
+  ],
+  ["わたしはふつうとときにねます。", "[私|わたし]は[普通|ふつう][十時|ととき]に[寝|ね]ます。", "I usually go to bed at ten."],
+  [
+    "かのこまったところはめったにじかんをまもらないことです。",
+    "[彼|か]の[困|こま]ったところはめったに[時間|じかん]を[守|まも]らないことです。",
+    "The trouble with him is that he is seldom punctual."
+  ],
+  ["そのきょうかしょはふるいやつだよ。", "その[教科書|きょうかしょ]は[古|ふる]いやつだよ。", "That textbook is out of date."],
+  [
+    "かのじょのりこうなのによくきょうたんする。",
+    "[彼女|かのじょ]の[利口|りこう]なのによく[驚嘆|きょうたん]する。",
+    "Her cleverness often amazes me."
+  ],
+  ["ぎちょうはじしょくします。", "[議長|ぎちょう]は[辞職|じしょく]します。", "The chairman is going to resign."],
+  ["リラックスしてる？", "リラックスしてる？", "Are you relaxed?"],
+  ["きんむじかんないはきんえんです。", "[勤務時間内|きんむじかんない]は[禁煙|きんえん]です。", "You can't smoke during work hours."],
+  ["かのふくそういつもださい。", "[彼|か]の[服装|ふくそう]いつもださい。", "His clothes are always out of style."],
+  ["みんなほうかごはなにをしているの？", "みんな[放課後|ほうかご]は[何|なに]をしているの？", "What does everyone do after school?"],
+  [
+    "あけがた、わたしたちはじょうききかんしゃのきてきでめをさました。",
+    "[明け方|あけがた]、[私|わたし]たちは[蒸気機関車|じょうききかんしゃ]の[汽笛|きてき]で[目|め]を[覚|さ]ました。",
+    "We were wakened by the whistle of the steam locomotive at dawn."
+  ],
+  ["くんにはうんざりしたよ。", "[君|くん]にはうんざりしたよ。", "I am disgusted with you."],
+  ["このくつはきつすぎてはけない。", "この[靴|くつ]はきつすぎてはけない。", "These shoes are too tight to get into."],
+  [
+    "わたしはそのしょくをじするようかれをせっとくした。",
+    "[私|わたし]はその[職|しょく]を[辞|じ]するよう[彼|かれ]を[説得|せっとく]した。",
+    "I persuaded him to resign the post."
+  ],
+  ["わたしはかまわなかった。", "[私|わたし]は[構|かま]わなかった。", "I didn't mind."],
+  ["ロードマップをください。", "ロードマップをください。", "May I have a road map, please?"],
+  [
+    "こうふんがおさまったとき、はなしあいがふたたびはじまった。",
+    "[興奮|こうふん]がおさまった[時|とき]、[話し合|はなしあ]いが[再|ふたた]び[始|はじ]まった。",
+    "When the excitement died down, the discussion resumed."
+  ],
+  ["タイポみるとこたえるきなくす。", "タイポみると[答|こた]える[気|き]なくす。", "When I see typos I lose interest in answering."],
+  ["トムはサメをつかまえた。", "トムはサメを[捕|つか]まえた。", "Tom caught a shark."],
+  ["おとうさんがだいすきなんだよね？", "お[父|とう]さんが[大好|だいす]きなんだよね？", "You love your father, don't you?"],
+  [
+    "ごしょくはいくつかあるが、ぜんたいとしてはいいほんだ。",
+    "[誤植|ごしょく]はいくつかあるが、[全体|ぜんたい]としてはいい[本|ほん]だ。",
+    "There are some misprints, but all in all, it's a good book."
+  ],
+  [
+    "かのゆうかんさはとてもほめきれるものではない。",
+    "[彼|か]の[勇敢|ゆうかん]さはとてもほめきれるものではない。",
+    "We can hardly speak too highly of his conduct."
+  ],
+  [
+    "わたしはわたしたちがちめいてきなあやまりをおかしたというけつろんにいたった。",
+    "[私|わたし]は[私|わたし]たちが[致命的|ちめいてき]な[誤|あやま]りを[犯|おか]したという[結論|けつろん]に[至|いた]った。",
+    "I was led to the conclusion that we made a fatal mistake."
+  ],
+  [
+    "かれはさけのみみのため、けんこうをがいした。",
+    "[彼|かれ]は[酒飲|さけのみ]みのため、[健康|けんこう]を[害|がい]した。",
+    "He was given to drinking and ruined his health."
+  ],
+  [
+    "とうぶんのかんそのもんだいはそのままにしておこう。",
+    "[当分|とうぶん]の[間|かん]その[問題|もんだい]はそのままにしておこう。",
+    "Let's leave the matter as it is for the present."
+  ],
+  [
+    "たしかに、トムのいっていることは、りにてきっています。",
+    "[確|たし]かに、トムの[言|い]っていることは、[理|り]に[適|てき]っています。",
+    "What Tom is saying is certainly reasonable."
+  ],
+  ["フランスごなんかだいっきらいよ。", "フランス[語|ご]なんか[大っ嫌|だいっきら]いよ。", "I hate French."],
+  ["やちんはまえばらいです。", "[家賃|やちん]は[前払|まえばら]いです。", "Pay your rent in advance."],
+  [
+    "しらぬまににちはとっぷりとくれていた。",
+    "[知|し]らぬ[間|ま]に[日|にち]はとっぷりと[暮|く]れていた。",
+    "Night had completely fallen before we knew."
+  ],
+  ["それにはちょうしょくはふくまれていますか。", "それには[朝食|ちょうしょく]は[含|ふく]まれていますか。", "Does that include breakfast?"],
+  [
+    "わかものはじぶんがおいもとめているものがわかっていないようだ。",
+    "[若者|わかもの]は[自分|じぶん]が[追|お]い[求|もと]めているものがわかっていないようだ。",
+    "Young men and women don't seem to know what they are seeking after."
+  ],
+  [
+    "トムならひるめしくいにしょくどうにいったよ。",
+    "トムなら[昼|ひる]めし[食|く]いに[食堂|しょくどう]に[行|い]ったよ。",
+    "Tom went to the cafeteria for lunch."
+  ],
+  ["よぎりにあたってかぜをひいた。", "[夜霧|よぎり]に[当|あ]たって[風邪|かぜ]をひいた。", "I caught cold from exposure to the night fog."],
+  [
+    "それ、じょうげぎゃくにもっちゃだめだよ。",
+    "それ、[上下|じょうげ][逆|ぎゃく]に[持|も]っちゃ[駄目|だめ]だよ。",
+    "Don't hold it upside down."
+  ],
+  ["もちもちスイーツがたべたい。", "もちもちスイーツが[食|た]べたい。", "I want a chewy sweet."],
+  ["これはにほんどくとくのかんしゅうだ。", "これは[日本独特|にほんどくとく]の[慣習|かんしゅう]だ。", "This is a custom peculiar to Japan."],
+  [
+    "おおくのにんは、わたしたちのことについてほとんどなにもしらない。",
+    "[多|おお]くの[人|にん]は、[私|わたし]たちのことについてほとんど[何|なに]も[知|し]らない。",
+    "Most people know almost nothing about us."
+  ],
+  [
+    "どくがくでかんこくごをべんきょうしています。",
+    "[独学|どくがく]で[韓国語|かんこくご]を[勉強|べんきょう]しています。",
+    "I'm teaching myself Korean."
+  ],
+  [
+    "あらゆるきかいをさいだいげんにりようするようにせよ。",
+    "あらゆる[機会|きかい]を[最大限|さいだいげん]に[利用|りよう]するようにせよ。",
+    "Try to make the most of every opportunity."
+  ],
+  [
+    "ピラミッドはこだいにけんぞうされた。",
+    "ピラミッドは[古代|こだい]に[建造|けんぞう]された。",
+    "The pyramids were built in ancient times."
+  ],
+  ["かれはかたこしにふりかえった。", "[彼|かれ]は[肩|かた][越|こ]しに[振り返|ふりかえ]った。", "He looked back over his shoulder."],
+  [
+    "もくぞうのたてものはかじになりやすい。",
+    "[木造|もくぞう]の[建物|たてもの]は[火事|かじ]になりやすい。",
+    "Wooden buildings catch fire easily."
+  ],
+  [
+    "これらのひとびとをこうへいにあつかわなくてはならない。",
+    "これらの[人々|ひとびと]を[公平|こうへい]に[扱|あつか]わなくてはならない。",
+    "We must deal fairly with these people."
+  ],
+  [
+    "せんせいのひしょのおかげでひみつのとうろくテクニックがわかった。",
+    "[先生|せんせい]の[秘書|ひしょ]のおかげで[秘密|ひみつ]の[登録|とうろく]テクニックがわかった。",
+    "I found out about a back-door registration technique from his secretary."
+  ],
+  [
+    "かれらのりこんがしきりときんじょのうわさにあがっている。",
+    "[彼|かれ]らの[離婚|りこん]がしきりと[近所|きんじょ]のうわさに[上|あ]がっている。",
+    "Their divorce is much talked about in their neighborhood."
+  ],
+  ["くんはいつかしんそうをしるだろう。", "[君|くん]はいつか[真相|しんそう]を[知|し]るだろう。", "You will know the truth some day."],
+  ["でんぽうをすぐおくれ。", "[電報|でんぽう]をすぐ[送|おく]れ。", "Send the telegram at once."],
+  [
+    "かれはほかのだれよりもどくそうせいがある。",
+    "[彼|かれ]は[他|ほか]の[誰|だれ]よりも[独創性|どくそうせい]がある。",
+    "He is above all others in originality."
+  ],
+  ["わたしはにわかあめにあった。", "[私|わたし]はにわか[雨|あめ]にあった。", "I was caught in a shower."],
+  [
+    "にもつをまとめるために、だんぼーるのはこがほしいんです。",
+    "[荷物|にもつ]をまとめるために、[段ボール|だんぼーる]の[箱|はこ]が[欲|ほ]しいんです。",
+    "I need some cardboard boxes to pack my possessions."
+  ],
+  [
+    "われわれはぐんしゅうのなかでかのじょをみうしなった。",
+    "[我々|われわれ]は[群衆|ぐんしゅう]の[中|なか]で[彼女|かのじょ]を[見失|みうしな]った。",
+    "We lost sight of her in the crowd."
+  ],
+  [
+    "たとえプロジェクトをはやくかんりょうしても、かいぎにしゅっせきするだろう。",
+    "たとえプロジェクトを[早|はや]く[完了|かんりょう]しても、[会議|かいぎ]に[出席|しゅっせき]するだろう。",
+    "Even if I finish the project early, I'll still attend the meeting."
+  ],
+  [
+    "つばめがにわずじょうをとんでいる。",
+    "つばめが[二羽|にわ][頭上|ずじょう]を[飛|と]んでいる。",
+    "A couple of swallows are flying overhead."
+  ],
+  [
+    "わたしはにほんごがすこしわかります。",
+    "[私|わたし]は[日本語|にほんご]が[少|すこ]し[分|わ]かります。",
+    "I understand Japanese a little."
+  ],
+  [
+    "そのひこうきはほじょロケットをつかってりりくした。",
+    "その[飛行機|ひこうき]は[補助|ほじょ]ロケットを[使|つか]って[離陸|りりく]した。",
+    "The airplane used a rocket motor to assist with takeoff."
+  ],
+  [
+    "そのこにはみずぼうそうのしょうじょうがある。",
+    "その[子|こ]には[水疱瘡|みずぼうそう]の[症状|しょうじょう]がある。",
+    "The child has a case of chicken pox."
+  ],
+  [
+    "かならず、あなたのおとうさんによろしくおつたえください。",
+    "[必|かなら]ず、あなたのお[父|とう]さんによろしくお[伝|つた]え[下|くだ]さい。",
+    "Please be sure to give my best regards to your father."
+  ],
+  ["さくばんはいえにいました。", "[昨晩|さくばん]は[家|いえ]にいました。", "Last night I was at home."],
+  ["あいつ、やるきまんまんだね？", "あいつ、やる[気|き][満々|まんまん]だね？", "He's very motivated, isn't he?"],
+  ["かれはいっさいをはこにまかせた。", "[彼|かれ]はいっさいを[運|はこ]に[任|まか]せた。", "He left everything to chance."],
+  [
+    "さむさがじきにかのキルトのうわぎをかんつうしてからだにつたわってきた。",
+    "[寒|さむ]さがじきに[彼|か]のキルトの[上着|うわぎ]を[貫通|かんつう]して[体|からだ]に[伝|つた]わってきた。",
+    "The cold soon penetrated his quilted jacket."
+  ],
+  [
+    "いちょうほのおは、ノロウイルスがげんいんであることがおおいです。",
+    "[胃腸|いちょう][炎|ほのお]は、ノロウイルスが[原因|げんいん]であることが[多|おお]いです。",
+    "Gastroenteritis is often caused by the norovirus."
+  ],
+  [
+    "えいごはまいにちはなすのに、いまでもぼくにとってはがいこくごなんだ。",
+    "[英語|えいご]は[毎日|まいにち][話|はな]すのに、[今|いま]でも[僕|ぼく]にとっては[外国語|がいこくご]なんだ。",
+    "English is still a foreign language to me, even though I speak it every day."
+  ],
+  ["おはらがグーグーなっている。", "お[腹|はら]がグーグー[鳴|な]っている。", "My stomach is growling."],
+  [
+    "きのう、もりでおおきなオオカミをみかけました。",
+    "[昨日|きのう]、[森|もり]で[大|おお]きなオオカミを[見|み]かけました。",
+    "Yesterday, we saw a big wolf in the forest."
+  ],
+  [
+    "かのていあんはじっしつじょうめいれいであった。",
+    "[彼|か]の[提案|ていあん]は[実質上|じっしつじょう][命令|めいれい]であった。",
+    "His suggestion was, effectively, an order."
+  ],
+  ["このつぎにつぐないをするよ。", "この[次|つぎ]に[償|つぐな]いをするよ。", "I will make up for it next time."],
+  [
+    "まよなかはゆうれいがうろつくじこくだとかんがえられている。",
+    "[真夜中|まよなか]は[幽霊|ゆうれい]がうろつく[時刻|じこく]だと[考|かんが]えられている。",
+    "Midnight is when ghosts are thought to walk the earth."
+  ],
+  ["のちほど、ごれんらくします。", "[後|のち]ほど、ご[連絡|れんらく]します。", "I'll contact you later."],
+  ["そのがかはとうぼくでえがいた。", "その[画家|がか]は[唐墨|とうぼく]で[描|えが]いた。", "The artist drew with Chinese ink."],
+  [
+    "それができないにんはトップにはふてきにんものなのである。",
+    "それができない[人|にん]はトップには[不適任|ふてきにん][者|もの]なのである。",
+    "People who can't do that aren't suited for the top."
+  ],
+  [
+    "かわいそうに、あのおんなのこはきがくるってしまった。",
+    "かわいそうに、あの[女の子|おんなのこ]は[気|き]が[狂|くる]ってしまった。",
+    "The poor girl went out of her mind."
+  ],
+  [
+    "きょうとでとちゅうげしゃしてことけんぶつはいかがですか。",
+    "[京都|きょうと]で[途中下車|とちゅうげしゃ]して[古都|こと][見物|けんぶつ]はいかがですか。",
+    "How about stopping over at Kyoto and sightseeing at the old capital?"
+  ],
+  [
+    "トムさんはめざましとけいをろくときになるようにせっていしました。",
+    "トムさんは[目覚|めざ]まし[時計|とけい]を[六|ろく][時|とき]に[鳴|な]るように[設定|せってい]しました。",
+    "Tom set the alarm clock to go off 6:00 a.m."
+  ],
+  [
+    "かれはみずからをにっぽんのエジソンとしょうした。",
+    "[彼|かれ]は[自|みずか]らを[日本|にっぽん]のエジソンと[称|しょう]した。",
+    "He called himself an Edison of Japan."
+  ],
+  [
+    "パンダをいちどもみたことがないっていってる？",
+    "パンダを[一度|いちど]も[見|み]たことがないって[言|い]ってる？",
+    "Do you mean that you've never seen a panda?"
+  ],
+  [
+    "かれにはつかえてくれるめしつかいがたったひとりしかいない。",
+    "[彼|かれ]には[仕|つか]えてくれる[召|め]し[使|つか]いがたった[一人|ひとり]しかいない。",
+    "He has only one servant to attend on him."
+  ],
+  [
+    "われわれはそこくをまもるかくごができている。",
+    "[我々|われわれ]は[祖国|そこく]を[守|まも]る[覚悟|かくご]ができている。",
+    "We are determined to protect the motherland."
+  ],
+  [
+    "われわれはぎじゅつをこうせいにつたえなければならない。",
+    "[我々|われわれ]は[技術|ぎじゅつ]を[後世|こうせい]に[伝|つた]えなければならない。",
+    "We must hand down our craft to posterity."
+  ],
+  ["かれはあおむけになった。", "[彼|かれ]は[仰向|あおむ]けになった。", "He lay on his back."],
+  ["ふゆがちかづきつつある。", "[冬|ふゆ]が[近|ちか]づきつつある。", "Winter is drawing on."],
+  ["あのにんはクラブからじょめいされる。", "あの[人|にん]はクラブから[除名|じょめい]される。", "That person will be read out of our club."],
+  [
+    "トムはじぶんがばちがいのようにかんじた。",
+    "トムは[自分|じぶん]が[場違|ばちが]いのように[感|かん]じた。",
+    "Tom felt like a fish out of water."
+  ],
+  [
+    "このてのもんだいをとくのは、おてのものだよ。",
+    "この[手|て]の[問題|もんだい]を[解|と]くのは、お[手|て]の[物|もの]だよ。",
+    "I'm really good at figuring out problems like this."
+  ],
+  ["ガキども、うせろ！", "ガキども、うせろ！", "Beat it, kids!"],
+  ["かれはちかづきにくいにんだ。", "[彼|かれ]は[近|ちか]づきにくい[人|にん]だ。", "He is a hard man to get at."],
+  ["こんにちはらいきゃくがあります。", "[今日|こんにち]は[来客|らいきゃく]があります。", "I'm expecting a customer today."],
+  [
+    "フロイトはせいしんぶんせきがくをそうしした。",
+    "フロイトは[精神分析学|せいしんぶんせきがく]を[創始|そうし]した。",
+    "Freud originated psychoanalysis."
+  ],
+  ["トムのどりょくにはあたまがさがるよ。", "トムの[努力|どりょく]には[頭|あたま]が[下|さ]がるよ。", "I admire Tom's efforts."],
+  [
+    "トムはげつようび、いえにいればよかったんだよ。",
+    "トムは[月曜日|げつようび]、[家|いえ]にいればよかったんだよ。",
+    "Tom should've been home on Monday."
+  ],
+  ["ぐっすりおやすみ、ティミー。", "ぐっすりおやすみ、ティミー。", "Sleep well, Timmy."],
+  ["きみがだいすきなのよ。", "[黄身|きみ]が[大好|だいす]きなのよ。", "I love egg yolks."],
+  [
+    "ただひとつのほうほうは、かのじょにたすけをもとめることだった。",
+    "ただ[一|ひと]つの[方法|ほうほう]は、[彼女|かのじょ]に[助|たす]けを[求|もと]めることだった。",
+    "The only way was to ask her for help."
+  ],
+  [
+    "かれはひとりのこされるとめいそうにふけった。",
+    "[彼|かれ]は[一人|ひとり]のこされると[冥想|めいそう]にふけった。",
+    "Being left alone, he sank into meditation."
+  ],
+  [
+    "くんがここにいてくれるなら、なにもこわいものなし。おににかなぼうだよ。",
+    "[君|くん]がここにいてくれるなら、なにも[怖|こわ]いものなし。[鬼|おに]に[金棒|かなぼう]だよ。",
+    "With you here beside me I'm not afraid of anything. You're my fortress."
+  ],
+  ["かわのすいいがひじょうにひくい。", "[川|かわ]の[水位|すいい]が[非常|ひじょう]に[低|ひく]い。", "The river is very low."],
+  [
+    "このパレードはふるいぎしきにゆらいしている。",
+    "このパレードは[古|ふる]い[儀式|ぎしき]に[由来|ゆらい]している。",
+    "This parade descends from an ancient rite."
+  ],
+  ["くつをはいてください。", "[靴|くつ]を[履|は]いてください。", "Please put on your shoes."],
+  [
+    "わたしのむすこは、かのひしょとこんやくしている。",
+    "[私|わたし]の[息子|むすこ]は、[彼|か]の[秘書|ひしょ]と[婚約|こんやく]している。",
+    "My son is engaged to his secretary."
+  ],
+  [
+    "かれらのあらそいはごかいにもとづくものだ。",
+    "[彼|かれ]らの[争|あらそ]いは[誤解|ごかい]に[基|もと]づくものだ。",
+    "The dispute between them is due to a misunderstanding."
+  ],
+  [
+    "にっぽんとかんこくは、りんごくどうしだ。",
+    "[日本|にっぽん]と[韓国|かんこく]は、[隣国|りんごく][同士|どうし]だ。",
+    "Japan and South Korea are neighbors."
+  ],
+  [
+    "かれはひとまえではなすのになれている。",
+    "[彼|かれ]は[人前|ひとまえ]で[話|はな]すのに[慣|な]れている。",
+    "He is accustomed to speaking in public."
+  ],
+  [
+    "かのじょはきんぱつのしょうじょだった。",
+    "[彼女|かのじょ]は[金髪|きんぱつ]の[少女|しょうじょ]だった。",
+    "She was a girl with golden hair."
+  ],
+  ["かのじょのゆめはパリをおとずれることだ。", "[彼女|かのじょ]の[夢|ゆめ]はパリを[訪|おとず]れることだ。", "Her dream is visiting Paris."],
+  [
+    "かのじょはじぶんのしょうぞうがをえがかせた。",
+    "[彼女|かのじょ]は[自分|じぶん]の[肖像画|しょうぞうが]を[描|えが]かせた。",
+    "She sat for her portrait."
+  ],
+  [
+    "かのじょはハーバードだいがくにうかった。",
+    "[彼女|かのじょ]はハーバード[大学|だいがく]に[受|う]かった。",
+    "She was accepted by Harvard."
+  ],
+  ["メールしたいけどめがいたい。", "メールしたいけど[目|め]が[痛|いた]い。", "I want to text, but my eyes hurt."],
+  [
+    "じょうしゃけんがみつからない。おとしてしまったにちがいない。",
+    "[乗車券|じょうしゃけん]が[見|み]つからない。[落|お]としてしまったにちがいない。",
+    "I can't find my ticket. I must have lost it."
+  ],
+  [
+    "おにいちゃんは、ぼくよりたくさんクリプレをもらってた。",
+    "お[兄|にい]ちゃんは、[僕|ぼく]よりたくさんクリプレをもらってた。",
+    "My brother got more Christmas presents than me."
+  ],
+  ["のこりはあなたにおまかせします。", "[残|のこ]りはあなたにおまかせします。", "I'll leave the rest to you."],
+  [
+    "そのじょうほうはわたしのコンピューターのファイルにいっっている。",
+    "その[情報|じょうほう]は[私|わたし]のコンピューターのファイルに[入|いっ]っている。",
+    "The information is in a file in my computer."
+  ],
+  ["かだいはまだおわっていない。", "[課題|かだい]はまだ[終|お]わっていない。", "I still haven't finished my assignment."],
+  [
+    "しゅしょうはしんじられないほどのけんりょくをあたえられている。",
+    "[首相|しゅしょう]は[信|しん]じられないほどの[権力|けんりょく]を[与|あた]えられている。",
+    "The Prime Minister is invested with incredible powers."
+  ],
+  [
+    "わかものはふつうろうじんよりもせいりょくがある。",
+    "[若者|わかもの]は[普通|ふつう][老人|ろうじん]よりも[精力|せいりょく]がある。",
+    "Young people usually have more energy than the old."
+  ],
+  ["チケットかは、おもちですか？", "チケット[代|か]は、お[持|も]ちですか？", "Do you have money for a ticket?"],
+  [
+    "かのはなしはぶぶんてきにしんじつだ。",
+    "[彼|か]の[話|はなし]は[部分的|ぶぶんてき]に[真実|しんじつ]だ。",
+    "His story is partially true."
+  ],
+  ["えきはすぐそこです。", "[駅|えき]はすぐそこです。", "The station is nearby."],
+  ["かのえんじょをあてにしてはいけません。", "[彼|か]の[援助|えんじょ]を[当|あ]てにしてはいけません。", "Don't count on his help."],
+  [
+    "かなりおおくのひとびとがきのうのかいごうにしゅっせきしていた。",
+    "かなり[多|おお]くの[人々|ひとびと]がきのうの[会合|かいごう]に[出席|しゅっせき]していた。",
+    "Quite a few people were present at the meeting yesterday."
+  ],
+  ["ほんとうに、がらりとかわってくれましたね。", "[本当|ほんとう]に、がらりと[変|か]わってくれましたね。", "It's such a nice change."],
+  [
+    "くんがそんなチャンスをのがすとはざんねんだ。",
+    "[君|くん]がそんなチャンスを[逃|のが]すとは[残念|ざんねん]だ。",
+    "It is a pity that you should lose such a chance."
+  ],
+  [
+    "コピーきほどべんりなものはない。",
+    "コピー[機|き]ほど[便利|べんり]なものはない。",
+    "Nothing could be more useful than a copying machine."
+  ],
+  ["チェスはできないの。", "チェスはできないの。", "I can't play chess."],
+  [
+    "そのえんぜつはだいかつさいをもってかんげいされた。",
+    "その[演説|えんぜつ]は[大喝|だいかつ][采|さい]をもって[歓迎|かんげい]された。",
+    "The speech was greeted by loud cheers."
+  ],
+  [
+    "かれはかわでおよいでいるうちにできししました。",
+    "[彼|かれ]は[川|かわ]で[泳|およ]いでいるうちに[溺死|できし]しました。",
+    "He drowned while swimming in the river."
+  ],
+  [
+    "そのゆうしょくはかれがこんやたべたゆうしょくよりしつがよかった。",
+    "その[夕食|ゆうしょく]は[彼|かれ]が[今夜|こんや][食|た]べた[夕食|ゆうしょく]より[質|しつ]が[良|よ]かった。",
+    "The dinner was superior in quality to the one he ate this evening."
+  ],
+  [
+    "かのじょががっこうでフランスごをおしえているのはほんとうだ。",
+    "[彼女|かのじょ]が[学校|がっこう]でフランス[語|ご]を[教|おし]えているのは[本当|ほんとう]だ。",
+    "It is true that she teaches French at school."
+  ],
+  [
+    "スミスさんはじぶんのマイペースなうまをいなかみちではしらせた。",
+    "スミスさんは[自分|じぶん]のマイペースな[馬|うま]を[田舎道|いなかみち]で[走|はし]らせた。",
+    "Mr. Smith ran his sluggish horse along the country roads."
+  ],
+  [
+    "ここはふゆでもめったにゆきはふらないのよ。",
+    "ここは[冬|ふゆ]でも[滅多|めった]に[雪|ゆき]は[降|ふ]らないのよ。",
+    "It rarely snows here in the winter."
+  ],
+  ["げつようから、ひげをそってない。", "[月曜|げつよう]から、ひげを[剃|そ]ってない。", "I haven't shaved since last Monday."],
+  [
+    "こうえんしゃははなしのあいだじゅうメモをさんしょうしなかった。",
+    "[講演者|こうえんしゃ]は[話|はなし]の[間中|あいだじゅう]メモを[参照|さんしょう]しなかった。",
+    "The speaker did not refer to his notes during his talk."
+  ],
+  [
+    "へやがタバコくさくてはっきょうしそう。",
+    "[部屋|へや]がタバコ[臭|くさ]くて[発狂|はっきょう]しそう。",
+    "I'm going crazy from the cigarette stench in this room."
+  ],
+  [
+    "コツさえおぼえれば、あさめしまえですよ。",
+    "コツさえ[覚|おぼ]えれば、[朝飯前|あさめしまえ]ですよ。",
+    "It's a snap once you get the hang of it."
+  ],
+  [
+    "したいことができなければできることをしなさい。",
+    "したいことが[出来|でき]なければ[出来|でき]ることをしなさい。",
+    "When you can't do what you want, you do what you can."
+  ],
+  ["トムはらいせをしんじていない。", "トムは[来世|らいせ]を[信|しん]じていない。", "Tom doesn't believe in life after death."],
+  ["ここにはけいむしょがあった。", "ここには[刑務所|けいむしょ]があった。", "There used to be a prison here."],
+  [
+    "いまにもりょうこくかんにぼうえきまさつがしょうじそうだ。",
+    "[今|いま]にも[両国間|りょうこくかん]に[貿易摩擦|ぼうえきまさつ]が[生|しょう]じそうだ。",
+    "Trade friction might arise between the two nations at any moment."
+  ],
+  [
+    "かのふこうへいにはもううんざりしてしまう。",
+    "[彼|か]の[不公平|ふこうへい]にはもううんざりしてしまう。",
+    "I'm tired of all his complaints."
+  ],
+  [
+    "トムってカラオケでどんなきょくうたうの？",
+    "トムってカラオケでどんな[曲歌|きょくうた]うの？",
+    "What kind of songs does Tom sing at karaoke?"
+  ],
+  [
+    "あなたがつぎのものをよめたら、にほんごでもつうしんできますよね。",
+    "あなたが[次|つぎ]のものを[読|よ]めたら、[日本語|にほんご]でも[通信|つうしん]できますよね。",
+    "If you can read the following, we can communicate in Japanese, too."
+  ],
+  ["ここでまちあわせをしているんですか？", "ここで[待ち合|まちあ]わせをしているんですか？", "Are you meeting someone here?"],
+  [
+    "どうしてごえんだまとごじゅうえんだまのまんなかにあながあいているの？",
+    "どうして[五|ご][円玉|えんだま]と[五十|ごじゅう][円玉|えんだま]の[真ん中|まんなか]に[穴|あな]があいているの？",
+    "Why do the five yen coin and the fifty yen coin have holes in the center?"
+  ],
+  [
+    "やまだふさいはらいげつきこくします。",
+    "[山田|やまだ][夫妻|ふさい]は[来月|らいげつ][帰国|きこく]します。",
+    "Mr. and Mrs. Yamada will come home next month."
+  ],
+  ["トムはね、ギャンブルにあらをぬかしてるの。", "トムはね、ギャンブルに[現|あら]を[抜|ぬ]かしてるの。", "Tom is addicted to gambling."],
+  [
+    "こうれいのためにかれはしゅうしょくできない。",
+    "[高齢|こうれい]の[為|ため]に[彼|かれ]は[就職|しゅうしょく]できない。",
+    "His advanced age prevents him from getting a job."
+  ],
+  [
+    "かのむすこたちはしつけが、ちゃんとできていない。",
+    "[彼|か]の[息子|むすこ]たちはしつけが、ちゃんとできていない。",
+    "His sons are not properly brought up."
+  ],
+  [
+    "むきあじなしずけさがかれらのしんたんをさむからしめた。",
+    "[無気|むき][味|あじ]な[静|しず]けさが[彼|かれ]らの[心胆|しんたん]を[寒|さむ]からしめた。",
+    "The eerie silence struck terror into their hearts."
+  ],
+  [
+    "こどものごろ、このいえでくらしてたのよ。",
+    "[子供|こども]の[頃|ごろ]、この[家|いえ]で[暮|く]らしてたのよ。",
+    "I lived in this house as a child."
+  ],
+  [
+    "ちょうしゅうはコメディアンのきちをおもしろがった。",
+    "[聴衆|ちょうしゅう]はコメディアンの[機知|きち]をおもしろがった。",
+    "The audience laughed at the comedian's wit."
+  ],
+  [
+    "かれは、よるおそくまですがたをあらわさなかった。",
+    "[彼|かれ]は、[夜遅|よるおそ]くまで[姿|すがた]をあらわさなかった。",
+    "He did not appear until late at night."
+  ],
+  ["みみたぶってなんのためにあるんだろう？", "[耳|みみ]たぶって[何|なん]のためにあるんだろう？", "I wonder why we have ear lobes."],
+  ["かれはげいじゅつかをきどっている。", "[彼|かれ]は[芸術家|げいじゅつか]を[気取|きど]っている。", "He fancies himself as an artist."],
+  [
+    "トムって、ほんとうにじゆうほんぽうね。",
+    "トムって、[本当|ほんとう]に[自由奔放|じゆうほんぽう]ね。",
+    "Tom is truly free from inhibition."
+  ],
+  ["ポッケにはなにがいっってるの？", "ポッケには[何|なに]が[入|いっ]ってるの？", "What do you have in your pocket?"],
+  ["こどもってすぐねむくなっちゃうからな。", "[子供|こども]ってすぐ[眠|ねむ]くなっちゃうからな。", "Children get tired quickly."],
+  [
+    "これらのくにはしばしばききんにおそわれた。",
+    "これらの[国|くに]はしばしば[飢饉|ききん]に[襲|おそ]われた。",
+    "These countries were often visited with famine."
+  ],
+  [
+    "きのうわたしたちがゆうしょくをたべたレストランは、そんなによくはありません。",
+    "[昨日|きのう][私|わたし]たちが[夕食|ゆうしょく]を[食|た]べたレストランは、そんなによくはありません。",
+    "The restaurant where we had dinner yesterday isn't very good."
+  ],
+  [
+    "みよ、よのつみをとりのぞくかみのこひつじ。",
+    "[見|み]よ、[世|よ]の[罪|つみ]を[取り除|とりのぞ]く[神の子|かみのこ][羊|ひつじ]。",
+    "Behold, the Lamb of God, who takes away the sins of the world!"
+  ],
+  [
+    "わかいにんはゆうわくにおちいりがちである。",
+    "[若|わか]い[人|にん]は[誘惑|ゆうわく]に[陥|おちい]りがちである。",
+    "Young men are prone to fall into temptation."
+  ],
+  ["トムにさつがいするとおどされた。", "トムに[殺害|さつがい]すると[脅|おど]された。", "Tom threatened to kill me."],
+  [
+    "このあかるさでしぼりはどのくらいですか。",
+    "この[明|あか]るさで[絞|しぼ]りはどのくらいですか。",
+    "What is the correct aperture in this light?"
+  ],
+  [
+    "かのたいだはしょうらいにたいするわるいぜんちょうだった。",
+    "[彼|か]の[怠惰|たいだ]は[将来|しょうらい]に[対|たい]する[悪|わる]い[前兆|ぜんちょう]だった。",
+    "His laziness boded ill for the future."
+  ],
+  [
+    "へいしはじぶんのいのちをぎせいにしてゆうじんをすくった。",
+    "[兵士|へいし]は[自分|じぶん]の[命|いのち]を[犠牲|ぎせい]にして[友人|ゆうじん]を[救|すく]った。",
+    "The soldier saved his friend at the cost of his own life."
+  ],
+  [
+    "かれはわたしをみるとすぐへやをでた。",
+    "[彼|かれ]は[私|わたし]を[見|み]るとすぐ[部屋|へや]を[出|で]た。",
+    "He left the room the moment he saw me."
+  ],
+  [
+    "わたしたちはそのもんだいについてとうろんした。",
+    "[私|わたし]たちはその[問題|もんだい]について[討論|とうろん]した。",
+    "We discussed the problem."
+  ],
+  [
+    "いっしゅうかんまえ、はをぬいてもらいました。",
+    "[一週間前|いっしゅうかんまえ]、[歯|は]を[抜|ぬ]いてもらいました。",
+    "I had a tooth pulled a week ago."
+  ],
+  [
+    "あなたはすぐにしゅっぱつしなければならない。",
+    "あなたはすぐに[出発|しゅっぱつ]しなければならない。",
+    "It is necessary for you to start at once."
+  ],
+  ["かのじょのことばはまちがっていた。", "[彼女|かのじょ]の[言葉|ことば]は[間違|まちが]っていた。", "Her statement was false."],
+  [
+    "それはとらをのにほうっつようなものだ。",
+    "それは[虎|とら]を[野|の]に[放|ほうっ]つようなものだ。",
+    "It is like letting a tiger run loose."
+  ],
+  ["ひとじちはかいほうされるだろう。", "[人質|ひとじち]は[解放|かいほう]されるだろう。", "The hostages will be released."],
+  ["タクシーのりばって、どこ？", "タクシー[乗り場|のりば]って、どこ？", "Where is the taxi stand?"],
+  [
+    "れっしゃのまどこしにふじさんがみえた。",
+    "[列車|れっしゃ]の[窓|まど][越|こ]しに[富士山|ふじさん]が[見|み]えた。",
+    "I saw Mt Fuji through the train window."
+  ],
+  ["あしもとになにかおちてますよ。", "[足元|あしもと]に[何|なに]か[落|お]ちてますよ。", "Something has fallen by your feet."],
+  ["かのじょはロープをしっかりとにぎった。", "[彼女|かのじょ]はロープをしっかりと[握|にぎ]った。", "She took a strong hold on the rope."],
+  [
+    "ずいはほとけ・い・おう・どくにとりかこまれている。",
+    "[瑞|ずい]は[仏|ほとけ]・[伊|い]・[墺|おう]・[独|どく]に[取|と]り[囲|かこ]まれている。",
+    "Switzerland is located between France, Italy, Austria and Germany."
+  ],
+  [
+    "プロレタリアートには、てっさいがいにうしなうものはない。",
+    "プロレタリアートには、[鉄鎖|てっさ][以外|いがい]に[失|うしな]うものはない。",
+    "The proletarians have nothing to lose but their chains."
+  ],
+  ["かのじょにばっちりキスされちゃったよ。", "[彼女|かのじょ]にばっちりキスされちゃったよ。", "She kissed me full on the lips."],
+  [
+    "かれはしんちょうにぎむをすいこうした。",
+    "[彼|かれ]は[慎重|しんちょう]に[義務|ぎむ]を[遂行|すいこう]した。",
+    "He performed his duty with deliberation."
+  ],
+  [
+    "わかいころかのじょはびじんだったらしい。",
+    "[若|わか]いころ[彼女|かのじょ]は[美人|びじん]だったらしい。",
+    "She seems to have been beautiful in her young days."
+  ],
+  [
+    "かのじょがにゅういんしてもうにかげつになる。",
+    "[彼女|かのじょ]が[入院|にゅういん]してもう[二ヶ月|にかげつ]になる。",
+    "She has been hospitalized for 2 months already."
+  ],
+  [
+    "かいじょうはにんであふれ、りっすいのよちなしというだいせいきょうだったね。",
+    "[会場|かいじょう]は[人|にん]であふれ、[立錐|りっすい]の[余地|よち]なしという[大盛況|だいせいきょう]だったね。",
+    "The concert hall was so jam-packed there wasn't room to breathe."
+  ],
+  ["わたしはおおごえでたすけをもとめた。", "[私|わたし]は[大声|おおごえ]で[助|たす]けを[求|もと]めた。", "I called for help."],
+  [
+    "わたしたちはきのうぼうかくんれんをした。",
+    "[私|わたし]たちは[昨日|きのう][防火|ぼうか][訓練|くんれん]をした。",
+    "We had a fire drill yesterday."
+  ],
+  [
+    "いっしょうでいちばんつらいけいけんといえるでしょう。",
+    "[一生|いっしょう]で[一番|いちばん][辛|つら]い[経験|けいけん]といえるでしょう。",
+    "That might be the most painful experience in my life."
+  ],
+  [
+    "たいようがなければわたしたちはちきゅうじょうでいきていけない。",
+    "[太陽|たいよう]が[無|な]ければ[私|わたし]たちは[地球上|ちきゅうじょう]で[生|い]きていけない。",
+    "Without the Sun, we could not live on the Earth."
+  ],
+  [
+    "あのとりはフランスごでなんていうの？",
+    "あの[鳥|とり]はフランス[語|ご]で[何|なん]て[言|い]うの？",
+    "What do you call that bird in French?"
+  ],
+  [
+    "かれはぶきようなてつきではしをつかっていた。",
+    "[彼|かれ]は[不器用|ぶきよう]な[手|て]つきではしをつかっていた。",
+    "He used the chopsticks in an awkward way."
+  ],
+  ["あしかきがとれない。", "[足|あし][掻|か]きがとれない。", "She is struggling helplessly."],
+  ["トムはウォッカをのんでいた。", "トムはウォッカを[飲|の]んでいた。", "Tom was drinking vodka."],
+  ["あのかいぎをきかくしたのはだれなの？", "あの[会議|かいぎ]を[企画|きかく]したのは[誰|だれ]なの？", "Who organized that meeting?"],
+  ["それがかのじょのやりほうなのよ。", "それが[彼女|かのじょ]の[遣|や]り[方|ほう]なのよ。", "It's her way of doing things."],
+  ["ぜんぽうにあかいくるまがみえる。", "[前方|ぜんぽう]に[赤|あか]い[車|くるま]が[見|み]える。", "I see a red car ahead."],
+  [
+    "じんせいでいちばんいいときは、わかいときです。",
+    "[人生|じんせい]で[一番|いちばん]いい[時|とき]は、[若|わか]い[時|とき]です。",
+    "The best time of life is when you are young."
+  ],
+  [
+    "あなたがしょうこをいんめつしないってほしょうは？",
+    "あなたが[証拠|しょうこ]を[隠滅|いんめつ]しないって[保証|ほしょう]は？",
+    "And what guarantee is there that you won't cover up the evidence?"
+  ],
+  ["おのずからあきらかである。", "おのずから[明|あき]らかである。", "It's self-evident."],
+  [
+    "かれはあのみせでやさいをあきないしています。",
+    "[彼|かれ]はあの[店|みせ]で[野菜|やさい]を[商|あきな]いしています。",
+    "He deals in vegetables at that shop."
+  ],
+  [
+    "あのひとごころぞうほっさをおこすわよ。",
+    "あの[人心|ひとごころ][臓|ぞう][発作|ほっさ]を[起|お]こすわよ。",
+    "He's going to have a heart attack."
+  ],
+  ["かれはつまよりもずっととしうえである。", "[彼|かれ]は[妻|つま]よりもずっと[年上|としうえ]である。", "He is even older than his wife."],
+  [
+    "そのころまでにわたしはそのしょうせつをよみおわっているでしょう。",
+    "そのころまでに[私|わたし]はその[小説|しょうせつ]を[読み終|よみお]わっているでしょう。",
+    "I will have read the novels through by that time."
+  ],
+  ["ハクチョウはみんなしろいんですか？", "ハクチョウはみんな[白|しろ]いんですか？", "Are all swans white?"],
+  [
+    "くるまをうんてんしているときはひだりがわをとうりなさい。",
+    "[車|くるま]を[運転|うんてん]しているときは[左側|ひだりがわ]を[通|とう]りなさい。",
+    "Keep to the left when driving."
+  ],
+  [
+    "かのじょはたいじゅうをへらすためにソフトドリンクのかわりにみずをのむことにした。",
+    "[彼女|かのじょ]は[体重|たいじゅう]を[減|へ]らすためにソフトドリンクの[代|か]わりに[水|みず]を[飲|の]むことにした。",
+    "She decided to drink water instead of soft drinks in order to lose weight."
+  ],
+  [
+    "そのことについてのうたがいをすてなくてはならなかった。",
+    "その[事|こと]についての[疑|うたが]いを[捨|す]てなくてはならなかった。",
+    "I had to get rid of my doubt about it."
+  ],
+  [
+    "ゴルフということになると、くんはかれにはかなわない。",
+    "ゴルフということになると、[君|くん]は[彼|かれ]にはかなわない。",
+    "When it comes to playing golf, you cannot beat him."
+  ],
+  [
+    "なんでもかんでもすきかってにはさせないぞ。",
+    "なんでもかんでも[好|す]き[勝手|かって]にはさせないぞ。",
+    "You shall not have your own way in everything."
+  ],
+  [
+    "きゅうかくとみかくがうしなわれてしまった。",
+    "[嗅覚|きゅうかく]と[味覚|みかく]が[失|うしな]われてしまった。",
+    "I've lost my sense of smell and taste."
+  ],
+  [
+    "わたしはいえにかえりました。くつをぬいでしゅうしんしました。",
+    "[私|わたし]は[家|いえ]に[帰|かえ]りました。[靴|くつ]を[脱|ぬ]いで[就寝|しゅうしん]しました。",
+    "I got home, took my shoes off and went to bed."
+  ],
+  [
+    "かのじょのみょうじをわすれてしまった。",
+    "[彼女|かのじょ]の[苗字|みょうじ]を[忘|わす]れてしまった。",
+    "I have forgotten her last name."
+  ],
+  ["かれらはみずぎわでキャンプをした。", "[彼|かれ]らは[水際|みずぎわ]でキャンプをした。", "They camped at the water's edge."],
+  ["ぼくはつまらないやつさ。", "[僕|ぼく]はつまらない[奴|やつ]さ。", "I'm boring."],
+  ["チョコレートがたべれないの。", "チョコレートが[食|た]べれないの。", "I can't eat chocolate."],
+  ["フランスごをれんしゅうしなさい。", "フランス[語|ご]を[練習|れんしゅう]しなさい。", "Practice your French."],
+  ["かれらはスペインごをはなすことができます。", "[彼|かれ]らはスペイン[語|ご]を[話|はな]すことができます。", "They can speak Spanish."],
+  ["かれね、ねこアレルギーなの。", "[彼|かれ]ね、[猫|ねこ]アレルギーなの。", "He's allergic to cats."],
+  [
+    "かのさくぶんはもうしぶんない。",
+    "[彼|か]の[作文|さくぶん]は[申し分|もうしぶん]ない。",
+    "His composition leaves nothing to be desired."
+  ],
+  [
+    "しんたいはせいしんとともにはったつしなければならない。",
+    "[身体|しんたい]は[精神|せいしん]と[共|とも]に[発達|はったつ]しなければならない。",
+    "The body must be developed along with the mind."
+  ],
+  ["かくやくがほしいんだね。", "[確約|かくやく]が[欲|ほ]しいんだね。", "You want commitment, don't you?"],
+  [
+    "どんなにじかんがかかろうと、わたしはそのしごとをやりとげます。",
+    "どんなに[時間|じかん]がかかろうと、[私|わたし]はその[仕事|しごと]をやり[遂|と]げます。",
+    "No matter how long it takes, I will finish the work."
+  ],
+  [
+    "トムはメアリーにしんじゅのネックレスをかってあげました。",
+    "トムはメアリーに[真珠|しんじゅ]のネックレスを[買|か]ってあげました。",
+    "Tom bought Mary a pearl necklace."
+  ],
+  ["かれはびんぼうだったがしあわせでした。", "[彼|かれ]は[貧乏|びんぼう]だったが[幸|しあわ]せでした。", "He was happy, poor as he was."],
+  [
+    "じもとのにんにあんないしてもらうのがいちばんだよ。",
+    "[地元|じもと]の[人|にん]に[案内|あんない]してもらうのが[一番|いちばん]だよ。",
+    "It's best to have one of the locals show you around."
+  ],
+  [
+    "そのスーパーはにちよういがいはひらいている。",
+    "そのスーパーは[日曜|にちよう][以外|いがい]は[開|ひら]いている。",
+    "The supermarket is open all days except Sunday."
+  ],
+  [
+    "クリスマスにトムからさんびゃくドルのギフトカードもらったんだ。",
+    "クリスマスにトムから[三百|さんびゃく]ドルのギフトカードもらったんだ。",
+    "I received a $300 gift card from Tom for Christmas."
+  ],
+  [
+    "かれがアメリカにいくのは、かくていしている。",
+    "[彼|かれ]がアメリカに[行|い]くのは、[確定|かくてい]している。",
+    "It is definite that he will go to America."
+  ],
+  ["トムがクッキーをぜんぶたいらげたんだ。", "トムがクッキーを[全部|ぜんぶ][平|たい]らげたんだ。", "Tom ate up all the cookies."],
+  [
+    "そのははおやはむすこにどうたいしょしていいかわからなかった。",
+    "その[母親|ははおや]は[息子|むすこ]にどう[対処|たいしょ]していいか[分|わ]からなかった。",
+    "The mother didn't know what to do with her son."
+  ],
+  [
+    "そのじこのせきにんはかんりにんのたいまんにある。",
+    "その[事故|じこ]の[責任|せきにん]は[管理人|かんりにん]の[怠慢|たいまん]にある。",
+    "The accident was due to the negligence of the caretaker."
+  ],
+  ["ふろばにくもがいる。", "[風呂場|ふろば]に[蜘蛛|くも]がいる。", "There's a spider in the bathroom."],
+  [
+    "わたしがほんとうのははおやではないことをむすめはうすうすかんずいているようだ。",
+    "[私|わたし]が[本当|ほんとう]の[母親|ははおや]ではないことを[娘|むすめ]は[薄々|うすうす][感|かん]ずいているようだ。",
+    "It seems as if my daughter is faintly aware that I'm not her real mother."
+  ],
+  [
+    "かれはしずかにするようみぶりでさしずした。",
+    "[彼|かれ]は[静|しず]かにするよう[身振|みぶ]りで[指図|さしず]した。",
+    "He made a motion to be silent."
+  ],
+  ["かれはこじをもらった。", "[彼|かれ]は[孤児|こじ]を[貰|もら]った。", "He received an orphan."],
+  [
+    "そのせいどにたいするこじんてきなてきいはない。",
+    "その[制度|せいど]に[対|たい]する[個人的|こじんてき]な[敵意|てきい]はない。",
+    "I have no personal hostility to the system."
+  ],
+  [
+    "ぜったいにどうしんをわすれないようにしよう。",
+    "[絶対|ぜったい]に[童心|どうしん]を[忘|わす]れないようにしよう。",
+    "Let's absolutely take care not to forget our childlike innocence."
+  ],
+  [
+    "そのいたいのみもとはほおのほくろでかくにんされた。",
+    "その[遺体|いたい]の[身元|みもと]は[頬|ほお]のほくろで[確認|かくにん]された。",
+    "The dead body was identified by a mole on the cheek."
+  ],
+  ["ひじをいためました。", "ひじを[痛|いた]めました。", "I hurt my elbow."],
+  [
+    "あなたがそこにつくまでには、そのかいごうはさんかいとなっているでしょう。",
+    "あなたがそこに[着|つ]くまでには、その[会合|かいごう]は[散会|さんかい]となっているでしょう。",
+    "The meeting will have broken up by the time you arrive there."
+  ],
+  [
+    "ちがうちがう。オリジナリティがあるっていうか。",
+    "[違|ちが]う[違|ちが]う。オリジナリティがあるっていうか。",
+    "No, no. I mean to say that it has originality."
+  ],
+  [
+    "かれはなにごとにおいてもいつもおもいとうりにふるまっている。",
+    "[彼|かれ]は[何事|なにごと]においてもいつも[思|おも]い[通|とう]りに[振る舞|ふるま]っている。",
+    "He is always taking his own way in anything."
+  ],
+  [
+    "かれはおおきくいきをすってふあんをしずめようとした。",
+    "[彼|かれ]は[大|おお]きく[息|いき]を[吸|す]って[不安|ふあん]をしずめようとした。",
+    "He took a deep breath and tried to put his uneasiness to rest."
+  ],
+  [
+    "あなたにはらをたててるわけけじゃないのよ。じぶんにはらがたつの。",
+    "あなたに[腹|はら]を[立|た]ててるわけけじゃないのよ。[自分|じぶん]に[腹|はら]が[立|た]つの。",
+    "I'm not mad at you. I'm mad at myself."
+  ],
+  ["かれはひみつをあかさなかった。", "[彼|かれ]は[秘密|ひみつ]を[明|あ]かさなかった。", "He didn't reveal his secret."],
+  ["ラマダンがおわった。", "ラマダンが[終|お]わった。", "Ramadan finished."],
+  [
+    "ナンシーはへやのかべにグリーンのかみをはった。",
+    "ナンシーは[部屋|へや]の[壁|かべ]にグリーンの[紙|かみ]をはった。",
+    "Nancy papered her room green."
+  ],
+  [
+    "わたしがだしたこうかなすしをだれもたべなかったのにはがっかりした。",
+    "[私|わたし]が[出|だ]した[高価|こうか]な[寿司|すし]を[誰|だれ]も[食|た]べなかったのにはがっかりした。",
+    "It was disappointing that nobody ate the expensive sushi I had served."
+  ],
+  ["こんやはたのしんでる？", "[今夜|こんや]は[楽|たの]しんでる？", "Are you having a good time tonight?"],
+  [
+    "あなたはものごとのふんべつがつかなくなったのか。",
+    "あなたは[物事|ものごと]の[分別|ふんべつ]がつかなくなったのか。",
+    "Have you lost your reason?"
+  ],
+  [
+    "むかしはいかなるおうもこくみんにじゅうぜいをかしてくるしめた。",
+    "[昔|むかし]はいかなる[王|おう]も[国民|こくみん]に[重税|じゅうぜい]を[課|か]して[苦|くる]しめた。",
+    "In ancient times all the kings burdened the people with heavy taxes."
+  ],
+  [
+    "このははにちがへつにつれてこうようした。",
+    "[木の葉|このは]は[日|にち]が[経|へ]つにつれて[紅葉|こうよう]した。",
+    "The leaves turned red as the days passed."
+  ],
+  [
+    "このサイトには、やくたつきじがたくさんけいさいしてある。",
+    "このサイトには、[役立|やくた]つ[記事|きじ]がたくさん[掲載|けいさい]してある。",
+    "On this site, there are many useful articles."
+  ],
+  [
+    "かれはかねもうけのことしかかんがえない。",
+    "[彼|かれ]は[金儲|かねもう]けのことしか[考|かんが]えない。",
+    "He thinks of nothing but making money."
+  ],
+  [
+    "かのじょのおかあさんはせんしゅうのもくようびからびょうきです。",
+    "[彼女|かのじょ]のお[母|かあ]さんは[先週|せんしゅう]の[木曜日|もくようび]から[病気|びょうき]です。",
+    "Her mother has been sick since last Thursday."
+  ],
+  [
+    "きっとしみんがあいちゃくをかんじるふうけいですね。",
+    "きっと[市民|しみん]が[愛着|あいちゃく]を[感|かん]じる[風景|ふうけい]ですね。",
+    "It's surely a view the townsfolk are attached to."
+  ],
+  ["ほんとうにトムをそんけいしてます。", "[本当|ほんとう]にトムを[尊敬|そんけい]してます。", "I really respect Tom."],
+  [
+    "かのじょのすべてのどりょくはすいほうにかえした。",
+    "[彼女|かのじょ]のすべての[努力|どりょく]は[水泡|すいほう]に[帰|かえ]した。",
+    "All her efforts culminated in failure."
+  ],
+  [
+    "フランスごをはなせるにんは、わたしはほとんどしりません。",
+    "フランス[語|ご]を[話|はな]せる[人|にん]は、[私|わたし]はほとんど[知|し]りません。",
+    "I know very few people who can speak French."
+  ],
+  ["かれはむすめのおでこにキスをした。", "[彼|かれ]は[娘|むすめ]のおでこにキスをした。", "He kissed his daughter on the forehead."],
+  [
+    "かれはミルクをひとびんすっかりのんでしまった。",
+    "[彼|かれ]はミルクをひとびんすっかり[飲|の]んでしまった。",
+    "He drank a whole bottle of milk."
+  ],
+  ["あっというまににげてしまった。", "あっという[間|ま]に[逃|に]げてしまった。", "He disappeared in an instant."],
+  [
+    "にんげんのぶつよくはそのしゅうにゅうがますにつれておおきくなる。",
+    "[人間|にんげん]の[物欲|ぶつよく]はその[収入|しゅうにゅう]が[増|ま]すにつれて[大|おお]きくなる。",
+    "Men's wants become greater in proportion to the increase in their income."
+  ],
+  [
+    "かのじょのしょうじょのようなかおだちからは、とてもしじゅうすぎにはみえなかった。",
+    "[彼女|かのじょ]の[少女|しょうじょ]のような[顔立|かおだ]ちからは、とても[四十|しじゅう][過|す]ぎには[見|み]えなかった。",
+    "Her girlish complexion belied the fact that she was over forty."
+  ],
+  [
+    "ゆたかなしゃかいでは、だいぶぶんのひとびとがたかいせいかつすいじゅんをいじしている。",
+    "[豊|ゆた]かな[社会|しゃかい]では、[大部分|だいぶぶん]の[人々|ひとびと]が[高|たか]い[生活水準|せいかつすいじゅん]を[維持|いじ]している。",
+    "In an affluent society most people have a high standard of living."
+  ],
+  [
+    "どうしょをいちぶごきぞういただければさいわいにぞんじます。",
+    "[同書|どうしょ]を[一部|いちぶ]ご[寄贈|きぞう]いただければ[幸|さいわ]いに[存|ぞん]じます。",
+    "I would very much appreciate receiving a copy of the book."
+  ],
+  [
+    "ボブはかなづちのごとく、まったくおよげない。",
+    "ボブは[金槌|かなづち]のごとく、[全|まった]く[泳|およ]げない。",
+    "Bob can no more swim than a hammer can."
+  ],
+  ["あのこのかみ、サラサラよ。", "あの[子|こ]の[髪|かみ]、サラサラよ。", "Her hair is silky smooth."],
+  [
+    "せんげつのにっちょくとうばんぜんぶわたしにおしつけたかたちでエスケープしたやろうだ。",
+    "[先月|せんげつ]の[日直|にっちょく][当番|とうばん][全部|ぜんぶ][私|わたし]に[押し付|おしつ]けた[形|かたち]でエスケープした[野郎|やろう]だ。",
+    "He's the pest that, on last month's class-help day, escaped leaving me with all the work."
+  ],
+  [
+    "ざいせいかいかくはいまのざいせいなんをかいぜんするかもしれません。",
+    "[財政|ざいせい][改革|かいかく]は[今|いま]の[財政難|ざいせいなん]を[改善|かいぜん]するかもしれません。",
+    "Financial reforms may ameliorate the current economic difficulties."
+  ],
+  [
+    "かのじょはまたかぜをひかないようにと、あえてへやからでようとしない。",
+    "[彼女|かのじょ]はまた[風邪|かぜ]をひかないようにと、あえて[部屋|へや]から[出|で]ようとしない。",
+    "She doesn't dare leave the room for fear she should catch cold."
+  ],
+  [
+    "ぬれたふくがかのじょのからだにまとわりついた。",
+    "[濡|ぬ]れた[服|ふく]が[彼女|かのじょ]の[体|からだ]にまとわりついた。",
+    "Wet clothes clung to her body."
+  ],
+  [
+    "けいかんは、かれらのじゅうしょしめいをきつもんした。",
+    "[警官|けいかん]は、[彼|かれ]らの[住所氏名|じゅうしょしめい]を[詰問|きつもん]した。",
+    "The policeman demanded their names and addresses."
+  ],
+  ["かれはげんこうがいっちしない。", "[彼|かれ]は[言行|げんこう]が[一致|いっち]しない。", "His words don't line up with his actions."],
+  ["もうひとりたちすべきときだよ。", "もう[独|ひと]り[立|た]ちすべき[時|とき]だよ。", "It's time you stood on your own two feet."],
+  ["トムはそれをげつようびにやったといった。", "トムはそれを[月曜日|げつようび]にやったと[言|い]った。", "Tom said he did that on Monday."],
+  ["そのこやはまるたでできていた。", "その[小屋|こや]は[丸太|まるた]でできていた。", "The cabin was built of logs."],
+  [
+    "ほうせきさいくしはそのブローチにおおきなしんじゅをはめこんだ。",
+    "[宝石|ほうせき][細工|さいく][師|し]はそのブローチに[大|おお]きな[真珠|しんじゅ]をはめ[込|こ]んだ。",
+    "The jeweler mounted a big pearl in the brooch."
+  ],
+  [
+    "だれだってひとまえでからかわれるのはいやだろ。",
+    "[誰|だれ]だって[人前|ひとまえ]でからかわれるのは[嫌|いや]だろ。",
+    "Nobody likes to be made fun of in public."
+  ],
+  [
+    "このしょうてんがいはひとどおりもまばらで、めったにくるまはとうらない。",
+    "この[商店街|しょうてんがい]は[人通|ひとどお]りもまばらで、めったに[車|くるま]は[通|とう]らない。",
+    "These shops don't get much foot traffic, and there are hardly any cars that come this way."
+  ],
+  [
+    "かのてがみにはしゃしんがいちまいどうふうされていた。",
+    "[彼|か]の[手紙|てがみ]には[写真|しゃしん]が[一枚|いちまい][同封|どうふう]されていた。",
+    "His letter enclosed a picture."
+  ],
+  [
+    "かれはあらゆるものごとをきんもうけのけんちでかんがえます。",
+    "[彼|かれ]はあらゆる[物事|ものごと]を[金|きん]もうけの[見地|けんち]で[考|かんが]えます。",
+    "He thinks of everything in terms of profit."
+  ],
+  [
+    "ずっとむかしからこのげんそくはみとめられてきた。",
+    "ずっと[昔|むかし]からこの[原則|げんそく]は[認|みと]められてきた。",
+    "Years ago this principle was widely recognized."
+  ],
+  [
+    "わたしのちんもくをしょうだくのいみによみとられてはこまる。",
+    "[私|わたし]の[沈黙|ちんもく]を[承諾|しょうだく]の[意味|いみ]に[読|よ]みとられては[困|こま]る。",
+    "My silence is not to be read as consent."
+  ],
+  [
+    "わたしにはきょねんよりおおくのおきんがあります。",
+    "[私|わたし]には[去年|きょねん]より[多|おお]くのお[金|きん]があります。",
+    "I have more money than I had last year."
+  ],
+  [
+    "かのじょは、はやおきすることをなんともおもっていない。",
+    "[彼女|かのじょ]は、[早起|はやお]きすることをなんとも[思|おも]っていない。",
+    "She makes nothing of getting up early."
+  ],
+  ["わたしはかれをたたえずにはいられなかった。", "[私|わたし]は[彼|かれ]をたたえずにはいられなかった。", "I couldn't help admiring him."],
+  [
+    "きのうかのじょはパーティーでたのしんだ。",
+    "[昨日|きのう][彼女|かのじょ]はパーティーで[楽|たの]しんだ。",
+    "She enjoyed herself at the party yesterday."
+  ],
+  ["ネタにマジレスするな。", "ネタにマジレスするな。", "Don't feed the troll!"],
+  [
+    "このしょうせつはこころのきびをよくひょうげんできている。",
+    "この[小説|しょうせつ]は[心|こころ]の[機微|きび]をよく[表現|ひょうげん]できている。",
+    "This novel does a good job at expressing the subtleties of the heart."
+  ],
+  ["かれはそのくのしゅせきだ。", "[彼|かれ]はその[組|く]の[首席|しゅせき]だ。", "He is at the head of the class."],
+  [
+    "りょこうしゃたちはよあけまえにまちをたたなければならなかった。",
+    "[旅行者|りょこうしゃ]たちは[夜明け前|よあけまえ]に[町|まち]を[発|た]たなければならなかった。",
+    "The tourists had to leave the town before dawn."
+  ],
+  ["グッドタイミング。", "グッドタイミング。", "Good timing."],
+  [
+    "わたしはかのしょうせつのおおくをほんやくでよんだ。",
+    "[私|わたし]は[彼|か]の[小説|しょうせつ]の[多|おお]くを[翻訳|ほんやく]で[読|よ]んだ。",
+    "I have read many of his novels in translation."
+  ],
+  [
+    "かれはこのまえのひようびにゴルフをしました。",
+    "[彼|かれ]はこの[前の日|まえのひ][曜日|ようび]にゴルフをしました。",
+    "He played golf last Sunday."
+  ],
+  ["コアラって、クマなの？", "コアラって、クマなの？", "Are koalas bears?"],
+  [
+    "もちろんひんも、そしてゆうそうりょうすらもかえってこなかった。",
+    "もちろん[品|ひん]も、そして[郵送料|ゆうそうりょう]すらも[返|かえ]ってこなかった。",
+    "Of course, neither goods nor mailing fee returned."
+  ],
+  [
+    "なかにわにちいさなさいえんがあります。",
+    "[中庭|なかにわ]に[小|ちい]さな[菜園|さいえん]があります。",
+    "I have a small vegetable garden on my patio."
+  ],
+  [
+    "てんごくであうまでかれにはにどとあえません。",
+    "[天国|てんごく]で[会|あ]うまで[彼|かれ]には[二度|にど]と[会|あ]えません。",
+    "I won't see him again until we meet in heaven."
+  ],
+  ["これはいちどくにあたいするほんだ。", "これは[一読|いちどく]に[値|あたい]する[本|ほん]だ。", "This is a worthwhile book."],
+  [
+    "そのへやにはおおくのかぐがあった。",
+    "その[部屋|へや]には[多|おお]くの[家具|かぐ]があった。",
+    "There was a lot of furniture in the room."
+  ],
+  [
+    "まずしいがくれきがかのしゅっせのさまたげとはならなかった。",
+    "[貧|まず]しい[学歴|がくれき]が[彼|か]の[出世|しゅっせ]の[妨|さまた]げとはならなかった。",
+    "His poor educational background was not a bar to his advancement."
+  ],
+  [
+    "わたしはもうこんなあくじょうけんにはがまんできない。",
+    "[私|わたし]はもうこんな[悪条件|あくじょうけん]には[我慢出来|がまんでき]ない。",
+    "I can't put up with such bad conditions any more."
+  ],
+  [
+    "わたしたちはしんゆうになれるかもしれないとおもいます。",
+    "[私|わたし]たちは[親友|しんゆう]になれるかもしれないと[思|おも]います。",
+    "I think we could be great friends."
+  ],
+  ["こんちゅうをあつめることにハマってます。", "[昆虫|こんちゅう]を[集|あつ]めることにハマってます。", "I'm into collecting insects."],
+  ["サミはレイラのせいざをしりたかった。", "サミはレイラの[星座|せいざ]を[知|し]りたかった。", "Sami wanted to know Layla's zodiac sign."],
+  [
+    "あなたはたにんのことにかんしょうするけんりはありません。",
+    "あなたは[他人|たにん]のことに[干渉|かんしょう]する[権利|けんり]はありません。",
+    "You have no right to interfere in other people's affairs."
+  ],
+  [
+    "かのじゅうしょがただしいかどうかをしらべるためにかれにしょうかいした。",
+    "[彼|か]の[住所|じゅうしょ]が[正|ただ]しいかどうかを[調|しら]べるために[彼|かれ]に[照会|しょうかい]した。",
+    "I checked with him to see if his address was right."
+  ],
+  ["あなたのいったことはばちがいでした。", "あなたの[言|い]った[事|こと]は[場違|ばちが]いでした。", "Your remarks were out of place."],
+  [
+    "これらのほんのなかでちゅうごくにかんしてはこれがだんぜんまされている。",
+    "これらの[本|ほん]の[中|なか]で[中国|ちゅうごく]に[関|かん]してはこれが[断然|だんぜん][優|まさ]れている。",
+    "Of all these books, this is by far the best on China."
+  ],
+  [
+    "はなしじょうずといわれるにんもあれば、ききじょうずといわれるにんもいる。",
+    "[話|はな]し[上手|じょうず]といわれる[人|にん]もあれば、[聞|き]き[上手|じょうず]といわれる[人|にん]もいる。",
+    "Some are called good talkers, and others good listeners."
+  ],
+  ["トムのおかあさんはカナダしゅっしんです。", "トムのお[母|かあ]さんはカナダ[出身|しゅっしん]です。", "Tom's mom is from Canada."],
+  ["ちちはうおつりりにいきました。", "[父|ちち]は[魚釣|うおつり]りに[行|い]きました。", "My dad went fishing."],
+  [
+    "ちかいないにあなたのしんせつにおんがえしをしたい。",
+    "[近|ちか]い[内|ない]にあなたの[親切|しんせつ]に[恩返|おんがえ]しをしたい。",
+    "I would like to repay your kindness in the near future."
+  ],
+  [
+    "とうりをよこぎるときにはくるまにいくらちゅういしてもじゅうぶんとはいえない。",
+    "[通|とう]りを[横切|よこぎ]る[時|とき]には[車|くるま]にいくら[注意|ちゅうい]しても[十分|じゅうぶん]とはいえない。",
+    "You cannot be too careful of traffic when you cross the road."
+  ],
+  [
+    "わたしはおおくのしょうがいにちょくめんした。",
+    "[私|わたし]は[多|おお]くの[障害|しょうがい]に[直面|ちょくめん]した。",
+    "I was confronted with many difficulties."
+  ],
+  [
+    "ほんのひとにぎりのだんせいしかいくじきゅうかをとりたがらない。",
+    "ほんの[一握|ひとにぎ]りの[男性|だんせい]しか[育児休暇|いくじきゅうか]を[取|と]りたがらない。",
+    "Only a handful of men want to take childcare leave."
+  ],
+  ["かれはよくつまらぬことにかっとなる。", "[彼|かれ]はよくつまらぬことにかっとなる。", "He often gets worked up over little things."],
+  [
+    "わがしゃはけいえいがひじょうにうまくいっています。",
+    "[我が社|わがしゃ]は[経営|けいえい]が[非常|ひじょう]にうまくいっています。",
+    "This is an extremely well run company."
+  ],
+  [
+    "トム、わたしがはなしてるときはわたしのほうをみなさい。",
+    "トム、[私|わたし]が[話|はな]してる[時|とき]は[私|わたし]の[方|ほう]を[見|み]なさい。",
+    "Tom, look at me when I'm speaking to you."
+  ],
+  [
+    "そのちょうぞうはさくらざいのもくへんをきざんでつくらせた。",
+    "その[彫像|ちょうぞう]はさくら[材|ざい]の[木片|もくへん]を[刻|きざ]んで[作|つく]らせた。",
+    "The statue was carved from a block of cherry wood."
+  ],
+  ["たっきゅうをしたいのですが。", "[卓球|たっきゅう]をしたいのですが。", "I'd like to play a game of ping-pong."],
+  [
+    "とつぜんかのこころにりょうしんがめざめた。",
+    "[突然|とつぜん][彼|か]のこころに[良心|りょうしん]が[目覚|めざ]めた。",
+    "His conscience suddenly awoke in him."
+  ],
+  [
+    "かのじょはかんごふではなく、いしゃだ。",
+    "[彼女|かのじょ]は[看護婦|かんごふ]ではなく、[医者|いしゃ]だ。",
+    "She is not a nurse, but a doctor."
+  ],
+  [
+    "バトミントンとテニスはどうちがうの？",
+    "バトミントンとテニスはどう[違|ちが]うの？",
+    "What's the difference between badminton and tennis?"
+  ],
+  [
+    "てんじょうにそのそうちがしっかりこていされているか、かくにんしてください。",
+    "[天井|てんじょう]にその[装置|そうち]がしっかり[固定|こてい]されているか、[確認|かくにん]して[下|くだ]さい。",
+    "Make sure that the device is attached firmly to the ceiling."
+  ],
+  ["はじよりもしのほうがましである。", "[恥|はじ]よりも[死|し]のほうがましである。", "Death is preferable to shame."],
+  [
+    "かれはふあんげにいすのうえでもじもじした。",
+    "[彼|かれ]は[不安|ふあん]げにいすの[上|うえ]でもじもじした。",
+    "He shifted about uneasily in his chair."
+  ],
+  [
+    "ベルがなったとき、ちょうしゅうはかれらのせきについた。",
+    "ベルが[鳴|な]ったとき、[聴衆|ちょうしゅう]は[彼|かれ]らの[席|せき]についた。",
+    "When the bell rang, the audience took their seats."
+  ],
+  ["ふくすいぼんにかえらず。", "[覆水|ふくすい][盆|ぼん]に[返|かえ]らず。", "What is done cannot be undone."],
+  [
+    "きょうどうじぎょうのはじめほうについてかれらはたがいにはなしあいがついた。",
+    "[共同|きょうどう][事業|じぎょう]の[始|はじ]め[方|ほう]について[彼|かれ]らは[互|たが]いに[話し合|はなしあ]いがついた。",
+    "They came to terms with each other on how to start a joint venture."
+  ],
+  [
+    "りょこうだいりてんがぜんぶてはいしてくれたよ。",
+    "[旅行代理店|りょこうだいりてん]が[全部|ぜんぶ][手配|てはい]してくれたよ。",
+    "A travel agent arranged everything for our trip."
+  ],
+  [
+    "しんこうじょうきょうはまいにちかくにんされ、データベースにきろくされます。",
+    "[進行状況|しんこうじょうきょう]は[毎日|まいにち][確認|かくにん]され、データベースに[記録|きろく]されます。",
+    "Progress is monitored daily and stored in a database."
+  ],
+  [
+    "せんきょのけっかそのとうはせいけんのいっかくをしめた。",
+    "[選挙|せんきょ]の[結果|けっか]その[党|とう]は[政権|せいけん]の[一角|いっかく]を[占|し]めた。",
+    "The election gave the party a role in the government."
+  ],
+  [
+    "コンドルはどうぶつえんではけっしてそだたない。",
+    "コンドルは[動物園|どうぶつえん]では[決|けっ]して[育|そだ]たない。",
+    "Condors have never bred in zoos."
+  ],
+  [
+    "わたしはそのじこでみぎあしをふしょうした。",
+    "[私|わたし]はその[事故|じこ]で[右足|みぎあし]を[負傷|ふしょう]した。",
+    "I got my right leg hurt in the accident."
+  ],
+  ["かれはさくねんてんこうした。", "[彼|かれ]は[昨年|さくねん][転校|てんこう]した。", "He changed schools last year."],
+  [
+    "あしがかゆいよ。なにかにかまれたみたい。",
+    "[足|あし]が[痒|かゆ]いよ。[何|なに]かに[噛|か]まれたみたい。",
+    "My leg itches. I think something bit me."
+  ],
+  ["もちかえりにしてもらえますか。", "[持ち帰|もちかえ]りにしてもらえますか。", "Will you make it to take out?"],
+  ["スクリュードライバーをください。", "スクリュードライバーをください。", "Could I have a screwdriver?"],
+  [
+    "わたしたちはびんぼうでしたが、しあわせでした。",
+    "[私|わたし]たちは[貧乏|びんぼう]でしたが、[幸|しあわ]せでした。",
+    "We were poor, but we were happy."
+  ],
+  ["なんでトムはハンマーがひつようなの？", "[何|なん]でトムはハンマーが[必要|ひつよう]なの？", "Why does Tom need a hammer?"],
+  [
+    "そのしょうりでわたしたちのチームはいきがあがった。",
+    "その[勝利|しょうり]で[私|わたし]たちのチームは[意気|いき]が[上|あ]がった。",
+    "Our team was in high spirits because of the victory."
+  ],
+  [
+    "できるだけはやくあなたのけいかくをじっこうにうつしなさい。",
+    "できるだけ[早|はや]くあなたの[計画|けいかく]を[実行|じっこう]に[移|うつ]しなさい。",
+    "Put your plan into practice as soon as possible."
+  ],
+  [
+    "われわれはてきにむかってたいほうをうった。",
+    "[我々|われわれ]は[敵|てき]に[向|む]かって[大砲|たいほう]を[撃|う]った。",
+    "We fired guns at the enemy."
+  ],
+  [
+    "おめぐりさんが、わたしにくるまをろかたによせるようあいずした。",
+    "お[巡|めぐ]りさんが、[私|わたし]に[車|くるま]を[路肩|ろかた]に[寄|よ]せるよう[合図|あいず]した。",
+    "The patrolman motioned me to pull over."
+  ],
+  [
+    "かれはそれをしらないほどおろかものではない。",
+    "[彼|かれ]はそれを[知|し]らないほど[愚か者|おろかもの]ではない。",
+    "He is not such a fool as not to know it."
+  ],
+  ["とうじがちかづいています。", "[冬至|とうじ]が[近|ちか]づいています。", "Winter solstice is coming."],
+  ["ふねでゆくえがよかったのに。", "[船|ふね]で[行く方|ゆくえ]がよかったのに。", "You had better have gone by ship."],
+  [
+    "かれはじぶんののうりょくにじしんがある。",
+    "[彼|かれ]は[自分|じぶん]の[能力|のうりょく]に[自信|じしん]がある。",
+    "He has confidence in his ability."
+  ],
+  ["れんじつこうつうじこがおきる。", "[連日|れんじつ][交通事故|こうつうじこ]が[起|お]きる。", "Traffic accidents happen daily."],
+  [
+    "にわとりのなきごえはよあけのまえぶれです。",
+    "[鶏|にわとり]の[鳴き声|なきごえ]は[夜明|よあ]けの[前触|まえぶ]れです。",
+    "The crowing of a cock is the harbinger of dawn."
+  ],
+  [
+    "ちきゅうがまるいというかんがえをかつてひとびとはちょうわらいした。",
+    "[地球|ちきゅう]が[円|まる]いという[考|かんが]えをかつて[人々|ひとびと]はちょう[笑|わらい]した。",
+    "People once mocked the idea that the earth is round."
+  ],
+  [
+    "かのじょはじぶんのいしにはんしてけいかくをだんねんした。",
+    "[彼女|かのじょ]は[自分|じぶん]の[意思|いし]に[反|はん]して[計画|けいかく]を[断念|だんねん]した。",
+    "She gave up her plans against her will."
+  ],
+  [
+    "かのじょはなんなくしけんにとうるだろうとおもう。",
+    "[彼女|かのじょ]は[難|なん]なく[試験|しけん]に[通|とう]るだろうと[思|おも]う。",
+    "I expect her to pass the examination easily."
+  ],
+  [
+    "こどもとあそびばのかんけいははとしんりんのかんけいとおなじである。",
+    "[子|こ]どもと[遊び場|あそびば]の[関係|かんけい]は[葉|は]と[森林|しんりん]の[関係|かんけい]と[同|おな]じである。",
+    "Children are to the playground what leaves are to the forest."
+  ],
+  ["わたしたちのおおくはつかれていた。", "[私達|わたしたち]の[多|おお]くは[疲|つか]れていた。", "Many of us were tired."],
+  ["じかんがあるときにしなさい。", "[時間|じかん]がある[時|とき]にしなさい。", "Do it when you have time."],
+  [
+    "きつえんのしゅうかんをやめることができたらなあ。",
+    "[喫煙|きつえん]の[習慣|しゅうかん]をやめることができたらなあ。",
+    "I wish I could break the habit of smoking."
+  ],
+  [
+    "わたしはよいやさいやこめ、くだものなどをさいばいしたいのです。",
+    "[私|わたし]はよい[野菜|やさい]や[米|こめ]、[果物|くだもの]などを[栽培|さいばい]したいのです。",
+    "I want to grow good vegetables, rice, fruit and so on."
+  ],
+  ["ローラはびょうきだったのかもしれない。", "ローラは[病気|びょうき]だったのかもしれない。", "Laura may have been sick."],
+  [
+    "いつでもかのじょはそくざにこたえをだす。",
+    "いつでも[彼女|かのじょ]は[即座|そくざ]に[答|こた]えを[出|だ]す。",
+    "She always gives an instant answer."
+  ],
+  ["このよにあくまなんていないよ。", "この[世|よ]に[悪魔|あくま]なんていないよ。", "There are no demons in this world."],
+  ["さいぜんをつくすつもりだ。", "[最善|さいぜん]を[尽|つ]くすつもりだ。", "I will do my best."],
+  [
+    "なつやすみまで、あといっしゅうかんです。",
+    "[夏休|なつやす]みまで、あと[一週間|いっしゅうかん]です。",
+    "The summer vacation is only a week away."
+  ],
+  [
+    "でんどうしゃいすってめんきょいるの？",
+    "[電動車|でんどうしゃ][椅子|いす]って[免許|めんきょ][要|い]るの？",
+    "Do you need a license to use an electric wheelchair?"
+  ],
+  [
+    "さいわいじょうきゃくにけがはありませんでした。",
+    "[幸|さいわ]い[乗客|じょうきゃく]に[怪我|けが]はありませんでした。",
+    "Fortunately, no passengers were injured."
+  ],
+  ["たんのうなえいごりょくはひっすです。", "[堪能|たんのう]な[英語力|えいごりょく]は[必須|ひっす]です。", "Fluency in English is a must."],
+  [
+    "あしたはまなつびになりそうだって。",
+    "[明日|あした]は[真夏日|まなつび]になりそうだって。",
+    "It looks like tomorrow will be a very hot summer day."
+  ],
+  ["トムはそとだよ、タバコすってる。", "トムは[外|そと]だよ、タバコ[吸|す]ってる。", "Tom is outside, smoking."],
+  [
+    "せんしゅうにちようびに、はははわたしにきれいなドレスをかってくれました。",
+    "[先週|せんしゅう][日曜日|にちようび]に、[母|はは]は[私|わたし]にきれいなドレスを[買|か]ってくれました。",
+    "Mother bought me a beautiful dress last Sunday."
+  ],
+  [
+    "こういうことは、にちじょうさはんじだ。",
+    "こういう[事|こと]は、[日常茶飯事|にちじょうさはんじ]だ。",
+    "This kind of thing happens all the time."
+  ],
+  ["かれはけっこんしてみをかためた。", "[彼|かれ]は[結婚|けっこん]して[身|み]をかためた。", "He was married and settled down."],
+  [
+    "かれはそのしごとにかけてはろうれんなにんだ。",
+    "[彼|かれ]はその[仕事|しごと]にかけては[老練|ろうれん]な[人|にん]だ。",
+    "He is an old hand at that work."
+  ],
+  ["そのしまはふねでよういにいける。", "その[島|しま]は[船|ふね]で[容易|ようい]に[行|い]ける。", "The island is easy to reach by boat."],
+  ["かのジョークにわらったよ。", "[彼|か]のジョークに[笑|わら]ったよ。", "His joke killed me."],
+  ["えいがはなんじにおわるの？", "[映画|えいが]は[何時|なんじ]に[終|お]わるの？", "What time does the movie end?"],
+  ["このポケットベルはあなたのものですか。", "このポケットベルはあなたのものですか。", "Is this beeper yours?"],
+  [
+    "ふじさんにかかるかさぐもはえんぎがいいといわれています。",
+    "[富士山|ふじさん]にかかる[笠雲|かさぐも]は[縁起|えんぎ]がいいと[言|い]われています。",
+    "The cap cloud above Mt. Fuji is said to be a good omen."
+  ],
+  [
+    "やっぱりふとめのりりしいまゆげだね。",
+    "やっぱり[太|ふと]めの[凛々|りり]しい[眉毛|まゆげ]だね。",
+    "He really does have such thick, imposing eyebrows."
+  ],
+  [
+    "わたしにはえいごよりフランスごをはなすほうがずっとかんたんだ。",
+    "[私|わたし]には[英語|えいご]よりフランス[語|ご]を[話|はな]す[方|ほう]がずっと[簡単|かんたん]だ。",
+    "I find it much easier to speak French than English."
+  ],
+  [
+    "このエアコンはたくさんでんきをむだづかいしてる。",
+    "このエアコンは[沢山|たくさん][電気|でんき]を[無駄遣|むだづか]いしてる。",
+    "This AC unit wastes a lot of electricity."
+  ],
+  [
+    "そのへやははりしごとができるほどあかるくない。",
+    "その[部屋|へや]は[針仕事|はりしごと]ができるほど[明|あか]るくない。",
+    "There's not enough light in that room to do needlework."
+  ],
+  ["ちゅうごくごはなんとなくわかります。", "[中国語|ちゅうごくご]はなんとなくわかります。", "Somehow I understand Chinese."],
+  [
+    "じぶんのこと、スパングリッシュのたつじんってよんでいい？",
+    "[自分|じぶん]のこと、スパングリッシュの[達人|たつじん]って[呼|よ]んでいい？",
+    "Can I say that I'm an expert at Spanglish?"
+  ],
+  [
+    "トムはいつもメアリーに、さよならのキスをしているんだ。",
+    "トムはいつもメアリーに、さよならのキスをしているんだ。",
+    "Tom usually gives Mary a goodbye kiss."
+  ],
+  [
+    "あなたのいちばんすきなプログラミングげんごはなんですか？",
+    "あなたの[一番好|いちばんす]きなプログラミング[言語|げんご]は[何|なん]ですか？",
+    "What's your favorite programming language?"
+  ],
+  [
+    "やるんだったら、てつだうのはかまわないよ。",
+    "やるんだったら、[手伝|てつだ]うのは[構|かま]わないよ。",
+    "I'd be willing to help you do that."
+  ],
+  [
+    "ストロベリーアイスは、とりあつかっておりません。",
+    "ストロベリーアイスは、[取り扱|とりあつか]っておりません。",
+    "We don't have any strawberry ice cream."
+  ],
+  ["かれはねんれいをにせった。", "[彼|かれ]は[年齢|ねんれい]を[偽|にせ]った。", "He lied about his age."],
+  [
+    "これがわたしがこどものごろすんでいたいえだ。",
+    "これが[私|わたし]が[子供|こども]の[頃|ごろ][住|す]んでいた[家|いえ]だ。",
+    "This is the house where I lived when I was a child."
+  ],
+  [
+    "とうかいぎんこうのしてんにこうざをもってません。",
+    "[東海銀行|とうかいぎんこう]の[支店|してん]に[口座|こうざ]を[持|も]ってません。",
+    "I don't have an account at that branch of Tokai Bank."
+  ],
+  ["これね、わたしのおきにいりのスプーンなの。", "これね、[私|わたし]のお[気に入|きにい]りのスプーンなの。", "This is my favorite spoon."],
+  [
+    "かれらはかいねこたちにトムとジェリーとなづけた。",
+    "[彼|かれ]らは[飼|か]い[猫|ねこ]たちにトムとジェリーと[名付|なづ]けた。",
+    "They named their cats Tom and Jerry."
+  ],
+  ["ハンバーガーをふたつちゅうもんした。", "ハンバーガーを[二|ふた]つ[注文|ちゅうもん]した。", "I ordered two hamburgers."],
+  ["ゆうはんをごちそうしますよ。", "[夕飯|ゆうはん]をご[馳走|ちそう]しますよ。", "Let me fix dinner for you."],
+  [
+    "われわれはさつじんしゃにたいするいかりでむねいっぱいになった。",
+    "[我々|われわれ]は[殺人者|さつじんしゃ]に[対|たい]する[怒|いか]りで[胸|むね][一杯|いっぱい]になった。",
+    "We were filled with anger against the murderer."
+  ],
+  [
+    "わかいときにこころをゆたかにするべきだ。",
+    "[若|わか]い[時|とき]に[心|こころ]を[豊|ゆた]かにするべきだ。",
+    "You should enrich your mind when young."
+  ],
+  [
+    "ひこうきがじかんとうりにそこにつくのはたしかだ。",
+    "[飛行機|ひこうき]が[時間|じかん][通|とう]りにそこに[着|つ]くのは[確|たし]かだ。",
+    "It is certain that the plane will reach there on time."
+  ],
+  [
+    "ラクダにちかづくと、かみつかれるきけんがあるよ。",
+    "ラクダに[近|ちか]づくと、[噛|か]み[付|つ]かれる[危険|きけん]があるよ。",
+    "If you go near a camel, you risk being bitten."
+  ],
+  ["あなたのはんだんにおまかせします。", "あなたの[判断|はんだん]にお[任|まか]せします。", "I will leave it to your judgement."],
+  [
+    "わたしのいえのまえにビルがしんちくちゅうです。",
+    "[私|わたし]の[家|いえ]の[前|まえ]にビルが[新築中|しんちくちゅう]です。",
+    "A new building is being built in front of my house."
+  ],
+  [
+    "かのじょはうふふとてれながらコンドームをさしだした。",
+    "[彼女|かのじょ]はうふふと[照|て]れながらコンドームを[差|さ]し[出|だ]した。",
+    "Giggling with embarrassment, she held out the condom."
+  ],
+  ["トムとぼくのひみつがもれた。", "トムと[僕|ぼく]の[秘密|ひみつ]が[漏|も]れた。", "Tom and my secret came to light."],
+  ["なにかごでんごんはございますか？", "[何|なに]かご[伝言|でんごん]はございますか？", "May I take a message for him?"],
+  [
+    "そのこうけいをみてかのゆうきはぐらつきはじめた。",
+    "その[光景|こうけい]を[見|み]て[彼|か]の[勇気|ゆうき]はぐらつき[始|はじ]めた。",
+    "His courage began to shake when he saw the sight."
+  ],
+  [
+    "かれはチームのいちいんにえらばれた。",
+    "[彼|かれ]はチームの[一員|いちいん]に[選|えら]ばれた。",
+    "He was chosen to be a member of the team."
+  ],
+  [
+    "そぼはろうれいでこしがくのじにまがっている。",
+    "[祖母|そぼ]は[老齢|ろうれい]で[腰|こし]がくの[字|じ]に[曲|ま]がっている。",
+    "Grandmother is bent double with age."
+  ],
+  [
+    "わたしはかれになんのあくいももっていない。",
+    "[私|わたし]は[彼|かれ]になんの[悪意|あくい]も[持|も]っていない。",
+    "I bear him no malice."
+  ],
+  [
+    "わたしは、もっぱらすいりしょうせつをよむ。",
+    "[私|わたし]は、もっぱら[推理小説|すいりしょうせつ]を[読|よ]む。",
+    "I read detective stories exclusively."
+  ],
+  ["かれはちょうしんのにんであった。", "[彼|かれ]は[長身|ちょうしん]の[人|にん]であった。", "He was a tall man."],
+  [
+    "しょくりょうぶそくがかれらをひどくくうふくにした。",
+    "[食糧不足|しょくりょうぶそく]が[彼|かれ]らをひどく[空腹|くうふく]にした。",
+    "Lack of food made them very hungry."
+  ],
+  [
+    "にほんじんでもにほんごはむずかしい。",
+    "[日本人|にほんじん]でも[日本語|にほんご]は[難|むずか]しい。",
+    "Japanese is difficult even for Japanese people."
+  ],
+  [
+    "おくさまにもよろしくおっしゃってください。",
+    "[奥様|おくさま]にもよろしくおっしゃってください。",
+    "Please say hello to your wife for me."
+  ],
+  [
+    "かのじょはこどものふるまいをはじた。",
+    "[彼女|かのじょ]は[子供|こども]の[振|ふ]る[舞|ま]いを[恥|は]じた。",
+    "She was ashamed of her children's behavior."
+  ],
+  ["かのじょはとつぜんわたしにキスをした。", "[彼女|かのじょ]は[突然|とつぜん][私|わたし]にキスをした。", "She gave me a kiss suddenly."],
+  [
+    "このつくえはおもくてパティにはもちあげられなかった。",
+    "この[机|つくえ]は[重|おも]くてパティには[持|も]ち[上|あ]げられなかった。",
+    "This desk was too heavy for Patty to lift."
+  ],
+  ["こうえんでエッチなことしたことある？", "[公園|こうえん]でエッチなことしたことある？", "Have you ever done lewd things at a park?"],
+  ["うちのにわにりんごのきをうえました。", "うちの[庭|にわ]にりんごの[木|き]を[植|う]えました。", "I planted an apple tree in my garden."],
+  ["かれらはそのときわらっていませんでした。", "[彼|かれ]らはそのとき[笑|わら]っていませんでした。", "They weren't laughing then."],
+  [
+    "きのう、ひさびさにじかんができたから、およぎにいったんだ。",
+    "[昨日|きのう]、[久々|ひさびさ]に[時間|じかん]ができたから、[泳|およ]ぎに[行|い]ったんだ。",
+    "Yesterday I had some free time for the first time in a long time, so I went swimming."
+  ],
+  ["そのことばはラテンごからきている。", "その[言葉|ことば]はラテン[語|ご]から[来|き]ている。", "The word is derived from Latin."],
+  [
+    "くんはかのじょのちゅうこくにしたがってこうどうすべきだったのにしなかった。",
+    "[君|くん]は[彼女|かのじょ]の[忠告|ちゅうこく]に[従|したが]って[行動|こうどう]すべきだったのにしなかった。",
+    "You should have acted on her advice."
+  ],
+  ["にほんごをはなすことができます。", "[日本語|にほんご]を[話|はな]すことができます。", "I can speak Japanese."],
+  [
+    "かれははいゆうのオリヴィエにたいしてさんたんのねんをだいている。",
+    "[彼|かれ]は[俳優|はいゆう]のオリヴィエに[対|たい]して[賛嘆|さんたん]の[念|ねん]を[抱|だ]いている。",
+    "He has a great admiration for actor Olivier."
+  ],
+  [
+    "かれはわたしがかくしたものをみつけることができなかった。",
+    "[彼|かれ]は[私|わたし]が[隠|かく]したものを[見|み]つけることが[出来|でき]なかった。",
+    "He could not find what I had hidden."
+  ],
+  ["おれのねえちゃんはウルトラマンがすきだ。", "[俺|おれ]の[姉|ねえ]ちゃんはウルトラマンが[好|す]きだ。", "My sister likes Ultraman."],
+  [
+    "かのじょがこんなかぜにふるまうとはきみょうだ。",
+    "[彼女|かのじょ]がこんな[風|かぜ]に[振|ふ]る[舞|ま]うとは[奇妙|きみょう]だ。",
+    "That she behaves this way is odd."
+  ],
+  [
+    "てんこうがわるくてわたしはつりにいけなかった。",
+    "[天候|てんこう]が[悪|わる]くて[私|わたし]は[釣|つ]りに[行|い]けなかった。",
+    "The bad weather prevented me from going fishing."
+  ],
+  ["あくじせんりをはしる。", "[悪事|あくじ][千里|せんり]を[走|はし]る。", "Bad news travels quickly."],
+  ["かれはいんしゅくせがなおった。", "[彼|かれ]は[飲酒|いんしゅ][癖|くせ]が[治|なお]った。", "He was cured of his drinking habit."],
+  ["トムはまいあさおふろにいるんだ。", "トムは[毎朝|まいあさ]お[風呂|ふろ]に[入|い]るんだ。", "Tom takes a bath every morning."],
+  [
+    "いぬはうれしいときにしっぽをふります。",
+    "[犬|いぬ]は[嬉|うれ]しい[時|とき]に[尻尾|しっぽ]を[振|ふ]ります。",
+    "When the dog is happy it wags its tail."
+  ],
+  [
+    "このきそくはすべてのばあいにあてはまる。",
+    "この[規則|きそく]は[全|すべ]ての[場合|ばあい]に[当|あ]てはまる。",
+    "This rule applies to all cases."
+  ],
+  ["あんまおはらあいてないんだ。", "あんまお[腹|はら][空|あ]いてないんだ。", "I'm not really hungry."],
+  [
+    "てきのぼうぎょはきょうりょくだったがわれわれはとっぱしようとこころみた。",
+    "[敵|てき]の[防御|ぼうぎょ]は[強力|きょうりょく]だったが[我々|われわれ]は[突破|とっぱ]しようと[試|こころ]みた。",
+    "Though the enemy's defenses were strong, we tried to break through."
+  ],
+  [
+    "はい、おおさかでもあいてにばりぞうごんをあびせるとき、アホといいます。",
+    "はい、[大阪|おおさか]でも[相手|あいて]に[罵詈雑言|ばりぞうごん]を[浴|あ]びせるとき、アホと[言|い]います。",
+    "Yes, in Osaka, too, we say \"idiot\" when we are insulting someone."
+  ],
+  [
+    "ちりょうによりびょうきがなおるかもしれません。",
+    "[治療|ちりょう]により[病気|びょうき]が[治|なお]るかもしれません。",
+    "Perhaps the illness is cured through medical treatment."
+  ],
+  ["バレーボールをするのはすきですか。", "バレーボールをするのは[好|す]きですか。", "Do you like playing volleyball?"],
+  [
+    "かれはしょうようでおおさかにでかけてるすだ。",
+    "[彼|かれ]は[商用|しょうよう]で[大阪|おおさか]に[出|で]かけて[留守|るす]だ。",
+    "He is absent on business in Osaka."
+  ],
+  [
+    "ガンのこくふくにはしきんふそくがじゅうだいなしょうがいとなっている。",
+    "ガンの[克服|こくふく]には[資金|しきん][不足|ふそく]が[重大|じゅうだい]な[障害|しょうがい]となっている。",
+    "Lack of money is a serious hindrance in their fight to conquer cancer."
+  ],
+  ["それにわかいはありません。", "それに[和解|わかい]はありません。", "There is no compromise on it."],
+  [
+    "ドルペッグのいみは、つよいくににつけということです。",
+    "ドルペッグの[意味|いみ]は、[強|つよ]い[国|くに]につけということです。",
+    "The meaning of the 'dollar peg' is \"stick with the strong countries.\""
+  ],
+  [
+    "きゅうだいてんよ。これぐらいたいしたことないわ。",
+    "[及第点|きゅうだいてん]よ。これぐらい[大|たい]したことないわ。",
+    "It's passable. Nothing out of the ordinary."
+  ],
+  [
+    "かれはくんのあんぴをたずねていたよ。",
+    "[彼|かれ]は[君|くん]の[安否|あんぴ]を[尋|たず]ねていたよ。",
+    "He was asking about your health."
+  ],
+  [
+    "このリストのこうもくをぜんぶチェックしてください。",
+    "このリストの[項目|こうもく]を[全部|ぜんぶ]チェックして[下|くだ]さい。",
+    "Please check all the items on this list."
+  ],
+  [
+    "じょじょに、かれとかのじょのゆうじょうはあいじょうにかわった。",
+    "[徐々|じょじょ]に、[彼|かれ]と[彼女|かのじょ]の[友情|ゆうじょう]は[愛情|あいじょう]に[変|か]わった。",
+    "By degrees the friendship between him and her grew into love."
+  ],
+  ["あのみせのピザは、ほんとうにまずい。", "あの[店|みせ]のピザは、[本当|ほんとう]に[不味|まず]い。", "Their pizza is really bad."],
+  [
+    "かれはまいあさ、ちょうしょくまえによくさんぽをしたものだった。",
+    "[彼|かれ]は[毎朝|まいあさ]、[朝食|ちょうしょく][前|まえ]によく[散歩|さんぽ]をしたものだった。",
+    "He was in the habit of taking a walk before breakfast every morning."
+  ],
+  ["つぎのかくをみぎにまがってください。", "[次|つぎ]の[角|かく]を[右|みぎ]に[曲|ま]がってください。", "Turn right at the next corner."],
+  ["おさらあらいうの、てつだおうか？", "お[皿洗|さらあらい]うの、[手伝|てつだ]おうか？", "Shall I help wash up the plates?"],
+  ["もうかいてんしてる？", "もう[開店|かいてん]してる？", "Is it already open?"],
+  [
+    "ブラジルはわがくにのコーヒーのおおくをきょうきゅうしている。",
+    "ブラジルはわが[国|くに]のコーヒーの[多|おお]くを[供給|きょうきゅう]している。",
+    "Brazil supplies us with much of our coffee."
+  ],
+  [
+    "そっちょくにいえば、かれはあいこくものというよりはむしろぎぜんしゃだ。",
+    "[率直|そっちょく]に[言|い]えば、[彼|かれ]は[愛国|あいこく][者|もの]というよりはむしろ[偽善者|ぎぜんしゃ]だ。",
+    "Frankly speaking, he is more of a hypocrite than a patriot."
+  ],
+  ["セロハンテープもってきて。", "セロハンテープ[持|も]ってきて。", "Bring sellotape."],
+  [
+    "わたしはせいふのきょういくせいさくにはさんせいできません。",
+    "[私|わたし]は[政府|せいふ]の[教育政策|きょういくせいさく]には[賛成|さんせい]できません。",
+    "I don't agree with the government's policy on education."
+  ],
+  ["ついしんいとしてます。", "[追伸|ついしん][愛|いと]してます。", "P. S. I love you."],
+  [
+    "かれはにほんしにせいつうするようになった。",
+    "[彼|かれ]は[日本史|にほんし]に[精通|せいつう]するようになった。",
+    "He got well acquainted with the history of Japan."
+  ],
+  [
+    "なぜこのほんがわかいひとびとにあいされているのですか。",
+    "なぜこの[本|ほん]が[若|わか]い[人々|ひとびと]に[愛|あい]されているのですか。",
+    "Why is this book loved by young people?"
+  ],
+  ["おじのしいんはがんだったそうです。", "[叔父|おじ]の[死因|しいん]は[癌|がん]だったそうです。", "I hear my uncle died of cancer."],
+  [
+    "やきゅうをとうしてたくさんのことをまなべます。",
+    "[野球|やきゅう]を[通|とう]してたくさんのことを[学|まな]べます。",
+    "You can learn a lot by playing baseball."
+  ],
+  [
+    "ビルはけっしてにんといいあらそいをしない。",
+    "ビルは[決|けっ]して[人|にん]と[言|い]い[争|あらそ]いをしない。",
+    "Bill never argues with other people."
+  ],
+  [
+    "メアリーはクラッシックおんがくがすきだが、トムはヘヴィメタルファンです。",
+    "メアリーはクラッシック[音楽|おんがく]が[好|す]きだが、トムはヘヴィメタルファンです。",
+    "Mary likes classical music while Tom's a heavy metal fan."
+  ],
+  ["ラジオのおんりょう、ちーさくしてよ。", "ラジオの[音量|おんりょう]、[小|ちー]さくしてよ。", "Turn down the radio."],
+  ["おまえはおれたちをとりのこした、メイト。", "お[前|まえ]は[俺達|おれたち]を[取り残|とりのこ]した、メイト。", "You left us, mate."],
+  [
+    "トム、きげんわるそうだからちかづかないほうがいいよ。",
+    "トム、[機嫌|きげん][悪|わる]そうだから[近|ちか]づかない[方|ほう]がいいよ。",
+    "Tom is in a bad mood so it's best if you stay away from him."
+  ],
+  [
+    "のるかそるかのせとぎわまできた。",
+    "のるかそるかの[瀬戸際|せとぎわ]まできた。",
+    "The situation has come to the point where we either sink or swim."
+  ],
+  ["このおもちゃは、カプセルにいっっていた。", "このおもちゃは、カプセルに[入|いっ]っていた。", "This toy was in a capsule."],
+  [
+    "いいんかいはストライキのちゅうしをけっていした。",
+    "[委員会|いいんかい]はストライキの[中止|ちゅうし]を[決定|けってい]した。",
+    "The committee decided to call off the strike."
+  ],
+  [
+    "わたしにかんするかぎり、そのけいかくにいぎはありません。",
+    "[私|わたし]に[関|かん]する[限|かぎ]り、その[計画|けいかく]に[異議|いぎ]はありません。",
+    "As far as I am concerned, I have no objection to the plan."
+  ],
+  [
+    "みずはふっとうするとじょうきになる。",
+    "[水|みず]は[沸騰|ふっとう]すると[蒸気|じょうき]になる。",
+    "When water boils, it turns into steam."
+  ],
+  [
+    "いろいろおてすうをかけてもうしわけない。",
+    "いろいろお[手数|てすう]をかけて[申し訳|もうしわけ]ない。",
+    "I'm sorry to give you all this trouble."
+  ],
+  [
+    "わたしはそのえいごべんろんたいかいにさんかしました。",
+    "[私|わたし]はその[英語|えいご][弁論大会|べんろんたいかい]に[参加|さんか]しました。",
+    "I took part in the English speech contest."
+  ],
+  [
+    "かのようたいがすこしでもかわったらしらせてください。",
+    "[彼|か]の[容態|ようたい]が[少|すこ]しでも[変|か]わったら[知|し]らせてください。",
+    "Please inform me of any change in his condition."
+  ],
+  ["ぜんいんだつごく？！そんなバカな！", "[全員|ぜんいん][脱獄|だつごく]？！そんなバカな！", "Everyone broke out?! That's ridiculous!"],
+  [
+    "かのじょのぼせいあいがかきたてたれた。",
+    "[彼女|かのじょ]の[母性|ぼせい][愛|あい]がかき[立|た]てたれた。",
+    "The mother in her was aroused."
+  ],
+  ["オリンピックのゆらいは？", "オリンピックの[由来|ゆらい]は？", "What are the origins of the Olympics?"],
+  ["ねむっているライオンをめざめさせるな。", "[眠|ねむ]っているライオンを[目覚|めざ]めさせるな。", "Wake not a sleeping lion."],
+  [
+    "そのだいしっぱいをやったときかのじょはなにをしていたのか。",
+    "その[大失敗|だいしっぱい]をやったとき[彼女|かのじょ]は[何|なに]をしていたのか。",
+    "What was she doing when she made that blunder?"
+  ],
+  ["かれはわたしをときふせていかせた。", "[彼|かれ]は[私|わたし]を[説|と]き[伏|ふ]せて[行|い]かせた。", "He argued me into going."],
+  [
+    "このそらもようだと、もしかしたらごごにはひとあめふるかもしれません。",
+    "この[空模様|そらもよう]だと、もしかしたら[午後|ごご]にはひと[雨降|あめふ]るかもしれません。",
+    "From the look of the sky, it may rain in the afternoon."
+  ],
+  ["かれはえいごをおおごえではなす。", "[彼|かれ]は[英語|えいご]を[大声|おおごえ]で[話|はな]す。", "He speaks English very loudly."],
+  [
+    "そのときは、ははおやのことなどかんがえてもみなかった。",
+    "そのときは、[母親|ははおや]のことなど[考|かんが]えてもみなかった。",
+    "At the time, she gave no thought to her mother."
+  ],
+  [
+    "レスキューたいはゆくえふめいのじょうきゃくをそうさした。",
+    "レスキュー[隊|たい]は[行方不明|ゆくえふめい]の[乗客|じょうきゃく]を[捜査|そうさ]した。",
+    "The rescue party searched for the missing passengers."
+  ],
+  [
+    "こどもたちがみちでサッカーをしている。",
+    "[子|こ]どもたちが[道|みち]でサッカーをしている。",
+    "Children are playing soccer in the streets."
+  ],
+  [
+    "いえ、これはひほうですから。わたくしたちもこのど、はじめてみたのです。",
+    "いえ、これは[秘宝|ひほう]ですから。わたくしたちもこの[度|ど]、[初|はじ]めて[見|み]たのです。",
+    "No, it's a national treasure, you see. This is the first time we've seen it as well."
+  ],
+  ["きのうチケットをてにいれたんだ。", "[昨日|きのう]チケットを[手に入|てにい]れたんだ。", "I got tickets yesterday."],
+  [
+    "かれはろうどうのほうしゅうをもらわなかった。",
+    "[彼|かれ]は[労働|ろうどう]の[報酬|ほうしゅう]をもらわなかった。",
+    "He wasn't given any reward for his service."
+  ],
+  ["かれはめいせいをもとめた。", "[彼|かれ]は[名声|めいせい]を[求|もと]めた。", "He sought for his name."],
+  [
+    "メアリーったら、ひとりでワインいっぽんあけちゃったわ。",
+    "メアリーったら、[一人|ひとり]でワイン[一本|いっぽん][空|あ]けちゃったわ。",
+    "Mary drank a whole bottle of wine by herself."
+  ],
+  [
+    "そのにんじんをぜんぶたべたら、アイスクリームをあげるよ。",
+    "そのにんじんを[全部|ぜんぶ][食|た]べたら、アイスクリームをあげるよ。",
+    "I'll give you the ice cream after you eat all the carrots."
+  ],
+  ["すいえいはぜんぜんダメなんだ。", "[水泳|すいえい]は[全然|ぜんぜん]ダメなんだ。", "I'm a terrible swimmer."],
+  [
+    "なんかげつかかのじょとこうさいしている。",
+    "[何ヶ月|なんかげつ]か[彼女|かのじょ]と[交際|こうさい]している。",
+    "I've been going out with her for months."
+  ],
+  [
+    "ごきのひこうきがとりのようにとびたつのをみたんだ。",
+    "[五|ご][機|き]の[飛行機|ひこうき]が[鳥|とり]のように[飛|と]び[立|た]つのを[見|み]たんだ。",
+    "I saw five planes taking off, as if they were birds."
+  ],
+  ["わたしはこうきしんおうせいなのです。", "[私|わたし]は[好奇心旺盛|こうきしんおうせい]なのです。", "I am curious."],
+  [
+    "ダウンタウンであおう。くんのつごうはいいかい。",
+    "ダウンタウンで[会|あ]おう。[君|くん]の[都合|つごう]はいいかい。",
+    "We could meet downtown. Would that be convenient for you?"
+  ],
+  [
+    "わたしたちのおきにいりのしょくじばしょは、そのかくにあるちいさなレストランです。",
+    "[私|わたし]たちのお[気に入|きにい]りの[食事|しょくじ][場所|ばしょ]は、その[角|かく]にある[小|ちい]さなレストランです。",
+    "Our favorite place to eat is that small restaurant on the corner."
+  ],
+  [
+    "いますぐでないとでんしゃにおくれるぞ。",
+    "[今|いま]すぐ[出|で]ないと[電車|でんしゃ]に[遅|おく]れるぞ。",
+    "Leave now, or you'll miss the train."
+  ],
+  [
+    "わたしのあしもとにやきゅうのボールがころころところがってきた。",
+    "[私|わたし]の[足元|あしもと]に[野球|やきゅう]のボールがころころと[転|ころ]がってきた。",
+    "A baseball came rolling to my feet."
+  ],
+  [
+    "そのむらはひどいあらしによってこりつした。",
+    "その[村|むら]はひどい[嵐|あらし]によって[孤立|こりつ]した。",
+    "The village was isolated by the heavy storm."
+  ],
+  [
+    "そのおうかんはほうせきでかざられていた。",
+    "その[王冠|おうかん]は[宝石|ほうせき]で[飾|かざ]られていた。",
+    "The crown was set with gems."
+  ],
+  ["このこ、おとうさんじね。", "この[子|こ]、お[父|とう]さん[似|じ]ね。", "The boy looks like his father."],
+  ["おもわず、あとをつけてしまった。", "[思|おも]わず、[跡|あと]をつけてしまった。", "I couldn't help but follow her."],
+  [
+    "あのいえのはんえいはたいせんちゅうからのことだ。",
+    "あの[家|いえ]の[繁栄|はんえい]は[大戦中|たいせんちゅう]からのことだ。",
+    "The prosperity of the family dates from the Great War."
+  ],
+  [
+    "かのじょがいっとうしょうをとったのはけっしてぐうぜんではない。",
+    "[彼女|かのじょ]が[一等賞|いっとうしょう]を[取|と]ったのは[決|けっ]して[偶然|ぐうぜん]ではない。",
+    "It is no accident that she won the first prize."
+  ],
+  ["そのしあいはひきわけにおわった。", "その[試合|しあい]は[引き分|ひきわ]けに[終|お]わった。", "The game ended in a draw."],
+  [
+    "かれらはけがにんをびょういんまでくるまではこんだ。",
+    "[彼|かれ]らは[怪我人|けがにん]を[病院|びょういん]まで[車|くるま]で[運|はこ]んだ。",
+    "They carried the injured man by car to the hospital."
+  ],
+  [
+    "かのじょはクタクタであるくことができなかった。",
+    "[彼女|かのじょ]はクタクタで[歩|ある]くことができなかった。",
+    "She was so tired that she couldn't walk."
+  ],
+  [
+    "あなたのなまえのスペルをおしえてもらえませんか？",
+    "あなたの[名前|なまえ]のスペルを[教|おし]えてもらえませんか？",
+    "Could you spell your name for me, please?"
+  ],
+  [
+    "あめがふっていたので、やきゅうのしあいはちゅうしになった。",
+    "[雨|あめ]が[降|ふ]っていたので、[野球|やきゅう]の[試合|しあい]は[中止|ちゅうし]になった。",
+    "The weather being rainy, the baseball game was cancelled."
+  ],
+  ["トムはふみんしょうにかかっている。", "トムは[不眠症|ふみんしょう]にかかっている。", "Tom suffers from insomnia."],
+  ["グリンピースはもううんざりなんだ。", "グリンピースはもううんざりなんだ。", "I'm sick of eating peas."],
+  [
+    "やまのさんちょうからみると、そのしまはとてもうつくしい。",
+    "[山|やま]の[山頂|さんちょう]から[見|み]ると、その[島|しま]はとても[美|うつく]しい。",
+    "Seen from the top of the hill, the island is very beautiful."
+  ],
+  ["じゅんのものはおいしいしやすい。", "[旬|じゅん]のものはおいしいし[安|やす]い。", "Seasonal food is delicious and inexpensive."],
+  [
+    "かれはちょうわということばをしらない。",
+    "[彼|かれ]は[調和|ちょうわ]と[言|い]う[言葉|ことば]を[知|し]らない。",
+    "That guy doesn't know the meaning of the word harmony."
+  ],
+  [
+    "かってもまけても、せいせいどうどうプレイしなさい。",
+    "[勝|か]っても[負|ま]けても、[正々堂々|せいせいどうどう]プレイしなさい。",
+    "Whether you win or lose, you must play fair."
+  ],
+  ["きんはおおくのにんをはめつさせる。", "[金|きん]は[多|おお]くの[人|にん]を[破滅|はめつ]させる。", "Money ruins many."],
+  [
+    "ベティはジェーンがうたっていたときにかのじょをころした。",
+    "ベティはジェーンが[歌|うた]っていた[時|とき]に[彼女|かのじょ]を[殺|ころ]した。",
+    "Betty killed Jane while she was singing."
+  ],
+  ["わたしのハンドバッグをどうしたの？", "[私|わたし]のハンドバッグをどうしたの？", "What did you do with my purse?"],
+  [
+    "そのようなときにげるしかかんがえていないにほんこくみんはなさけない。",
+    "そのような[時|とき][逃|に]げるしか[考|かんが]えていない[日本国民|にほんこくみん]は[情|なさ]けない。",
+    "The Japanese people, thinking only of running away in such times, are pathetic."
+  ],
+  [
+    "もしいまかのおとうさんがいなければ、かれはびんぼうしていることだろう。",
+    "もし[今|いま][彼|か]のお[父|とう]さんがいなければ、[彼|かれ]は[貧乏|びんぼう]していることだろう。",
+    "If his father wasn't there, he'd be poor right now."
+  ],
+  ["それはかんぜんにてきはずれです。", "それは[完全|かんぜん]に[的|てき][外|はず]れです。", "That's completely beside the point."],
+  [
+    "このしごとがおわったらすぐにいきます。",
+    "この[仕事|しごと]が[終|お]わったらすぐに[行|い]きます。",
+    "I'll be with you as soon as I finish this job."
+  ],
+  ["めんきょしょうをみせてもらえますか？", "[免許証|めんきょしょう]を[見|み]せてもらえますか？", "Can I see your licence, please?"],
+  [
+    "ジャムのかわりにピーナッツバターサンドにはちみつをつけたよ。",
+    "ジャムの[代|か]わりにピーナッツバターサンドに[蜂蜜|はちみつ]を[付|つ]けたよ。",
+    "I put honey on my peanut butter sandwich instead of jam."
+  ],
+  ["カバンのなかになにがいっってるの？", "カバンの[中|なか]に[何|なに]が[入|いっ]ってるの？", "What do you have in your bag?"],
+  [
+    "わたしたちはこれらのふるいルールをはいじょしなければならない。",
+    "[私|わたし]たちはこれらの[古|ふる]いルールを[排除|はいじょ]しなければならない。",
+    "We must do away with these old rules."
+  ],
+  [
+    "せんしゅうのどようびはかいものにいったんだ。",
+    "[先週|せんしゅう]の[土曜日|どようび]は[買い物|かいもの]に[行|い]ったんだ。",
+    "I went shopping last Saturday."
+  ],
+  ["くえ。ボーッとしてないで。", "[喰|く]え。ボーッとしてないで。", "Eat. Don't get distracted."],
+  ["あのみずぎは、とってもにあいますよ。", "あの[水着|みずぎ]は、とっても[似合|にあ]いますよ。", "That swimsuit looks really good on you."],
+  [
+    "くんのことばはほとんどぶじょくにもひとしい。",
+    "[君|くん]のことばはほとんど[侮辱|ぶじょく]にも[等|ひと]しい。",
+    "Your remark amounts almost to insult."
+  ],
+  [
+    "ビルはなぜそのてがみをばらばらにひきさいたのだろうか。",
+    "ビルはなぜその[手紙|てがみ]をばらばらに[引|ひ]き[裂|さ]いたのだろうか。",
+    "Why did Bill tear the letter into pieces?"
+  ],
+  ["かれはてんじゅをまっとうした。", "[彼|かれ]は[天寿|てんじゅ]を[全|まっと]うした。", "He lived to a ripe old age."],
+  ["トムはようつうをうったえていた。", "トムは[腰痛|ようつう]を[訴|うった]えていた。", "Tom was complaining of back pain."],
+  [
+    "だれがあなたにフランスごをおしえているのですか。",
+    "だれがあなたにフランス[語|ご]を[教|おし]えているのですか。",
+    "Who teaches you French?"
+  ],
+  [
+    "ていねいなものごしはにほんじんにとくちょうてきだ。",
+    "[丁寧|ていねい]な[物腰|ものごし]は[日本人|にほんじん]に[特徴的|とくちょうてき]だ。",
+    "A polite manner is characteristic of Japanese people."
+  ],
+  [
+    "しばしば、それはかりうどのこやをこわし、わなからえものをぬすむ。",
+    "しばしば、それは[狩人|かりうど]の[小屋|こや]を[壊|こわ]し、[罠|わな]から[獲物|えもの]を[盗|ぬす]む。",
+    "It often ravages hunters' cabins and steals prey from traps."
+  ],
+  ["もんのすぐうちがわにいぬがいた。", "[門|もん]のすぐ[内側|うちがわ]に[犬|いぬ]がいた。", "I found a dog just inside the gate."],
+  [
+    "こうだんはけんせつけいかくのにゅうさつをぼしゅうした。",
+    "[公団|こうだん]は[建設計画|けんせつけいかく]の[入札|にゅうさつ]を[募集|ぼしゅう]した。",
+    "The corporation invited bids for the construction project."
+  ],
+  [
+    "きそくにうるさいレフェリーはしあいをだいなしにしかねない。",
+    "[規則|きそく]にうるさいレフェリーは[試合|しあい]を[台無|だいな]しにしかねない。",
+    "A fussy referee can ruin a bout."
+  ],
+  ["なんでそんなにフランスごしゃべれるの？", "なんでそんなにフランス[語|ご]しゃべれるの？", "Why do you speak French so well?"],
+  ["トムはねんれいのわりにちーさいです。", "トムは[年齢|ねんれい]の[割|わり]に[小|ちー]さいです。", "Tom is small for his age."],
+  ["そのちはどすくろかった。", "その[血|ち]はどす[黒|くろ]かった。", "The blood was a dark color."],
+  ["ぐうぜん、かのじょにでくわした。", "[偶然|ぐうぜん]、[彼女|かのじょ]に[出|で]くわした。", "I met her by accident."],
+  [
+    "いかにせいこうにちかくてもしっぱいはしっぱい。",
+    "いかに[成功|せいこう]に[近|ちか]くても[失敗|しっぱい]は[失敗|しっぱい]。",
+    "A miss is as good as a mile."
+  ],
+  [
+    "よきことばより、よきおこないのほうがまさる。",
+    "よき[言葉|ことば]より、よき[行|おこな]いの[方|ほう]が[勝|まさ]る。",
+    "Well done is better than well said."
+  ],
+  [
+    "おとこのこたちはケイドロをしてあそんだ。",
+    "[男の子|おとこのこ]たちはケイドロをして[遊|あそ]んだ。",
+    "The boys played cops and robbers."
+  ],
+  [
+    "アメリカにんはみんな、せいこうのきかいのあるほくぶをめざしている。",
+    "アメリカ[人|にん]はみんな、[成功|せいこう]の[機会|きかい]のある[北部|ほくぶ]を[目指|めざ]している。",
+    "Americans are all heading north to the land of opportunity."
+  ],
+  [
+    "わたしがにっぽんにたいざいしたのはほんのすうかげつだった。",
+    "[私|わたし]が[日本|にっぽん]に[滞在|たいざい]したのはほんの[数ヶ月|すうかげつ]だった。",
+    "I stayed in Japan only a few months."
+  ],
+  ["ぬかるみにあしをとられた。", "ぬかるみに[足|あし]を[取|と]られた。", "I lost my balance on the muddy road."],
+  [
+    "かんじゃさんは、せんもうじょうたいにあります。",
+    "[患者|かんじゃ]さんは、せん[妄|もう][状態|じょうたい]にあります。",
+    "The patient is delirious."
+  ],
+  [
+    "すうしゃがけいやくをとろうときょうそうしている。",
+    "[数社|すうしゃ]が[契約|けいやく]を[取|と]ろうと[競争|きょうそう]している。",
+    "Several companies are competing for the contract."
+  ],
+  ["もうすぐあめがふるんじゃないかな。", "もうすぐ[雨|あめ]が[降|ふ]るんじゃないかな。", "It won't be long before it rains."],
+  [
+    "トムがフランスごしゃべるのきいたことある？",
+    "トムがフランス[語|ご]しゃべるの[聞|き]いたことある？",
+    "Have you heard Tom speaking French?"
+  ],
+  [
+    "ジョーンとジェーンはしまいです。ぜんしゃはピアニストです。",
+    "ジョーンとジェーンは[姉妹|しまい]です。[前者|ぜんしゃ]はピアニストです。",
+    "Joan and Jane are sisters. The former is a pianist."
+  ],
+  [
+    "わたしたちはケーブルカーでやまにのぼった。",
+    "[私達|わたしたち]はケーブルカーで[山|やま]に[登|のぼ]った。",
+    "We went up the mountain by cable car."
+  ],
+  [
+    "ふゆにアイスクリームをたべるのはいやだ。",
+    "[冬|ふゆ]にアイスクリームを[食|た]べるのは[嫌|いや]だ。",
+    "I don't like eating ice cream in the winter."
+  ],
+  ["もっとゆっくりはなせませんか。", "もっとゆっくり[話|はな]せませんか。", "Won't you speak more slowly?"],
+  ["かのじょはリュックをせおっている。", "[彼女|かのじょ]はリュックを[背負|せお]っている。", "She is carrying a backpack on her back."],
+  [
+    "そのしごとはとてもにんたいをひつようとする。",
+    "その[仕事|しごと]はとても[忍耐|にんたい]を[必要|ひつよう]とする。",
+    "The work calls for great patience."
+  ],
+  [
+    "ハードがだんぺんかをおこしてるみたい。",
+    "ハードが[断片化|だんぺんか]を[起|お]こしてるみたい。",
+    "It looks like your hard disk is fragmented."
+  ],
+  [
+    "さいごのおきんをつかいはたしてかれはぜつぼうしていた。",
+    "[最後|さいご]のお[金|きん]を[使|つか]い[果|は]たして[彼|かれ]は[絶望|ぜつぼう]していた。",
+    "He was in despair when he spent the last of his money."
+  ],
+  [
+    "トムはなんねんもメアリーとくちをりいていない。",
+    "トムは[何年|なんねん]もメアリーと[口|くち]を[利|り]いていない。",
+    "Tom hasn't been on speaking terms with Mary for years."
+  ],
+  ["トムのいえはぜんしょうした。", "トムの[家|いえ]は[全焼|ぜんしょう]した。", "Tom's house burned down."],
+  ["インフルエンザにかかりました。", "インフルエンザにかかりました。", "I caught the flu."],
+  ["トカゲがだいすきでね。", "トカゲが[大好|だいす]きでね。", "I love lizards."],
+  [
+    "こうえんしゃはとりひきがどんなけっかになるかようすをみています。",
+    "[後援者|こうえんしゃ]は[取引|とりひき]がどんな[結果|けっか]になるか[様子|ようす]を[見|み]ています。",
+    "The backer is waiting to see how the deal pans out."
+  ],
+  [
+    "わたしはそのおしょくとはまったくかんけいがない。",
+    "[私|わたし]はその[汚職|おしょく]とは[全|まった]く[関係|かんけい]がない。",
+    "I have nothing to do with the scandal."
+  ],
+  [
+    "わたしはそのえいがをいままでにみるつもりだったが、できなかった。",
+    "[私|わたし]はその[映画|えいが]を[今|いま]までに[見|み]るつもりだったが、[出来|でき]なかった。",
+    "I intended to have seen the film by now, but I couldn't manage it."
+  ],
+  [
+    "しゅうまつにはよくヨットにのりにいきます。",
+    "[週末|しゅうまつ]にはよくヨットに[乗|の]りにいきます。",
+    "I often go yachting on weekends."
+  ],
+  ["イスラムにおのれのこころをひらきたまえ。", "イスラムに[己|おのれ]の[心|こころ]を[開|ひら]きたまえ。", "Open up your heart to Islam."],
+  ["ゆうしょくがテーブルにならべられた。", "[夕食|ゆうしょく]がテーブルに[並|なら]べられた。", "Supper was laid out on the table."],
+  [
+    "このしをかいたときは、かのじょはとてもわかかったにちがいない。",
+    "この[詩|し]を[書|か]いたときは、[彼女|かのじょ]はとても[若|わか]かったにちがいない。",
+    "She must have been very young when she wrote this poem."
+  ],
+  ["ちゅういしないと、けがするよ。", "[注意|ちゅうい]しないと、[怪我|けが]するよ。", "You will hurt yourself if you're not careful."],
+  ["ファディルにつたえたいことがある。", "ファディルに[伝|つた]えたいことがある。", "I need to tell Fadil something."],
+  [
+    "もちろんしゅしょうにめんかいするのはむずかしい。",
+    "もちろん[首相|しゅしょう]に[面会|めんかい]するのは[難|むずか]しい。",
+    "Of course it's difficult to gain access to the Prime Minister."
+  ],
+  [
+    "かれらはごういのうえでびんそくなこうどうをとった。",
+    "[彼|かれ]らは[合意|ごうい]の[上|うえ]で[敏速|びんそく]な[行動|こうどう]をとった。",
+    "They acted immediately by agreement."
+  ],
+  ["ジムはくるまをしゅうりちゅうだ。", "ジムは[車|くるま]を[修理中|しゅうりちゅう]だ。", "Jim is at work on his car."],
+  [
+    "むらのひとびとはみなそのじこのことをしっている。",
+    "[村|むら]の[人々|ひとびと]は[皆|みな]その[事故|じこ]のことを[知|し]っている。",
+    "All the villagers know of the accident."
+  ],
+  [
+    "かのじょからいっかげつもたよりがありません。",
+    "[彼女|かのじょ]から[一ヶ月|いっかげつ]も[便|たよ]りがありません。",
+    "I have not heard from her for a month."
+  ],
+  [
+    "なにかおおきなことがおこりそうなよかんがします。",
+    "[何|なに]か[大|おお]きなことが[起|お]こりそうな[予感|よかん]がします。",
+    "I have a feeling that something big is about to happen."
+  ],
+  [
+    "きっと、トムはフランスごのべんきょうをしたくないんだよ。",
+    "きっと、トムはフランス[語|ご]の[勉強|べんきょう]をしたくないんだよ。",
+    "I'm sure Tom doesn't want to study French."
+  ],
+  [
+    "きみつせいでないまどならば、すいてきができるだろう。",
+    "[気密性|きみつせい]でない[窓|まど]ならば、[水滴|すいてき]ができるだろう。",
+    "If your windows are not airtight, moisture will seep in."
+  ],
+  [
+    "そのおとこはけんりょくをえるためにたがくのきんをつかった。",
+    "その[男|おとこ]は[権力|けんりょく]を[得|え]るために[多額|たがく]の[金|きん]を[使|つか]った。",
+    "The man used a large amount of money to gain power."
+  ],
+  [
+    "かのじょはまだおっとのこせきにいっっていない。",
+    "[彼女|かのじょ]はまだ[夫|おっと]の[戸籍|こせき]に[入|いっ]っていない。",
+    "She has not yet had her name entered in her husband's family."
+  ],
+  [
+    "ツベルクリンはんのうはようせいでした。",
+    "ツベルクリン[反応|はんのう]は[陽性|ようせい]でした。",
+    "The result of the tuberculin test was positive."
+  ],
+  ["かれがいかないようにせっとくします。", "[彼|かれ]が[行|い]かないように[説得|せっとく]します。", "I'll persuade him not to go."],
+  [
+    "かれはがいじんとはなすのになれている。",
+    "[彼|かれ]は[外人|がいじん]と[話|はな]すのになれている。",
+    "He is used to talking to foreigners."
+  ],
+  [
+    "えいごいがいのがいこくごとかべんきょうしてなにになるんだよ？",
+    "[英語以外|えいごいがい]の[外国語|がいこくご]とか[勉強|べんきょう]して[何|なに]になるんだよ？",
+    "What's the point of studying foreign languages besides English?"
+  ],
+  ["いがムカムカするの。", "[胃|い]がムカムカするの。", "I feel sick to my stomach."],
+  [
+    "このそうざいかいは、それからのちちゅうがくへいってもつづいていた。",
+    "この[惣菜|そうざい][買|か]いは、それから[後|のち][中学|ちゅうがく]へ[行|い]っても[続|つづ]いていた。",
+    "I continued buying prepared dishes even after I went to middle school."
+  ],
+  ["トムってすてきななまえだとおもう。", "トムって[素敵|すてき]な[名前|なまえ]だと[思|おも]う。", "I think that Tom is a nice name."],
+  [
+    "おまえさんのおかげでわたしたちはひどいめにあわされた。",
+    "おまえさんのおかげで[私達|わたしたち]はひどい[目|め]にあわされた。",
+    "That is a fine fix you have got us into."
+  ],
+  [
+    "わたしたちのめはせきがいせんをみることはできません。",
+    "[私達|わたしたち]の[目|め]は[赤外線|せきがいせん]を[見|み]ることはできません。",
+    "Our eyes can't see infrared light."
+  ],
+  ["デザートにはチーズケーキをいただきたい。", "デザートにはチーズケーキを[頂|いただ]きたい。", "I'd like to have cheesecake for dessert."],
+  [
+    "あなたのたすけがなければそれはできなかったでしょう。",
+    "あなたの[助|たす]けが[無|な]ければそれはできなかったでしょう。",
+    "But for your help, I could not have done it."
+  ],
+  [
+    "かれはじょじょにちちをあいするようになった。",
+    "[彼|かれ]は[徐々|じょじょ]に[父|ちち]を[愛|あい]するようになった。",
+    "He gradually came to love his father."
+  ],
+  ["なによりもさんぱつをしなければならない。", "[何|なに]よりも[散髪|さんぱつ]をしなければならない。", "What I need worst is a haircut."],
+  ["こんにちはたいちょうがわるい。", "[今日|こんにち]は[体調|たいちょう]が[悪|わる]い。", "I'm out of shape today."],
+  ["かれはちしきよくがおうせいである。", "[彼|かれ]は[知識欲|ちしきよく]が[旺盛|おうせい]である。", "He is in a rage to know."],
+  ["ほんと、はたらきものなんだから。", "ほんと、[働|はたら]き[者|もの]なんだから。", "You're really a hard worker."],
+  [
+    "くんがそんなにぼくをじっとみているのにどうしてリラックスできるんだい？",
+    "[君|くん]がそんなに[僕|ぼく]をじっと[見|み]ているのにどうしてリラックスできるんだい？",
+    "How can I feel relaxed, with you watching me like that?"
+  ],
+  ["できるだけはっきりいってください。", "[出来|でき]るだけはっきり[言|い]ってください。", "Please speak as clearly as you can."],
+  [
+    "これらのしんじゅはじんぞうではなくほんものです。",
+    "これらの[真珠|しんじゅ]は[人造|じんぞう]ではなく[本物|ほんもの]です。",
+    "These pearls are genuine, not artificial."
+  ],
+  [
+    "じぶんがつかったおきんのこと、ぜんぶせつめいしてもらえる？",
+    "[自分|じぶん]が[使|つか]ったお[金|きん]のこと、[全部|ぜんぶ][説明|せつめい]してもらえる？",
+    "Can you account for all the money you spent?"
+  ],
+  [
+    "かのびぼうとれいぎただしいみのこなしに、わたしはだまされた。",
+    "[彼|か]の[美貌|びぼう]と[礼儀正|れいぎただ]しい[身|み]のこなしに、[私|わたし]はだまされた。",
+    "I was taken in by his good looks and gracious manners."
+  ],
+  ["トムはねこアレルギーだとおもう。", "トムは[猫|ねこ]アレルギーだと[思|おも]う。", "I think Tom is allergic to cats."],
+  [
+    "せいめいのきげんについてはかずおおくのがくせつがある。",
+    "[生命|せいめい]の[起源|きげん]については[数多|かずおお]くの[学説|がくせつ]がある。",
+    "There are many theories about the origin of life."
+  ],
+  [
+    "おおくのかんこうものがナポリにおしかける。",
+    "[多|おお]くの[観光|かんこう][者|もの]がナポリにおしかける。",
+    "Naples gathers many tourists."
+  ],
+  [
+    "かのどりょくはすべてみずのあわになってしまったようだ。",
+    "[彼|か]の[努力|どりょく]はすべて[水の泡|みずのあわ]になってしまったようだ。",
+    "All his efforts seemed to have been wasted."
+  ],
+  [
+    "とまるホテルがみつからなかったからのじゅくした。",
+    "[泊|と]まるホテルが[見|み]つからなかったから[野宿|のじゅく]した。",
+    "I couldn't find a hotel to stay in, so I slept outside."
+  ],
+  ["みずさしのとってがこわれた。", "[水差|みずさ]しの[取|と]っ[手|て]が[壊|こわ]れた。", "The handle of the pitcher was broken."],
+  [
+    "おとこはもんのいんにたたずみ、そのいえをじっとみつめていた。",
+    "[男|おとこ]は[門|もん]の[陰|いん]に[佇|たたず]み、その[家|いえ]をじっと[見|み]つめていた。",
+    "A man stood behind the gate gazing at the house."
+  ],
+  [
+    "トムはつうやくをかいしてはなしをした。",
+    "トムは[通訳|つうやく]を[介|かい]して[話|はなし]をした。",
+    "Tom spoke through an interpreter."
+  ],
+  ["かれはさかなやです。", "[彼|かれ]は[魚屋|さかなや]です。", "He is a fish dealer."],
+  [
+    "てつだってくれるかい、このきかいのさどうのしかたがわからないんだ。",
+    "[手伝|てつだ]ってくれるかい、この[機械|きかい]の[作動|さどう]の[仕方|しかた]が[分|わ]からないんだ。",
+    "Can you help me? I don't know how to start this machine."
+  ],
+  ["トムはぼくにむしょくだっていってたよ。", "トムは[僕|ぼく]に[無職|むしょく]だって[言|い]ってたよ。", "Tom told me he's unemployed."],
+  [
+    "じぶんができそこないであるときがついたままいきていくのはつらいことだ。",
+    "[自分|じぶん]ができそこないであると[気が付|きがつ]いたまま[生|い]きていくのは[辛|つら]いことだ。",
+    "It's hard to live with the knowledge that you are a failure."
+  ],
+  [
+    "わかいごろぼちをよくあるいたものだ。",
+    "[若|わか]い[頃|ごろ][墓地|ぼち]をよく[歩|ある]いたものだ。",
+    "I used to walk in the cemetery in my youth."
+  ],
+  [
+    "それをじっけんするのははくひょうをふむおもいだったよ。",
+    "それを[実験|じっけん]するのは[薄氷|はくひょう]を[踏|ふ]む[思|おも]いだったよ。",
+    "While I was at it, I felt as if I was walking on thin ice."
+  ],
+  ["このガキ、はらだつわ！", "このガキ、[腹立|はらだ]つわ！", "This kid is annoying!"],
+  [
+    "としのしゅういはすっかりぼうびしてあった。",
+    "[都市|とし]の[周囲|しゅうい]はすっかり[防備|ぼうび]してあった。",
+    "The city was fortified all about."
+  ],
+  [
+    "それでは、しゅうかんはにんげんせいかつのいだいなみちしるべである。",
+    "それでは、[習慣|しゅうかん]は[人間|にんげん][生活|せいかつ]の[偉大|いだい]な[道|みち]しるべである。",
+    "Custom, then, is the great guide of human life."
+  ],
+  [
+    "おとしよりにはしんせつにしないといけないんだよ。",
+    "お[年寄|としよ]りには[親切|しんせつ]にしないといけないんだよ。",
+    "You must be kind to old people."
+  ],
+  [
+    "かれはけいさつへでんわするぞとおどしたときしんけんそのものだった。",
+    "[彼|かれ]は[警察|けいさつ]へ[電話|でんわ]するぞとおどした[時|とき][真剣|しんけん]そのものだった。",
+    "He was in dead earnest when he threatened to call the police."
+  ],
+  [
+    "シルクのドレスをおめしになっていらっしゃいました。",
+    "シルクのドレスをお[召|め]しになっていらっしゃいました。",
+    "She was wearing a silk dress."
+  ],
+  [
+    "かれらはていこくのりょうどをひろげた。",
+    "[彼|かれ]らは[帝国|ていこく]の[領土|りょうど]を[広|ひろ]げた。",
+    "They increased the territory of the empire."
+  ],
+  [
+    "スペインごはドイツごよりおおいたやさしい。",
+    "スペイン[語|ご]はドイツ[語|ご]より[大分|おおいた][易|やさ]しい。",
+    "Spanish is much easier than German."
+  ],
+  ["ちちはサッカーがすきじゃない。", "[父|ちち]はサッカーが[好|す]きじゃない。", "My dad doesn't like soccer."],
+  ["ていこくにとうちゃくしますか。", "[定刻|ていこく]に[到着|とうちゃく]しますか。", "Are we arriving on time?"],
+  [
+    "やわらかくなったトマトはスープにつかう。",
+    "[柔|やわ]らかくなったトマトはスープに[使|つか]う。",
+    "I used some tomatoes, that had turned soft, to make some soup."
+  ],
+  ["たいようのてりかえしがつよい。", "[太陽|たいよう]の[照り返|てりかえ]しが[強|つよ]い。", "There's a lot of glare."],
+  [
+    "せかいでいちばんおおいファーストネームはモハメッドだ。",
+    "[世界|せかい]で[一番|いちばん][多|おお]いファーストネームはモハメッドだ。",
+    "The most common first name in the world is Mohammed."
+  ],
+  ["メアリーはトムのぎしです。", "メアリーはトムの[義姉|ぎし]です。", "Mary is Tom's step-sister."],
+  ["ふんぱつしてスイッチかっちゃった。", "[奮発|ふんぱつ]してスイッチ[買|か]っちゃった。", "I treated myself to a Nintendo Switch."],
+  [
+    "イヤホンがぬけているのにきづかなかった。",
+    "イヤホンが[抜|ぬ]けているのに[気|き]づかなかった。",
+    "I didn’t notice my earphones were off."
+  ],
+  ["くつはいたままいっっていいよ。", "[靴|くつ][履|は]いたまま[入|いっ]っていいよ。", "You may enter with your shoes on."],
+  [
+    "ちょうしんのおとこはトムをみてびしょうした。",
+    "[長身|ちょうしん]の[男|おとこ]はトムを[見|み]て[微笑|びしょう]した。",
+    "The tall man looked at Tom and smiled."
+  ],
+  [
+    "あなたはそのことをいろいろとちがったかくどからこうさつしなければならない。",
+    "あなたはそのことをいろいろと[違|ちが]った[角度|かくど]から[考察|こうさつ]しなければならない。",
+    "You must view the matter from different angles."
+  ],
+  [
+    "ボブはメリアとはなすと、たいていかのじょをいからせる。",
+    "ボブはメリアと[話|はな]すと、たいてい[彼女|かのじょ]を[怒|いか]らせる。",
+    "Bob seldom talks with Maria without making her angry."
+  ],
+  [
+    "ぶんかいさんはこうせいにつたえられる。",
+    "[文化|ぶんか][遺産|いさん]は[後世|こうせい]に[伝|つた]えられる。",
+    "A cultural heritage is handed down to posterity."
+  ],
+  ["さるまねはやめろ。", "[猿|さる]まねはやめろ。", "Don't be a copycat."],
+  [
+    "かれはびじゅつかんめぐりでつかれていた。",
+    "[彼|かれ]は[美術館|びじゅつかん][巡|めぐ]りでつかれていた。",
+    "He was tired from walking round museums."
+  ],
+  [
+    "せんせいはがくせいがしけんでカンニングをしているところをみつけた。",
+    "[先生|せんせい]は[学生|がくせい]が[試験|しけん]でカンニングをしているところを[見|み]つけた。",
+    "The teacher caught a student cheating in the exam."
+  ],
+  ["しんぞうのこどうがはやまった。", "[心臓|しんぞう]の[鼓動|こどう]が[速|はや]まった。", "My heart quickened."],
+  ["げきはちょうどていこくにはじまった。", "[劇|げき]はちょうど[定刻|ていこく]に[始|はじ]まった。", "The play began exactly on time."],
+  ["すこしだけアイヌごがはなせます。", "[少|すこ]しだけアイヌ[語|ご]が[話|はな]せます。", "I can speak a little Ainu."],
+  ["あしぐねたんか？", "[足|あし]ぐねたんか？", "Did you sprain your ankle?"],
+  [
+    "そのこはおかあさんをみるやいなやワッとなきだした。",
+    "その[子|こ]はお[母|かあ]さんを[見|み]るやいなやワッと[泣き出|なきだ]した。",
+    "No sooner had the child seen his mother than he burst into tears."
+  ],
+  [
+    "かのシャツははいいろでネクタイはきいろだった。",
+    "[彼|か]のシャツは[灰色|はいいろ]でネクタイは[黄色|きいろ]だった。",
+    "His shirt was gray and his tie was yellow."
+  ],
+  [
+    "ようやくよるがあけてながいよるがおわった。",
+    "ようやく[夜|よる]が[明|あ]けて[長|なが]い[夜|よる]が[終|お]わった。",
+    "Finally dawn broke; the long night had ended."
+  ],
+  [
+    "とりたちはそのねこをみるとビックリしてとびさった。",
+    "[鳥|とり]たちはその[猫|ねこ]を[見|み]るとビックリして[飛|と]び[去|さ]った。",
+    "The birds flew away in alarm when they saw the cat."
+  ],
+  [
+    "ハンバーガーひとつ。あとおみずもらえますか？",
+    "ハンバーガーひとつ。あとお[水|みず]もらえますか？",
+    "I'll have one hamburger, and may I have more water please?"
+  ],
+  [
+    "かれがこいにおちたそのおんなのこはすうかげつのち、かのもとをさった。",
+    "[彼|かれ]が[恋|こい]に[落|お]ちたその[女の子|おんなのこ]は[数ヶ月|すうかげつ][後|のち]、[彼|か]のもとを[去|さ]った。",
+    "The girl with whom he fell in love left him after a few months."
+  ],
+  ["トムはみこんだった。", "トムは[未婚|みこん]だった。", "Tom wasn't married."],
+  ["いっぱいのミルクをください。", "[一杯|いっぱい]のミルクを[下|くだ]さい。", "Please give me a cup of milk."],
+  [
+    "かれはなんねんもひさんなせいかつをおくらなければならなかった。",
+    "[彼|かれ]は[何年|なんねん]も[悲惨|ひさん]な[生活|せいかつ]を[送|おく]らなければならなかった。",
+    "He had to lead a miserable life for many years."
+  ],
+  [
+    "せんしゅうのにちようびからずっとあめがふっている。",
+    "[先週|せんしゅう]の[日曜日|にちようび]からずっと[雨|あめ]が[降|ふ]っている。",
+    "It has been raining since last Sunday."
+  ],
+  ["せいそうしなければ。", "[正装|せいそう]しなければ。", "I have to dress up."],
+  ["かれはやきゅうせんしゅだ。", "[彼|かれ]は[野球選手|やきゅうせんしゅ]だ。", "He is a baseball player."],
+  [
+    "かれがすぐそこへいってはどうかとわたしはていあんした。",
+    "[彼|かれ]がすぐそこへ[行|い]ってはどうかと[私|わたし]は[提案|ていあん]した。",
+    "I suggested that he go there at once."
+  ],
+  [
+    "かのうまはちゃくちゃくとたいこうばにおいついた。",
+    "[彼|か]の[馬|うま]は[着々|ちゃくちゃく]と[対抗馬|たいこうば]に[追|お]いついた。",
+    "His horse gained steadily on his rivals."
+  ],
+  ["おちつかなくてはいけない。", "[落ち着|おちつ]かなくてはいけない。", "You must remain calm."],
+  [
+    "きょうのごごやっとかれをとらえた。",
+    "[今日|きょう]の[午後|ごご]やっと[彼|かれ]を[捕|と]らえた。",
+    "I managed to get a hold of him this afternoon."
+  ],
+  ["サッカーチームにしょぞくしてます。", "サッカーチームに[所属|しょぞく]してます。", "I'm in the football team."],
+  ["いがムカムカしてめがさめたんだ。", "[胃|い]がムカムカして[目|め]が[覚|さ]めたんだ。", "I woke up with an upset stomach."],
+  [
+    "ウィリアムズふさいは、りょうしんがしんだこどもをようしにした。",
+    "ウィリアムズ[夫妻|ふさい]は、[両親|りょうしん]が[死|し]んだ[子供|こども]を[養子|ようし]にした。",
+    "Mr. and Mrs. Williams adopted a child whose parents were dead."
+  ],
+  ["トムみたいなにんがかれしだったらなあ。", "トムみたいな[人|にん]が[彼氏|かれし]だったらなあ。", "I wish I had a boyfriend like Tom."],
+  ["わたしはあせかきです。", "[私|わたし]は[汗|あせ]かきです。", "I sweat a lot."],
+  ["わたしにはハードルがたかいな。", "[私|わたし]にはハードルが[高|たか]いな。", "It's too difficult for me."],
+  [
+    "かれにはけんりょくものうりょくもそなわっている。",
+    "[彼|かれ]には[権力|けんりょく]も[能力|のうりょく]も[備|そな]わっている。",
+    "He has got both authority and ability."
+  ],
+  ["かれはかのじょにキスしたい。", "[彼|かれ]は[彼女|かのじょ]にキスしたい。", "He wants to kiss her."],
+  [
+    "いもうとはらいねんそうそうにけっこんします。",
+    "[妹|いもうと]は[来年|らいねん][早々|そうそう]に[結婚|けっこん]します。",
+    "My sister will marry early next year."
+  ],
+  [
+    "あしもとにきをつけなさい。さもないとすべってころびますよ。",
+    "[足元|あしもと]に[気|き]をつけなさい。さもないと[滑|すべ]って[転|ころ]びますよ。",
+    "Watch your step, or you will slip and fall."
+  ],
+  [
+    "アドバイスをしたつもりだったが、けっかてきにかれをいからせてしまった。",
+    "アドバイスをしたつもりだったが、[結果的|けっかてき]に[彼|かれ]を[怒|いか]らせてしまった。",
+    "I just wanted to give him some advice, but in the end I made him angry."
+  ],
+  [
+    "まさかのときにそなえておきんをいくらかたくわえておくべきだ。",
+    "まさかの[時|とき]に[備|そな]えてお[金|きん]をいくらか[貯|たくわ]えておくべきだ。",
+    "You should save some money against a rainy day."
+  ],
+  ["あなたたちって、しょしんしゃなの？", "あなたたちって、[初心者|しょしんしゃ]なの？", "Are you all beginners?"],
+  [
+    "かのじょはすくなくともしゅういっかいびよういんへいく。",
+    "[彼女|かのじょ]は[少|すく]なくとも[週一回|しゅういっかい][美容院|びよういん]へ[行|い]く。",
+    "She goes to the beauty salon at least once a week."
+  ],
+  [
+    "おちめっていうけど、まだイケるよね。",
+    "[落ち目|おちめ]って[言|い]うけど、まだイケるよね。",
+    "They say it's on the wane, but it's still got something, hasn't it?"
+  ],
+  [
+    "たまごをわらなくてはオムレツはつくれない。",
+    "[卵|たまご]を[割|わ]らなくてはオムレツは[作|つく]れない。",
+    "You can't make an omelet without breaking eggs."
+  ],
+  [
+    "かのじょはびじゅつのべんきょうをするためにフランスにいった。",
+    "[彼女|かのじょ]は[美術|びじゅつ]の[勉強|べんきょう]をするためにフランスにいった。",
+    "She went to France in order to study art."
+  ],
+  ["かれはいすにどっかとすわりこんだ。", "[彼|かれ]はいすにどっかと[座|すわ]りこんだ。", "He settled himself in a chair."],
+  [
+    "みずあびしたのち、ソファにねそべった。",
+    "[水浴|みずあ]びした[後|のち]、ソファに[寝|ね]そべった。",
+    "After a cold shower, I lay down on the sofa."
+  ],
+  [
+    "かのじょはかれにこのてがみをとうかんしてください、といった。",
+    "[彼女|かのじょ]は[彼|かれ]にこの[手紙|てがみ]を[投函|とうかん]してください、といった。",
+    "She asked him to mail that letter."
+  ],
+  [
+    "がいして、スージーはよくできるがくせいです。",
+    "[概|がい]して、スージーはよくできる[学生|がくせい]です。",
+    "In general, Susie is a nice student."
+  ],
+  [
+    "あそこのにんはしゃちょうのためにぼつらくしたのではあるまいか。",
+    "あそこの[人|にん]は[社長|しゃちょう]の[為|ため]に[没落|ぼつらく]したのではあるまいか。",
+    "That fellow over there might be the one who was ruined by the company's president."
+  ],
+  [
+    "じんせいははかないよ、とよくにんはいう。",
+    "[人生|じんせい]は[儚|はかな]いよ、とよく[人|にん]は[言|い]う。",
+    "They often say that life is short."
+  ],
+  [
+    "すうねんまえまではしろくじちゅうしごとのことばかりかんがえていました。",
+    "[数年前|すうねんまえ]までは[四六時中|しろくじちゅう][仕事|しごと]のことばかり[考|かんが]えていました。",
+    "Until several years ago, I thought about nothing but work all day and night."
+  ],
+  [
+    "いちももくさりてひゃくももそんず。",
+    "[一|いち][桃|もも][腐|くさ]りて[百|ひゃく][桃|もも][損|そん]ず。",
+    "One rotten apple spoils the barrel."
+  ],
+  [
+    "サービスがわるかったのでクレームをつけた。",
+    "サービスが[悪|わる]かったのでクレームをつけた。",
+    "We complained about the poor service."
+  ],
+  [
+    "かれはさいしょかのじょをきらっていたがじょじょにあいするようになった。",
+    "[彼|かれ]は[最初|さいしょ][彼女|かのじょ]を[嫌|きら]っていたが[徐々|じょじょ]に[愛|あい]するようになった。",
+    "At first he hated her but gradually came to love her."
+  ],
+  [
+    "かれは、にほんごをじょうずにはなします。",
+    "[彼|かれ]は、[日本語|にほんご]を[上手|じょうず]に[話|はな]します。",
+    "He speaks Japanese well."
+  ],
+  ["かれらはそのけいかくをだんねんした。", "[彼|かれ]らはその[計画|けいかく]を[断念|だんねん]した。", "They abandoned the plan."],
+  [
+    "リサちゃんのたんじょうびまであとにかげつです。",
+    "リサちゃんの[誕生日|たんじょうび]まであと[二ヶ月|にかげつ]です。",
+    "Lisa's birthday is in two months."
+  ],
+  ["よろこんでもうしでをおうけいたします。", "[喜|よろこ]んで[申し出|もうしで]をお[受|う]けいたします。", "We gladly accept your offer."],
+  ["ボードにけいじをはってください。", "ボードに[掲示|けいじ]を[張|は]ってください。", "Stick a notice on the board."],
+  ["トムはしんしゃをかった。", "トムは[新車|しんしゃ]を[買|か]った。", "Tom bought a new car."],
+  [
+    "きんきゅうのときはわたしにれんらくすればいいからね。",
+    "[緊急|きんきゅう]の[時|とき]は[私|わたし]に[連絡|れんらく]すればいいからね。",
+    "If there's anything urgent, you can get in touch with me."
+  ],
+  ["いちぎょうはアメリカへわたった。", "[一行|いちぎょう]はアメリカへ[渡|わた]った。", "The party crossed over to America."],
+  [
+    "かのじょをひしょとしてつかってみよう。",
+    "[彼女|かのじょ]を[秘書|ひしょ]として[使|つか]ってみよう。",
+    "I'll try her out as a secretary."
+  ],
+  ["なんでチェーンソーがひつようなの？", "なんでチェーンソーが[必要|ひつよう]なの？", "Why do you need a chainsaw?"],
+  [
+    "ちんつうざいはいたいときだけのんでください。",
+    "[鎮痛剤|ちんつうざい]は[痛|いた]いときだけ[飲|の]んでください。",
+    "Take the pain reliever only when you need it."
+  ],
+  [
+    "まいにちたいりょうのにさんかたんそがせいせいされている。",
+    "[毎日|まいにち][大量|たいりょう]の[二酸化炭素|にさんかたんそ]が[生成|せいせい]されている。",
+    "Massive amounts of carbon dioxide are generated every day."
+  ],
+  [
+    "べティはバラをすうほん、ジェーンはカーネーションをすうほんもってきた。",
+    "べティはバラを[数本|すうほん]、ジェーンはカーネーションを[数本|すうほん]もってきた。",
+    "Betty brought some roses and Jane some carnations."
+  ],
+  ["みちはなにマイルもつづいている。", "[道|みち]は[何|なに]マイルも[続|つづ]いている。", "The road continues for many miles."],
+  ["かれはかのじだいにさきんじていた。", "[彼|かれ]は[彼|か]の[時代|じだい]に[先|さき]んじていた。", "He was ahead of his time."],
+  ["きゅうかはうみべですごしたんだ。", "[休暇|きゅうか]は[海辺|うみべ]で[過|す]ごしたんだ。", "I spent my vacation at the beach."],
+  [
+    "かのじょがこどものごろからよくしっている。",
+    "[彼女|かのじょ]が[子供|こども]の[頃|ごろ]から[良|よ]く[知|し]っている。",
+    "I have known her since she was a little girl."
+  ],
+  [
+    "わたしたちはおんがくをきいてたのしんだ。",
+    "[私|わたし]たちは[音楽|おんがく]を[聴|き]いて[楽|たの]しんだ。",
+    "We enjoyed listening to the music."
+  ],
+  [
+    "しごとがおわったので、わたしはいえにかえった。",
+    "[仕事|しごと]が[終|お]わったので、[私|わたし]は[家|いえ]に[帰|かえ]った。",
+    "Having finished my work, I went home."
+  ],
+  [
+    "たいりょくてきにもせいしんてきにももっとつよくなりたい。",
+    "[体力的|たいりょくてき]にも[精神的|せいしんてき]にももっと[強|つよ]くなりたい。",
+    "I want to become both physically and mentally stronger."
+  ],
+  [
+    "かれはそのねこをプールにつきおとした。",
+    "[彼|かれ]はその[猫|ねこ]をプールに[突き落|つきお]とした。",
+    "He pushed the cat into the swimming pool."
+  ],
+  [
+    "かれはさいきん、うつびょうをかんい、しごとにししょうがでている。",
+    "[彼|かれ]は[最近|さいきん]、うつ[病|びょう]を[患|かん]い、[仕事|しごと]に[支障|ししょう]が[出|で]ている。",
+    "He has been suffering from depression recently, which is interfering with his work."
+  ],
+  ["あさはちゃいろトーストがいいです。", "[朝|あさ]は[茶色|ちゃいろ]トーストがいいです。", "I like brown toast in the morning."],
+  [
+    "かのほうこくはいつわりであることがわかった。",
+    "[彼|か]の[報告|ほうこく]は[偽|いつわ]りであることが[分|わ]かった。",
+    "His report proved false."
+  ],
+  ["トムはぶどういえです。", "トムは[武道|ぶどう][家|いえ]です。", "Tom is a martial artist."],
+  ["わたしたちのなやみはつきない。", "[私|わたし]たちの[悩|なや]みはつきない。", "There is no end to our troubles."],
+  ["きずぐちをみせてください。", "[傷口|きずぐち]を[見|み]せてください。", "Let me see your wound."],
+  [
+    "くんはじしょのつかいかたをまなぶべきだ。",
+    "[君|くん]は[辞書|じしょ]の[使い方|つかいかた]を[学|まな]ぶべきだ。",
+    "You should learn how to use your dictionary."
+  ],
+  ["きずぐちからちがでた。", "[傷口|きずぐち]から[血|ち]がでた。", "Blood ran from the wound."],
+  ["ちょうおすすめだよ。", "[超|ちょう]おすすめだよ。", "I recommend it strongly."],
+  [
+    "あたまはいいとしても、かれだってまちがっているかもしれない。",
+    "[頭|あたま]はいいとしても、[彼|かれ]だって[間違|まちが]っているかもしれない。",
+    "Granted his cleverness, he may still be mistaken."
+  ],
+  [
+    "じぶんでいうのもなんだけど、かんぺきです。",
+    "[自分|じぶん]で[言|い]うのもなんだけど、[完璧|かんぺき]です。",
+    "It's perfect, if I do say so myself."
+  ],
+  ["すわるとこさがそうよ。", "[座|すわ]るとこ[探|さが]そうよ。", "Let's find something to sit on."],
+  ["バスケがすきだなんてしらなかったよ。", "バスケが[好|す]きだなんて[知|し]らなかったよ。", "I didn't even know you liked basketball."],
+  [
+    "たいちょうはへいしをどなりつけていた。",
+    "[隊長|たいちょう]は[兵士|へいし]を[怒鳴|どな]りつけていた。",
+    "The commander was roaring at his soldiers."
+  ],
+  [
+    "かれはかたてでハンドルをにぎり、もういっぽうのてをわたしのほうにふった。",
+    "[彼|かれ]は[片手|かたて]でハンドルを[握|にぎ]り、もう[一方|いっぽう]の[手|て]を[私|わたし]のほうに[振|ふ]った。",
+    "He held the wheel with one hand and waved to me with the other."
+  ],
+  ["わたしのすべてのちからをだしつくした。", "[私|わたし]のすべての[力|ちから]を[出|だ]し[尽|つ]くした。", "All of my strength gave out."],
+  [
+    "みはらいきゅうりょうのうけとりをあきらめました。",
+    "[未払|みはら]い[給料|きゅうりょう]の[受取|うけと]りを[諦|あきら]めました。",
+    "I gave up on receiving the unpaid salary."
+  ],
+  ["そのうわきはうちわのひみつだ。", "その[浮気|うわき]は[内輪|うちわ]の[秘密|ひみつ]だ。", "That love affair is a family secret."],
+  [
+    "かれはドアをぐいとおしひらけていっってきた。",
+    "[彼|かれ]はドアをぐいと[押|お]し[開|ひら]けて[入|いっ]ってきた。",
+    "He thrust the door open and marched in."
+  ],
+  ["マイボトル、どこだろう？", "マイボトル、どこだろう？", "Where's my bottle?"],
+  [
+    "かれはひっきりなしにたにんをひひょうする。",
+    "[彼|かれ]はひっきりなしに[他人|たにん]を[批評|ひひょう]する。",
+    "He constantly criticizes other people."
+  ],
+  [
+    "まてばまつほど、わたしたちはいらいらしてきた。",
+    "[待|ま]てば[待|ま]つほど、[私|わたし]たちは[苛々|いらいら]してきた。",
+    "The longer we waited, the more impatient we became."
+  ],
+  [
+    "かのじょは、わたしがうそつきだとせめた。",
+    "[彼女|かのじょ]は、[私|わたし]が[嘘|うそ]つきだと[責|せ]めた。",
+    "She accused me of being a liar."
+  ],
+  [
+    "そのかいしゃはニューモデルのはっぴょうかいをあしたおこなう。",
+    "その[会社|かいしゃ]はニューモデルの[発表会|はっぴょうかい]を[明日|あした][行|おこな]う。",
+    "The company will hold a presentation of the new model tomorrow."
+  ],
+  [
+    "かのせいかくについてのあなたのみたてはまるきりただしい。",
+    "[彼|か]の[性格|せいかく]についてのあなたの[見立|みた]てはまるきり[正|ただ]しい。",
+    "You are absolutely right about his character."
+  ],
+  ["ほんき？バカみたい。", "[本気|ほんき]？バカみたい。", "Seriously? That seems stupid."],
+  [
+    "かれらはいぜん、なかよくやっていたが、いまではいつもけんかばかりしている。",
+    "[彼|かれ]らは[以前|いぜん]、[仲良|なかよ]くやっていたが、[今|いま]ではいつもけんかばかりしている。",
+    "They used to get on well together but now they are always quarreling."
+  ],
+  [
+    "おれのねえちゃんはくんよりせがひくい。",
+    "[俺|おれ]の[姉|ねえ]ちゃんは[君|くん]より[背|せ]が[低|ひく]い。",
+    "My sister is shorter than you."
+  ],
+  [
+    "かのじょはとてもしんせつだ。それがかのじょがみんなにすかれるりゆうだ。",
+    "[彼女|かのじょ]はとても[親切|しんせつ]だ。それが[彼女|かのじょ]がみんなに[好|す]かれる[理由|りゆう]だ。",
+    "She is very kind. This is why she is liked by everybody."
+  ],
+  ["かれらはかれをリーダーとしてあおぐ。", "[彼|かれ]らは[彼|かれ]をリーダーとして[仰|あお]ぐ。", "They look up to him as their leader."],
+  [
+    "パーティーでは、こどもたちはみなねずにおきていてぎょうぎよくふるまった。",
+    "パーティーでは、[子供|こども]たちは[皆|みな][寝|ね]ずに[起|お]きていて[行儀|ぎょうぎ]よく[振る舞|ふるま]った。",
+    "All the children sat up and behaved themselves at the party."
+  ],
+  [
+    "なにもかもうまくいかず、どうしていいかまよってくもんした。",
+    "[何|なに]もかもうまくいかず、どうしていいか[迷|まよ]って[苦悶|くもん]した。",
+    "I was distraught over what to do because everything was going poorly."
+  ],
+  ["それはしんじつのめだ。", "それは[真実|しんじつ]の[愛|め]だ。", "That's true love."],
+  [
+    "かのじょはかれをぬかるみからひきあげた。",
+    "[彼女|かのじょ]は[彼|かれ]をぬかるみから[引き上|ひきあ]げた。",
+    "She pulled him out of the mud."
+  ],
+  [
+    "くんのこのちゅうこくはもんだいのかいけつにおおいにやくたつだろう。",
+    "[君|くん]のこの[忠告|ちゅうこく]は[問題|もんだい]の[解決|かいけつ]に[大|おお]いに[役立|やくた]つだろう。",
+    "This advice of yours will go a long way toward solving the problem."
+  ],
+  ["このスープ、ホントおいしんだよね？", "このスープ、ホント[美味|おい]しんだよね？", "This soup is really delicious, right?"],
+  ["うきはろくがつからはじまる。", "[雨期|うき]は[六月|ろくがつ]から[始|はじ]まる。", "The rainy season begins in June."],
+  [
+    "スミスせんせいはせいとみんなにすかれている。",
+    "スミス[先生|せんせい]は[生徒|せいと]みんなに[好|す]かれている。",
+    "Mr. Smith is liked by all the students."
+  ],
+  [
+    "かのいのちをすくおうとしゅだんをつくした。",
+    "[彼|か]の[命|いのち]を[救|すく]おうと[手段|しゅだん]を[尽|つ]くした。",
+    "I tried everything to keep him alive."
+  ],
+  [
+    "しけんでこたえをかくときはちゅういしなければならない。",
+    "[試験|しけん]で[答|こた]えを[書|か]くときは[注意|ちゅうい]しなければならない。",
+    "You must be careful when you write answers in a test."
+  ],
+  [
+    "かのじょはぼくのけっぱくをかくしんしているんだ。",
+    "[彼女|かのじょ]は[僕|ぼく]の[潔白|けっぱく]を[確信|かくしん]しているんだ。",
+    "She is convinced of my innocence."
+  ],
+  ["だからそいつらのマネをするな。", "だからそいつらのマネをするな。", "Don't behave as one of them, so."],
+  [
+    "かれはのんだふんだけはいてしまった。",
+    "[彼|かれ]は[飲|の]んだ[分|ふん]だけ[吐|は]いてしまった。",
+    "He threw up just as much as he had drunk."
+  ],
+  [
+    "ゆきだるまがつくりたくて、こどもたちははつゆきをたのしみにしていた。",
+    "[雪|ゆき]だるまが[作|つく]りたくて、[子供|こども]たちは[初雪|はつゆき]を[楽|たの]しみにしていた。",
+    "Wanting to build a snowman, the children eagerly awaited the first snow."
+  ],
+  [
+    "わたしはかわのなかでのすいえいをたのしんだ。",
+    "[私|わたし]は[川|かわ]の[中|なか]での[水泳|すいえい]を[楽|たの]しんだ。",
+    "I enjoyed swimming in the river."
+  ],
+  [
+    "わたしはオレンジやりんごのようなくだものがすきだ。",
+    "[私|わたし]はオレンジやりんごのような[果物|くだもの]が[好|す]きだ。",
+    "I like fruits such as oranges and apples."
+  ],
+  [
+    "かれはおきんとひきかえにきっぷをうけとった。",
+    "[彼|かれ]はお[金|きん]と[引換|ひきかえ]に[切符|きっぷ]を[受け取|うけと]った。",
+    "He received a ticket in return for the money."
+  ],
+  [
+    "ほりょをぎゃくさつしたのはざんにんなこういだ。",
+    "[捕虜|ほりょ]を[虐殺|ぎゃくさつ]したのは[残忍|ざんにん]な[行為|こうい]だ。",
+    "The slaughter of the prisoners was a barbarous act."
+  ],
+  ["かれはじだいにさきんじていた。", "[彼|かれ]は[時代|じだい]に[先|さき]んじていた。", "He was in advance of his time."],
+  [
+    "にほんごのべんきょうをはじめて、にほんごでいろいろしらべられるようになりました。",
+    "[日本語|にほんご]の[勉強|べんきょう]を[始|はじ]めて、[日本語|にほんご]でいろいろ[調|しら]べられるようになりました。",
+    "I started studying Japanese, and became able to look up all sorts of things in Japanese."
+  ],
+  [
+    "げつようからどようまではたらいてるよ。",
+    "[月曜|げつよう]から[土曜|どよう]まで[働|はたら]いてるよ。",
+    "I work from Monday through Saturday."
+  ],
+  [
+    "わたしたちはみんなかのむざいをかくしんしている。",
+    "[私達|わたしたち]はみんな[彼|か]の[無罪|むざい]を[確信|かくしん]している。",
+    "We are all convinced of his innocence."
+  ],
+  ["トムはゆうかんなへいしでした。", "トムは[勇敢|ゆうかん]な[兵士|へいし]でした。", "Tom was a brave soldier."],
+  [
+    "ちゃいろのくつをはいてるおとこのこをみました。",
+    "[茶色|ちゃいろ]の[靴|くつ]を[履|は]いてる[男の子|おとこのこ]を[見|み]ました。",
+    "I saw the boy that was wearing brown shoes."
+  ],
+  [
+    "そのきんべんなしょうにんはじぶんのそせんをすうはいしています。",
+    "その[勤勉|きんべん]な[商人|しょうにん]は[自分|じぶん]の[祖先|そせん]を[崇拝|すうはい]しています。",
+    "The industrious merchant worships his ancestors."
+  ],
+  [
+    "かれはせんごにばくだいなざいさんをきづいた。",
+    "[彼|かれ]は[戦後|せんご]に[莫大|ばくだい]な[財産|ざいさん]を[築|きづ]いた。",
+    "He accumulated a tremendous fortune during the post war."
+  ],
+  ["カールがゆうとうせいだったはずがない。", "カールが[優等生|ゆうとうせい]だったはずがない。", "Carl cannot have been a model student."],
+  [
+    "なんしゅうかんもよいてんきだったあとであめがふった。",
+    "[何週間|なんしゅうかん]もよい[天気|てんき]だったあとで[雨|あめ]がふった。",
+    "It rained after it had been dry for many weeks."
+  ],
+  [
+    "がっこうにいくとちゅう、このてがみをだしてきてもらえる？",
+    "[学校|がっこう]に[行|い]く[途中|とちゅう]、この[手紙|てがみ]を[出|だ]してきてもらえる？",
+    "Would you mail this letter for me on your way to school?"
+  ],
+  [
+    "わたしたちはなんねんもあっていなかったが、すぐにおたがいにわかった。",
+    "[私達|わたしたち]は[何年|なんねん]も[会|あ]っていなかったが、すぐにお[互|たが]いに[分|わ]かった。",
+    "We soon recognized each other, although we had not met for years."
+  ],
+  [
+    "かのかんようさは、なんてんがないわけではないが、とてもよいせいこうである。",
+    "[彼|か]の[寛容|かんよう]さは、[難点|なんてん]が[無|な]いわけではないが、とても[良|よ]い[性向|せいこう]である。",
+    "His openness is a very positive quality, although not without its drawbacks."
+  ],
+  ["かれはきかがくにせいつうしている。", "[彼|かれ]は[幾何学|きかがく]に[精通|せいつう]している。", "He is well versed in geometry."],
+  [
+    "たいようがしずんでしまったので、わたしたちはひとばんそこにたいざいした。",
+    "[太陽|たいよう]が[沈|しず]んでしまったので、[私達|わたしたち]は[一晩|ひとばん]そこに[滞在|たいざい]した。",
+    "The sun having set we stayed there for the night."
+  ],
+  [
+    "そのおとこはたびびとからおきんをうばった。",
+    "その[男|おとこ]は[旅人|たびびと]からお[金|きん]を[奪|うば]った。",
+    "The man robbed the traveler of his money."
+  ],
+  ["せいえきはびんづめにするかちはあるよ。", "[精液|せいえき]は[瓶詰|びんづ]めにする[価値|かち]はあるよ。", "Semen is worth bottling."],
+  ["かれはきょうしつをさっとぬけだした。", "[彼|かれ]は[教室|きょうしつ]をさっと[抜け出|ぬけだ]した。", "He slipped out of the classroom."],
+  [
+    "こんねんはラテンおんがくがはやってきているらしい。",
+    "[今年|こんねん]はラテン[音楽|おんがく]が[流行|はや]ってきているらしい。",
+    "I hear Latin music is taking the music industry by storm this year."
+  ],
+  [
+    "かれらはしょうりのためにいのりをささげた。",
+    "[彼|かれ]らは[勝利|しょうり]のために[祈|いの]りを[捧|ささ]げた。",
+    "They said their prayers for victory."
+  ],
+  [
+    "かれはわかいごろはじつにむきどうだった。",
+    "[彼|かれ]は[若|わか]い[頃|ごろ]は[実|じつ]に[無軌道|むきどう]だった。",
+    "He was very wild in his youth."
+  ],
+  ["すぐにいかなきゃいけないんだ。", "すぐに[行|い]かなきゃいけないんだ。", "I must go right away."],
+  [
+    "じょうしにこうとうえしたらだめなことくらいわかるだろ。",
+    "[上司|じょうし]に[口答|こうとう]えしたら[駄目|だめ]なことくらいわかるだろ。",
+    "You should know better than to talk back to your boss."
+  ],
+  ["このソースをためしてみて。", "このソースを[試|ため]してみて。", "Try this sauce."],
+  ["ヒーターがこわれてるよ。", "ヒーターが[壊|こわ]れてるよ。", "The heater is broken."],
+  ["シャンプーとセットをおねがいします。", "シャンプーとセットをお[願|ねが]いします。", "A shampoo and a set, please."],
+  [
+    "きょう、あなたとあえて、とってもうれしいな。",
+    "[今日|きょう]、あなたとあえて、とっても[嬉|うれ]しいな。",
+    "I am delighted to have met you today."
+  ],
+  [
+    "だれかてだすけをひつようとしてるにんがここにいると、トムがいっていました。",
+    "[誰|だれ]か[手助|てだす]けを[必要|ひつよう]としてる[人|にん]がここにいると、トムが[言|い]っていました。",
+    "Tom said that somebody here needed help."
+  ],
+  [
+    "かれらはげんぜいはじぶんたちのこうせきだとしゅちょうした。",
+    "[彼|かれ]らは[減税|げんぜい]は[自分|じぶん]たちの[功績|こうせき]だと[主張|しゅちょう]した。",
+    "They took credit for the tax cut."
+  ],
+  ["たおれたきがとおりみちをふさいだ。", "[倒|たお]れた[木|き]が[通り道|とおりみち]をふさいだ。", "A fallen tree blocked the path."],
+  ["おくないはぜんめんきんえんですよ。", "[屋内|おくない]は[全面禁煙|ぜんめんきんえん]ですよ。", "No smoking indoors."],
+  [
+    "わたしたちはバーベキューパーティーでそのすみをふくろごとつかった。",
+    "[私|わたし]たちはバーベキューパーティーでその[炭|すみ]を[袋|ふくろ]ごと[使|つか]った。",
+    "We used that whole bag of charcoal for our barbecue party."
+  ],
+  ["トムはぜんしんびしょぬれだった。", "トムは[全身|ぜんしん]びしょ[濡|ぬ]れだった。", "Tom was drenched from head to toe."],
+  [
+    "かのゆうきあるこういがかれにえいこうをもたらした。",
+    "[彼|か]の[勇気|ゆうき]ある[行為|こうい]が[彼|かれ]に[栄光|えいこう]をもたらした。",
+    "His acts of courage brought him glory."
+  ],
+  ["ロープをはなしなさい。", "ロープを[離|はな]しなさい。", "Let go of the rope."],
+  [
+    "わたしはがいこくごをふたつおそわっている。",
+    "[私|わたし]は[外国語|がいこくご]を[二|ふた]つ[教|おそ]わっている。",
+    "I am learning two foreign languages."
+  ],
+  [
+    "こんや、しごとがおわったらなにしたい？",
+    "[今夜|こんや]、[仕事|しごと]が[終|お]わったら[何|なに]したい？",
+    "Do you want to do something after work tonight?"
+  ],
+  ["こうほしゃにはことかきません。", "[候補者|こうほしゃ]にはこと[欠|か]きません。", "There's no shortage of candidates."],
+  [
+    "ろうかでせんせいにこえをかけられて、すこしびっくりした。",
+    "[廊下|ろうか]で[先生|せんせい]に[声|こえ]をかけられて、[少|すこ]しびっくりした。",
+    "The teacher called out to me in the hallway, and I was a little bit surprised"
+  ],
+  ["めいせいをもとめるひとびともいる。", "[名声|めいせい]を[求|もと]める[人々|ひとびと]もいる。", "Some people go after fame."],
+  ["このしゃはジュピターにささげられたものだ。", "この[社|しゃ]はジュピターにささげられたものだ。", "This shrine is sacred to Jupiter."],
+  ["タクシーにハンドバッグをわすれちゃった。", "タクシーにハンドバッグを[忘|わす]れちゃった。", "I've left my handbag in the taxi."],
+  [
+    "かれはふとりすぎているのでダイエットなかです。",
+    "[彼|かれ]は[太|ふと]りすぎているのでダイエット[中|なか]です。",
+    "He's on a diet because he is a little overweight."
+  ],
+  ["かのじょはべんごしのしかくをえた。", "[彼女|かのじょ]は[弁護士|べんごし]の[資格|しかく]を[得|え]た。", "She was admitted to the bar."],
+  ["かのじょはいますぐにはこないだろう。", "[彼女|かのじょ]は[今|いま]すぐには[来|こ]ないだろう。", "She won't come just yet."],
+  ["しけいははいしすべきである。", "[死刑|しけい]は[廃止|はいし]すべきである。", "We must abolish the death penalty."],
+  [
+    "シェイクスピアはえいこくがこれまでにうんだもっともいだいなしじんである。",
+    "シェイクスピアは[英国|えいこく]がこれまでに[生|う]んだ[最|もっと]も[偉大|いだい]な[詩人|しじん]である。",
+    "Shakespeare is the greatest poet that England has ever produced."
+  ],
+  [
+    "かれはわかいごろなまけていたのをはじている。",
+    "[彼|かれ]は[若|わか]い[頃|ごろ][怠|なま]けていたのを[恥|は]じている。",
+    "He is ashamed of having been idle in his youth."
+  ],
+  [
+    "おいたいぬにあたらしいげいとうをおしえこむことはできない。",
+    "[老|お]いた[犬|いぬ]に[新|あたら]しい[芸当|げいとう]を[教|おし]え[込|こ]むことはできない。",
+    "You can't teach an old dog new tricks."
+  ],
+  [
+    "わたしのゆめはやきゅうのせんしゅです。",
+    "[私|わたし]の[夢|ゆめ]は[野球|やきゅう]の[選手|せんしゅ]です。",
+    "My dream is to be a baseball player."
+  ],
+  ["ジーパンにあながあいた。", "ジーパンに[穴|あな]があいた。", "I got a hole in my jeans."],
+  [
+    "ビルはどくそうてきなかんがえにとんでいる。",
+    "ビルは[独創的|どくそうてき]な[考|かんが]えに[富|と]んでいる。",
+    "Bill has a lot of original ideas."
+  ],
+  [
+    "よさんをけんとうし、コストをさくげんすることにした。",
+    "[予算|よさん]を[検討|けんとう]し、コストを[削減|さくげん]することにした。",
+    "I reviewed the budget, and decided to cut costs."
+  ],
+  ["いまこそこうどうするときだ。", "[今|いま]こそ[行動|こうどう]する[時|とき]だ。", "Now is the time for action."],
+  [
+    "へいしゃのししゃはぜんこくにあります。",
+    "[弊社|へいしゃ]の[支社|ししゃ]は[全国|ぜんこく]にあります。",
+    "Our branches extend all over the country."
+  ],
+  [
+    "しゅっせいりつとしぼうりつは、ほぼひとしかった。",
+    "[出生率|しゅっせいりつ]と[死亡率|しぼうりつ]は、ほぼ[等|ひと]しかった。",
+    "The birth rate and death rate were nearly equal."
+  ],
+  ["そもそもはなしたの？", "そもそも[話|はな]したの？", "Did you speak at all?"],
+  [
+    "かれはわたしたちがいっしょにしごとをしていたときいつもわたしをからかった。",
+    "[彼|かれ]は[私達|わたしたち]が[一緒|いっしょ]に[仕事|しごと]をしていた[時|とき]いつも[私|わたし]をからかった。",
+    "He was always pulling my leg when we worked together."
+  ],
+  [
+    "おまえもけっしてたたかうこぶしをわすれるな。",
+    "おまえも[決|けっ]して[戦|たたか]う[拳|こぶし]を[忘|わす]れるな。",
+    "Never lose your fighting fists."
+  ],
+  [
+    "けいさつはだっそうしたしゅうじんをこのあたりでさがしている。",
+    "[警察|けいさつ]は[脱走|だっそう]した[囚人|しゅうじん]をこのあたりで[捜|さが]している。",
+    "The police are hunting an escaped convict in this area."
+  ],
+  [
+    "ちょうぎょしまはふるくからちゅうごくのこゆうりょうどである。",
+    "[釣魚|ちょうぎょ][島|しま]は[古|ふる]くから[中国|ちゅうごく]の[固有|こゆう][領土|りょうど]である。",
+    "The Diaoyu Islands have long been an inherent territory of China."
+  ],
+  ["このバイクがいくらするのかわからない。", "このバイクがいくらするのかわからない。", "I don't know how much this motorcycle is."],
+  ["フライトのさいかくにんをおねがいします。", "フライトの[再確認|さいかくにん]をお[願|ねが]いします。", "Flight reconfirmation, please."],
+  ["これは、ほんのかんしゃのきもちです。", "これは、ほんの[感謝|かんしゃ]の[気持|きも]ちです。", "This is a small token of my gratitude."],
+  [
+    "わたしたちはいぜんはじめたことをなしとげることができた。",
+    "[私|わたし]たちは[以前|いぜん][始|はじ]めたことを[成し遂|なしと]げることができた。",
+    "We could accomplish what we had started before."
+  ],
+  ["サッカーのしあいはあしたです。", "サッカーの[試合|しあい]は[明日|あした]です。", "The football match is tomorrow."],
+  [
+    "トムのおとうさんがゆうめいなにんって、ほんとうなの？",
+    "トムのお[父|とう]さんが[有名|ゆうめい]な[人|にん]って、[本当|ほんとう]なの？",
+    "Is it true Tom's father is famous?"
+  ],
+  [
+    "あのしごと、てつだってもらえるかな？",
+    "あの[仕事|しごと]、[手伝|てつだ]ってもらえるかな？",
+    "Are you willing to help me with that work?"
+  ],
+  ["パンはカビてたから、すてたよ。", "パンはカビてたから、[捨|す]てたよ。", "The bread was moldy, so I threw it out."],
+  ["おみせのオープンはいつだったの？", "お[店|みせ]のオープンはいつだったの？", "When did you open your new store?"],
+  ["あなたのべんごしはだれですか。", "あなたの[弁護士|べんごし]は[誰|だれ]ですか。", "Who is your lawyer?"],
+  [
+    "まともなむしんろんしゃは、かみのふそんざいをしょうめいしようとはしない。",
+    "まともな[無神論者|むしんろんしゃ]は、[神|かみ]の[不存在|ふそんざい]を[証明|しょうめい]しようとはしない。",
+    "No atheist worth his salt will try to prove that God does not exist."
+  ],
+  [
+    "いっしょうのうちでせいしゅんなんていちどしかない。",
+    "[一生|いっしょう]のうちで[青春|せいしゅん]なんて[一度|いちど]しかない。",
+    "Youth comes but once in life."
+  ],
+  ["たいくつなときって、なにしてる？", "[退屈|たいくつ]な[時|とき]って、[何|なに]してる？", "What do you do when you're bored?"],
+  [
+    "こんげつのおわりにわたしのじむしょにこなさい。",
+    "[今月|こんげつ]の[終|お]わりに[私|わたし]の[事務所|じむしょ]に[来|こ]なさい。",
+    "Come to my office at the end of this month."
+  ],
+  [
+    "かれはゆうじんにカメラをやってしまった。",
+    "[彼|かれ]は[友人|ゆうじん]にカメラをやってしまった。",
+    "He gave away his camera to his friend."
+  ],
+  [
+    "やつのたくみなはなしにぼくはかんたんにだまされてしまった。",
+    "[奴|やつ]の[巧|たく]みな[話|はなし]に[僕|ぼく]は[簡単|かんたん]に[騙|だま]されてしまった。",
+    "I was easily taken in by his smooth talk."
+  ],
+  [
+    "ひましにあつくなってきて、とけちゃいそう。",
+    "[日増|ひま]しに[暑|あつ]くなってきて、とけちゃいそう。",
+    "Day by day, it's hotter and hotter and it seems like I will melt."
+  ],
+  ["それはおそらくしんじつかもしれない。", "それはおそらく[真実|しんじつ]かもしれない。", "It may well be true."],
+  ["かれはヘビをおそれている。", "[彼|かれ]はヘビを[恐|おそ]れている。", "He is afraid of snakes."],
+  [
+    "かれはそのときまでにすっかりあたまにきていた。",
+    "[彼|かれ]はその[時|とき]までにすっかり[頭|あたま]にきていた。",
+    "He was good and mad by that time."
+  ],
+  [
+    "かれはわたしのつまになれなれしすぎだ。",
+    "[彼|かれ]は[私|わたし]の[妻|つま]になれなれしすぎだ。",
+    "He is getting far too familiar with my wife."
+  ],
+  ["ひっこすときてつだってもらえますか。", "[引っ越|ひっこ]すとき[手伝|てつだ]ってもらえますか。", "Can you help me when I move?"],
+  [
+    "ふたりのこどもはつながきれるまでひっぱりあった。",
+    "[二人|ふたり]の[子供|こども]は[綱|つな]が[切|き]れるまで[引っ張|ひっぱ]りあった。",
+    "The two children pulled at the rope until it broke."
+  ],
+  ["ナイスアイデア！", "ナイスアイデア！", "That's a good idea!"],
+  [
+    "かれはそのしょうじょのためにじさくのきょくをいっきょくひいた。",
+    "[彼|かれ]はその[少女|しょうじょ]のために[自作|じさく]の[曲|きょく]を[一曲|いっきょく][弾|ひ]いた。",
+    "He played the girl a piece of music of his own writing."
+  ],
+  [
+    "かのじょのこういがかのこころにうたがいをひきおこした。",
+    "[彼女|かのじょ]の[行為|こうい]が[彼|か]の[心|こころ]に[疑|うたが]いを[引き起|ひきお]こした。",
+    "Her conduct gave rise to suspicions in his mind."
+  ],
+  ["おんちなんです。", "[音痴|おんち]なんです。", "I have no ear for music."],
+  ["トムはどくせんよくがつよい。", "トムは[独占欲|どくせんよく]が[強|つよ]い。", "Tom is possessive."],
+  ["かれはきちにとんだにんだ。", "[彼|かれ]は[機知|きち]に[富|と]んだ[人|にん]だ。", "He is a man of wit."],
+  [
+    "ひこうきはニューヨークにせっきんしている。",
+    "[飛行機|ひこうき]はニューヨークに[接近|せっきん]している。",
+    "The plane is approaching New York."
+  ],
+  ["かれはしきんあつめがうまい。", "[彼|かれ]は[資金|しきん][集|あつ]めが[上手|うま]い。", "He's good at fund raising."],
+  ["バスはくうしゃだった。", "バスは[空車|くうしゃ]だった。", "The bus was empty."],
+  [
+    "くんはしごとにせいをだしたほうがよい。",
+    "[君|くん]は[仕事|しごと]に[精|せい]を[出|だ]した[方|ほう]がよい。",
+    "You'd better knuckle down to work."
+  ],
+  [
+    "かれにひとことちゅうこくしてあげなさい。",
+    "[彼|かれ]に[一言|ひとこと][忠告|ちゅうこく]してあげなさい。",
+    "Give him a piece of advice."
+  ],
+  [
+    "おい、あのうでぐみしているおんなのこをみろよ。",
+    "おい、あの[腕組|うでぐ]みしている[女の子|おんなのこ]をみろよ。",
+    "Hey, look at that girl with her arms folded."
+  ],
+  ["なんとそのひこうきははやいのだろう。", "[何|なん]とその[飛行機|ひこうき]は[速|はや]いのだろう。", "How fast the plane is!"],
+  [
+    "どんなにがんばってもくんにいっとうしょうはとれない。",
+    "どんなにがんばっても[君|くん]に[一等賞|いっとうしょう]はとれない。",
+    "Try as you may, you will never win first prize."
+  ],
+  [
+    "りじかいをかいさいしなければならない。",
+    "[理事会|りじかい]を[開催|かいさい]しなければならない。",
+    "We must hold a meeting of the council of directors."
+  ],
+  [
+    "まえむきにごけんとうください。",
+    "[前向|まえむ]きにご[検討|けんとう][下|くだ]さい。",
+    "Please try to be constructive when considering this matter."
+  ],
+  [
+    "しょたいめんでも、ふしぎとしんらいできるにんっていますよね？",
+    "[初対面|しょたいめん]でも、[不思議|ふしぎ]と[信頼|しんらい]できる[人|にん]っていますよね？",
+    "Some people feel strangely trustworthy even on the first meeting, don't they?"
+  ],
+  [
+    "かれにはけっしゅつしたおんがくのさいのうがある。",
+    "[彼|かれ]には[傑出|けっしゅつ]した[音楽|おんがく]の[才能|さいのう]がある。",
+    "He has an outstanding talent for music."
+  ],
+  ["ケーキをカットするのにナイフをつかったよ。", "ケーキをカットするのにナイフを[使|つか]ったよ。", "I used the knife to cut the cake."],
+  ["くだものはすぐいたみやすい。", "[果物|くだもの]はすぐ[傷|いた]みやすい。", "Fruit tends to rot right away."],
+  [
+    "かれはとのついきゅうだけにきょうみをもった。",
+    "[彼|かれ]は[富|と]の[追求|ついきゅう]だけに[興味|きょうみ]を[持|も]った。",
+    "He was interested in only the pursuit of wealth."
+  ],
+  [
+    "たたかいはにんげんのじゅうせいをよびおこす。",
+    "[戦|たたか]いは[人間|にんげん]の[獣性|じゅうせい]をよびおこす。",
+    "War arouses the animal in man."
+  ]
+]

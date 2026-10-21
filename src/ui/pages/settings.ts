@@ -1,5 +1,5 @@
 import { THEMES } from '../../data/themes';
-import { CHOICES, languageLabel, scriptLabel } from '../../store/settings';
+import { CHOICES, kanjiLabel, languageLabel, scriptLabel } from '../../store/settings';
 import type { AppContext } from '../context';
 import { field, segmented } from '../controls';
 import { h, type Page } from '../dom';
@@ -83,6 +83,11 @@ export function settingsPage(ctx: AppContext): Page {
         'main speed',
         'the big number on the results screen. wpm counts letters like Monkeytype (5 letters per word), so you can compare with it. native counts kana or syllables per minute.',
         segmented(CHOICES.headline, s.headline, (v) => settings.set('headline', v)),
+      ),
+      field(
+        'kanji',
+        'how sentences with kanji look. furigana shows the kanji big with the kana you type above it (not while romaji hints are on). small kanji shows the kana big with the kanji small above it. kana only shows just kana.',
+        segmented(CHOICES.kanji, s.kanji, (v) => settings.set('kanji', v), kanjiLabel),
       ),
       field(
         'font',

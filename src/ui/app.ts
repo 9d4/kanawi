@@ -1,7 +1,19 @@
 import type { BankEntry, Language } from '../core/source';
 import { applyTheme, THEMES, themeById } from '../data/themes';
 import { HistoryStore } from '../store/history';
-import { CHOICES, languageLabel, scriptLabel, SOURCES, SettingsStore } from '../store/settings';
+import {
+  activeSet,
+  CHOICES,
+  kanjiLabel,
+  languageLabel,
+  scriptLabel,
+  SettingsStore,
+  setKey,
+  setLabel,
+  setsOf,
+  SOURCES,
+  type Settings,
+} from '../store/settings';
 import type { AppContext } from './context';
 import { h, type Page } from './dom';
 import { loadFont } from './fonts';
@@ -19,29 +31,47 @@ const ROUTES: Array<{ path: Route; label: string }> = [
   { path: '/about', label: 'about' },
 ];
 
-export async function mountApp(root: HTMLElement, loadBank: (language: Language) => Promise<readonly BankEntry[]>): Promise<void> {
+export async function mountApp(
+  root: HTMLElement,
+  loadBank: (language: Language, set: string) => Promise<readonly BankEntry[]>,
+): Promise<void> {
   const settings = new SettingsStore(THEMES.map((t) => t.id));
   const history = new HistoryStore();
   let paletteOpen = false;
   let page: Page | null = null;
-  const banks = new Map<Language, readonly BankEntry[]>();
-  const ensureBank = async (language: Language): Promise<void> => {
-    if (!banks.has(language)) banks.set(language, await loadBank(language));
+  const banks = new Map<string, readonly BankEntry[]>();
+  const keyOf = (s: Settings): string => setKey(s.language, activeSet(s));
+  const ensureBank = async (language: Language, set: string): Promise<void> => {
+    const key = setKey(language, set);
+    if (!banks.has(key)) banks.set(key, await loadBank(language, set));
   };
-  await ensureBank(settings.get().language);
+  const ensureCurrent = (): Promise<void> => ensureBank(settings.get().language, activeSet(settings.get()));
+  await ensureCurrent();
 
   const ctx: AppContext = {
     settings,
     history,
-    bank: () => banks.get(settings.get().language) ?? [],
+    bank: () => banks.get(keyOf(settings.get())) ?? [],
     setLanguage: async (language) => {
+      const s = settings.get();
       try {
-        await ensureBank(language);
+        await ensureBank(language, language === 'ja' ? s.jaSet : s.koSet);
       } catch {
         alert('Could not load the sentences for that language. Check your connection and try again.');
         return false;
       }
       settings.set('language', language);
+      return true;
+    },
+    setSet: async (id) => {
+      const language = settings.get().language;
+      try {
+        await ensureBank(language, id);
+      } catch {
+        alert('Could not load that sentence set. Check your connection and try again.');
+        return false;
+      }
+      (settings.set as (k: string, v: unknown) => void)(language === 'ja' ? 'jaSet' : 'koSet', id);
       return true;
     },
     navigate: (path) => {
@@ -123,12 +153,18 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
           ctx.navigate('/');
         },
       })),
+      ...setsOf(s.language).map((id) => ({
+        group: 'set',
+        title: s.language === 'ja' ? `${setLabel(id)} sentences` : `length ${id} of ${setsOf(s.language).length}`,
+        run: () => void ctx.setSet(id).then((ok) => ok && ctx.navigate('/')),
+      })),
       ...(s.language === 'ja' ? setting('script', 'script', scriptLabel) : []),
       ...setting('mode', 'mode', String),
       ...setting('sentences', 'count', String),
       ...setting('seconds', 'seconds', (v) => `${v}s`),
       ...setting('on mistake', 'onMistake', String),
       ...setting('main speed', 'headline', String),
+      ...(s.language === 'ja' ? setting('kanji', 'kanji', kanjiLabel) : []),
       ...setting('font', 'font', String),
       { group: 'toggle', title: 'show romaji', run: () => settings.set('showRomaji', !s.showRomaji) },
       ...THEMES.map((t) => ({
@@ -167,7 +203,7 @@ export async function mountApp(root: HTMLElement, loadBank: (language: Language)
   settings.subscribe(applyAppearance);
   // An import can switch language; make sure its sentences load, then redraw.
   settings.subscribe((s) => {
-    if (!banks.has(s.language)) void ensureBank(s.language).then(route, () => undefined);
+    if (!banks.has(keyOf(s))) void ensureCurrent().then(route, () => undefined);
   });
   applyAppearance();
   route();

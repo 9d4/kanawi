@@ -3,6 +3,8 @@ export interface Sentence {
   text: string;
   /** Original sentence with kanji, when known. */
   original?: string;
+  /** The original with furigana inline (see core/ruby.ts), when it has kanji. Readings follow the script setting. */
+  ruby?: string;
   /** English translation, when known. */
   english?: string;
 }

@@ -16,6 +16,13 @@ describe('createSupplier', () => {
     expect(first.size).toBe(3);
     expect(next().text).toBeTruthy();
   });
+  it('keeps the furigana and converts its script', () => {
+    const ruby: BankEntry[] = [['ほんをよむ。', '[本|ほん]を[読|よ]む。', 'Read a book.']];
+    const s = createSupplier({ source: 'sentences', script: 'katakana', bank: ruby, stats: () => ({}) })();
+    expect(s.text).toBe('ホンヲヨム。');
+    expect(s.original).toBe('本を読む。');
+    expect(s.ruby).toBe('[本|ホン]を[読|ヨ]む。');
+  });
   it('converts script', () => {
     expect(applyScript('かな。', 'katakana')).toBe('カナ。');
     expect(applyScript('カナ。', 'hiragana')).toBe('かな。');

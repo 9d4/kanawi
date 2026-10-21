@@ -5,9 +5,9 @@ import { mountApp } from './ui/app';
 
 const root = document.getElementById('app') as HTMLElement;
 
-// Sentences are the bulk of the download, so each language is its own chunk, loaded when needed.
-async function loadBank(language: Language): Promise<readonly BankEntry[]> {
-  const module = language === 'ko' ? await import('./data/sentences-ko.json') : await import('./data/sentences.json');
+// Sentences are the bulk of the download, so each set is its own small chunk, loaded when it is chosen.
+async function loadBank(language: Language, set: string): Promise<readonly BankEntry[]> {
+  const module = await import(`./data/sets/${language}-${set}.json`);
   return module.default as unknown as BankEntry[];
 }
 

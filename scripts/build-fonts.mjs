@@ -32,16 +32,20 @@ const FONTS = [
 
 const KOREAN = new Set(['noto-sans-kr', 'gothic-a1', 'noto-serif-kr', 'gaegu', 'nanum-pen-script', 'hi-melody']);
 
-function bankChars(file) {
+/** Every character in the sentence sets of one language (their file names start with ja- or ko-). */
+function bankChars(language) {
   const set = new Set();
-  for (const entry of JSON.parse(readFileSync(join(root, 'src', 'data', file), 'utf8'))) {
-    for (const text of entry.slice(0, 2)) for (const ch of text) set.add(ch.codePointAt(0));
+  const dir = join(root, 'src', 'data', 'sets');
+  for (const file of readdirSync(dir).filter((f) => f.startsWith(`${language}-`))) {
+    for (const entry of JSON.parse(readFileSync(join(dir, file), 'utf8'))) {
+      for (const text of entry.slice(0, 2)) for (const ch of text) set.add(ch.codePointAt(0));
+    }
   }
   return set;
 }
 
 function needed(korean) {
-  const set = bankChars(korean ? 'sentences-ko.json' : 'sentences.json');
+  const set = bankChars(korean ? 'ko' : 'ja');
   const add = (from, to) => {
     for (let c = from; c <= to; c++) set.add(c);
   };

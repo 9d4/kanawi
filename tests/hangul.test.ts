@@ -3,7 +3,7 @@ import { batchimDrill, hangulDrill, weakHangulDrill } from '../src/core/drills';
 import { compose, decompose, parseHangul } from '../src/core/hangul';
 import { Run } from '../src/core/run';
 import { createSupplier } from '../src/core/source';
-import koBank from '../src/data/sentences-ko.json';
+import { all } from './sets';
 
 const canonical = (text: string): string =>
   parseHangul(text)
@@ -127,7 +127,7 @@ describe('hangul drills', () => {
 });
 
 describe('korean sentence bank', () => {
-  const entries = koBank as unknown as Array<[string, string, string]>;
+  const entries = all('ko');
   it('is not empty', () => expect(entries.length).toBeGreaterThan(1000));
   it('every sentence can be typed completely with canonical and shortest spellings', () => {
     const failures: string[] = [];
