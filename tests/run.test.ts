@@ -61,23 +61,39 @@ describe('Run', () => {
     expect(run.wrongKeystrokes).toBe(0);
   });
 
-  it('backspace clears typed letters, then steps back a kana', () => {
-    const run = makeRun(['かな']);
-    type(run, 'k');
-    run.backspace();
-    expect(run.buf).toBe('');
-    type(run, 'ka');
-    expect(run.idx).toBe(1);
-    run.backspace();
-    expect(run.idx).toBe(0);
-  });
-
   it('ends a timed run when the clock runs out', () => {
     const run = makeRun(['かな'], { type: 'time', amount: 1 });
     run.press('k', 1000);
     expect(run.tick(1500)).toBe(false);
     expect(run.tick(2100)).toBe(true);
     expect(run.finished).toBe(true);
+  });
+});
+
+describe('backspace', () => {
+  it('steps back onto a wrong kana so it can be fixed', () => {
+    const run = makeRun(['かな']);
+    type(run, 'x'); // か typed wrong, moves on
+    expect(run.idx).toBe(1);
+    run.backspace();
+    expect(run.idx).toBe(0);
+    expect(run.status[0]).toBe('pending');
+  });
+
+  it('does not step back onto a correct kana', () => {
+    const run = makeRun(['かな']);
+    type(run, 'ka');
+    expect(run.idx).toBe(1);
+    run.backspace();
+    expect(run.idx).toBe(1);
+    expect(run.status[0]).toBe('correct');
+  });
+
+  it('still clears half-typed letters', () => {
+    const run = makeRun(['かな']);
+    type(run, 'k');
+    run.backspace();
+    expect(run.buf).toBe('');
   });
 });
 

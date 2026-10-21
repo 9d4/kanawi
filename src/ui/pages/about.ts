@@ -7,7 +7,7 @@ import { kanaGrid } from '../kanagrid';
 const SHORTCUTS: Array<[string, string]> = [
   ['tab, then enter', 'restart the test'],
   ['esc', 'open the command line (themes, modes, pages)'],
-  ['backspace', 'clear the letters you typed, then step back a kana'],
+  ['backspace', 'clear the letters you typed, then step back to a kana you got wrong (correct ones stay)'],
   ['enter', 'next test, when results are showing'],
 ];
 

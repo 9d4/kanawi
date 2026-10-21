@@ -63,12 +63,15 @@ export class Run {
     return this.feed(key, now - this.startedAt, now);
   }
 
-  /** Clears the typed letters, or steps back one kana when nothing is typed (continue mode only). */
+  /**
+   * Clears the typed letters, or steps back to the previous kana when nothing is typed (continue mode only).
+   * Like Monkeytype, it only steps back onto a kana that was wrong: correct ones are locked in.
+   */
   backspace(): void {
     if (this.finished) return;
     if (this.buf) {
       this.buf = '';
-    } else if (this.onMistake === 'continue' && this.idx > 0) {
+    } else if (this.onMistake === 'continue' && this.idx > 0 && this.status[this.idx - 1] === 'wrong') {
       this.idx--;
       this.status[this.idx] = 'pending';
     }
