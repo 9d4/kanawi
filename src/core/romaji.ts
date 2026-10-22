@@ -63,7 +63,9 @@ function parseAt(hira: string, disp: string, i: number): Unit & { len: number } 
     }
     if (SMALL_VOWELS.includes(n)) {
       const vowel = (SINGLE[n]?.[0] ?? '').slice(1);
-      return { len: 2, disp: disp.slice(i, i + 2), opts: single.map((o) => `${o}x${vowel}`) };
+      // A small vowel matching the one before it just stretches it, so the doubled vowel is accepted too (めぇ: mee).
+      const stretched = single.filter((o) => o.endsWith(vowel)).map((o) => o + vowel);
+      return { len: 2, disp: disp.slice(i, i + 2), opts: uniq([...single.map((o) => `${o}x${vowel}`), ...stretched]) };
     }
   }
   if (single) return { len: 1, disp: disp[i] as string, opts: [...single] };
@@ -71,11 +73,18 @@ function parseAt(hira: string, disp: string, i: number): Unit & { len: number } 
   return { len: 1, disp: raw, opts: [raw.toLowerCase()] };
 }
 
+/** The long-vowel mark repeats the vowel before it, so that vowel is accepted in place of the dash. */
+function lastVowels(prev: Unit | undefined): string[] {
+  if (!prev) return [];
+  return uniq(prev.opts.map((o) => o.slice(-1)).filter((ch) => 'aiueo'.includes(ch)));
+}
+
 export function parseKana(text: string): Unit[] {
   const hira = toHiragana(text);
   const units: Unit[] = [];
   for (let i = 0; i < hira.length;) {
     const { len, ...unit } = parseAt(hira, text, i);
+    if (hira[i] === 'ー') unit.opts = uniq([...unit.opts, ...lastVowels(units[units.length - 1])]);
     units.push(unit);
     i += len;
   }

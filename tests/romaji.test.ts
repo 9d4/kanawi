@@ -37,12 +37,24 @@ describe('parseKana', () => {
   });
 
   it('handles katakana, long vowel marks and loanword sounds', () => {
-    expect(opts('ラーメン')[1]).toEqual(['-']);
+    expect(opts('ラーメン')[1]).toEqual(['-', 'a']);
     expect(parseKana('ファン')[0]?.opts).toEqual(['fa']);
     expect(parseKana('パッシング').map((u) => u.disp)).toEqual(['パ', 'ッシ', 'ン', 'グ']);
   });
 
   it('maps punctuation to keyboard keys', () => {
     expect(opts('、。')).toEqual([[','], ['.']]);
+  });
+
+  it('lets the long-vowel mark be typed as the vowel before it', () => {
+    expect(opts('コーヒー')).toEqual([['ko'], ['-', 'o'], ['hi'], ['-', 'i']]);
+    expect(opts('シャー')[1]).toEqual(['-', 'a']);
+    expect(opts('ー')[0]).toEqual(['-']);
+  });
+
+  it('lets a small vowel that repeats the previous vowel be typed doubled', () => {
+    expect(opts('てめぇ')[1]).toEqual(['mexe', 'mee']);
+    expect(opts('あぁ')[0]).toEqual(['axa', 'aa']);
+    expect(opts('かぃ')[0]).toEqual(['kaxi']);
   });
 });
