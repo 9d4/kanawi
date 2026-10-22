@@ -689,8 +689,8 @@ export function testPage(ctx: AppContext): Page {
     const sentencesBefore = run.sentencesDone;
     const before = run.sentence;
     const outcome = run.press(key.toLowerCase(), performance.now());
+    if (run.started) document.body.classList.add('typing');
     if (!wasStarted && run.started) {
-      document.body.classList.add('typing');
       ticker = window.setInterval(() => {
         if (run.tick(performance.now())) finish();
         else paintLive();
