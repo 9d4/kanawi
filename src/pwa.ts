@@ -14,10 +14,25 @@ export const offlineReady: Promise<boolean> = new Promise((resolve) => {
   );
 });
 
+const UPDATE_CHECK_MS = 15 * 60 * 1000;
+
 /** Registers the service worker. A new version waits behind a toast, so a reload never cuts a test short. */
 export function registerOffline(): void {
   if (!offlineSupported) return;
   const update = registerSW({
+    onRegisteredSW(_url, registration) {
+      if (!registration) return;
+      // Long-lived tabs never reload on their own, so ask for a new version every so often and when the tab returns.
+      const check = (): void => {
+        if (!navigator.onLine || registration.installing) return;
+        void registration.update().catch(() => undefined);
+      };
+      window.setInterval(check, UPDATE_CHECK_MS);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') check();
+      });
+      window.addEventListener('online', check);
+    },
     onNeedRefresh() {
       const toast = h(
         'div',

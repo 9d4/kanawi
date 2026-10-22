@@ -25,15 +25,37 @@ kanawi is an installable PWA and works offline: a service worker (`vite-plugin-p
 
 ### Sentence data
 
-`npm run data` rebuilds `src/data/sets` and `src/data/gloss` from Tatoeba. Set it up once:
+`npm run data` rebuilds `src/data/sets` and `src/data/gloss` from Tatoeba.
 
 ```sh
+# one-time setup
 python3 -m venv scripts/.cache/venv
 scripts/.cache/venv/bin/pip install pykakasi sudachipy sudachidict_core kiwipiepy typesafe-sdk
+
+# rebuild (no API key needed)
+npm run data
+
+# add readings for new sentences: Jev needs a key from console.typesafe.ai
+# (without one, unseen words keep the rule-based reading)
+export TYPESAFE_API_KEY=...
+npm run data          # then commit scripts/readings-cache.json
+
+# check how one sentence is read and what Jev answers (writes nothing)
+scripts/.cache/venv/bin/python scripts/build_sentences.py \
+  --sentence "君に会いたい。" --english "I want to see you."
 ```
 
-Kanji readings come from Sudachi plus a few rules (`READING_OVERRIDES` in `scripts/build_sentences.py` wins over everything). Where the candidates disagree, [Jev](https://docs.typesafe.ai) picks the reading from the whole sentence. Its answers are cached in `scripts/readings-cache.json`, which is committed, so a normal rebuild needs no API key. To ask about new sentences, export `TYPESAFE_API_KEY` (from console.typesafe.ai) before `npm run data` and commit the updated cache. Without a key, unseen words keep the rule-based reading. To see how one sentence is read and what Jev answers (nothing is written): `scripts/.cache/venv/bin/python scripts/build_sentences.py --sentence "君に会いたい。" --english "I want to see you."`.
+How a kanji reading is chosen, first match wins:
+
+1. `READING_OVERRIDES` in `scripts/build_sentences.py`
+2. [Jev](https://docs.typesafe.ai), when the candidates disagree, using the whole sentence (answers are cached in `scripts/readings-cache.json`)
+3. Sudachi plus a few rules
 
 ## Credits and licence
 
-Code: MIT. Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody) are SIL OFL 1.1, see `public/fonts/LICENSES.txt`. Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. Word meanings in `src/data/gloss`: [JMdict](https://www.edrdg.org/jmdict/edict_doc.html) (EDRDG, CC BY-SA 4.0, via jmdict-simplified) and the English Wiktionary via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0). JLPT levels are worked out from the [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) word lists (MIT, based on tanos.co.uk) with [Sudachi](https://github.com/WorksApplications/SudachiPy); only the resulting level labels are used, no list text is shipped. Interaction design inspired by [Monkeytype](https://monkeytype.com); no Monkeytype code or assets are used.
+- Code: MIT
+- Practice fonts (Noto, Zen Maru Gothic, Gothic A1, Klee One, Yomogi, Nanum Pen Script, Gaegu, Hi Melody): SIL OFL 1.1, see `public/fonts/LICENSES.txt`
+- Sentences and translations: [Tatoeba](https://tatoeba.org), CC BY 2.0 FR
+- Word meanings in `src/data/gloss`: [JMdict](https://www.edrdg.org/jmdict/edict_doc.html) (EDRDG, via jmdict-simplified) and English Wiktionary via [kaikki.org](https://kaikki.org), both CC BY-SA 4.0
+- JLPT levels: worked out from the [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) word lists (MIT, based on tanos.co.uk) with [Sudachi](https://github.com/WorksApplications/SudachiPy). Only the level labels are used, no list text is shipped
+- Interaction design inspired by [Monkeytype](https://monkeytype.com). No Monkeytype code or assets are used
