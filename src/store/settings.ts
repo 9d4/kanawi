@@ -36,7 +36,7 @@ export const DEFAULTS: Settings = {
   theme: 'kanawi',
   source: 'sentences',
   script: 'as-is',
-  mode: 'count',
+  mode: 'time',
   count: 10,
   seconds: 30,
   onMistake: 'continue',
