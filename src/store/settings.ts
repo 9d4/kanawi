@@ -113,6 +113,12 @@ function sanitize(raw: Partial<Record<keyof Settings, unknown>>, themeIds: reado
   return out;
 }
 
+/** A `?l=ko` style link picks the language on arrival, so shared links open in the right one. */
+function linkedLanguage(): Language | undefined {
+  const raw = new URLSearchParams(location.search).get('l')?.toLowerCase();
+  return CHOICES.language.find((l) => l === raw);
+}
+
 const KEY = 'kanawi:settings:v1';
 type Listener = (s: Settings, changed: keyof Settings) => void;
 
@@ -121,7 +127,9 @@ export class SettingsStore {
   private listeners = new Set<Listener>();
 
   constructor(private readonly themeIds: readonly string[]) {
-    this.value = sanitize(readJson<Record<string, unknown>>(KEY, {}), themeIds);
+    const stored = readJson<Record<string, unknown>>(KEY, {});
+    const linked = linkedLanguage();
+    this.value = sanitize(linked ? { ...stored, language: linked } : stored, themeIds);
   }
 
   get(): Readonly<Settings> {
