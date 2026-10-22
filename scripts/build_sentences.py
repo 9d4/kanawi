@@ -13,17 +13,22 @@ A sentence goes in the set of its hardest word: every content word is looked up 
 (scripts/.cache/jlpt/n5.csv .. n1.csv, from github.com/jamsinclair/open-anki-jlpt-decks, MIT, itself based on
 tanos.co.uk). A word in no list counts as N1. Names, numbers and symbols are ignored. Words are found with Sudachi.
 
+Readings come from Sudachi, corrected by a few rules. Where Sudachi, kakasi and the rules disagree, Jev picks the
+reading from the whole sentence when TYPESAFE_API_KEY is set; answers are cached in scripts/readings-cache.json
+(see jev_readings.py). Without a key the cache is used and everything else keeps the rule-based reading.
+
 Usage:
-  python3 -m venv scripts/.cache/venv && scripts/.cache/venv/bin/pip install pykakasi sudachipy sudachidict_core
+  python3 -m venv scripts/.cache/venv && scripts/.cache/venv/bin/pip install pykakasi sudachipy sudachidict_core typesafe-sdk
   scripts/.cache/venv/bin/python scripts/build_sentences.py [--per-set 1000]
 
 Downloads (bz2) into scripts/.cache from https://downloads.tatoeba.org/exports/per_language/.
 Tatoeba sentences are CC BY 2.0 FR, see https://tatoeba.org.
 """
-import argparse, bz2, csv, json, random, re, sys, urllib.request
+import argparse, bz2, csv, itertools, json, random, re, sys, urllib.request
 from pathlib import Path
 
 import pykakasi
+from jev_readings import Resolver
 from sudachipy import dictionary, tokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +40,22 @@ FILES = {
     "links": f"{BASE}/jpn/jpn-eng_links.tsv.bz2",
 }
 PUNCTUATION = re.compile(r"[。、，．！？!?.,「」『』（）()・…~〜:;：；\"“”‘’]+")
+# Words Sudachi reads in a way that is correct but not how people say them in a sentence.
+READING_OVERRIDES = {
+    "私": "わたし",
+    "私達": "わたしたち",
+    "明日": "あした",
+    "日本": "にほん",
+    "米": "こめ",
+    "他": "ほか",
+    "何時": "なんじ",
+    "白髪": "しらが",
+}
+# 何 is なに before these particles and なん elsewhere (何で, 何の, 何時).
+NANI_BEFORE = "をがもかはにや"
+KANA_ONLY = re.compile(r"[ぁ-ゖー]+")
+# Most candidate readings of one run of kanji words that are put to Jev (it takes up to 255; more is not worth it).
+MAX_CHOICES = 8
 KANJI = re.compile(r"[一-鿿々]")
 BAD = re.compile(r"[A-Za-z0-9０-９Ａ-Ｚａ-ｚ「」『』（）()\"“”\[\]|]")
 
@@ -146,18 +167,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-set", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--sentence", help="debug: show how one sentence is read and what Jev says, then exit (nothing is written)")
+    ap.add_argument("--english", default="", help="debug: the translation to give Jev along with --sentence")
+    ap.add_argument("--min-confidence", type=float, default=0.6, help="lowest Jev confidence to trust (see jev_readings.py)")
     args = ap.parse_args()
-
-    jpn = {r[0]: r[2] for r in rows(fetch("jpn")) if len(r) >= 3}
-    eng = {r[0]: r[2] for r in rows(fetch("eng")) if len(r) >= 3}
-    first_translation: dict[str, str] = {}
-    for a, b, *_ in rows(fetch("links")):
-        if a in jpn and b in eng and a not in first_translation:
-            first_translation[a] = eng[b]
 
     kks = pykakasi.kakasi()
     tok = dictionary.Dictionary().create()
     vocab = load_vocab()
+    resolver = Resolver(args.min_confidence, debug=bool(args.sentence))
+    resolved: dict[str, list[str]] = {}
 
     def annotate(orig: str, hira: str) -> str:
         """One word: its kanji with the reading in brackets; kana it shares with its reading stays outside."""
@@ -174,64 +193,82 @@ def main() -> None:
         core, reading = orig[head : len(orig) - tail], hira[head : len(hira) - tail]
         return orig[:head] + (f"[{core}|{reading}]" if core and reading else core) + orig[len(orig) - tail :]
 
-    def split_words(orig: str, hira: str) -> str | None:
-        """Annotates a compound word by word (日本独特 as 日本 and 独特), or None when the word readings do not add up.
+    def reading_of(m, previous, following: str) -> str:
+        """The hiragana reading of one Sudachi word that holds kanji.
 
-        A word alone can be read differently from inside the compound (日本 is にっぽん alone, にほん here), so one
-        word whose reading does not fit gets whatever the others leave over.
+        Sudachi knows the word in its sentence, so it beats kakasi, which reads each chunk alone and gets common
+        words wrong (彼 as か, 君 as くん, 入っ as いっ). Its own habits are corrected here.
         """
-        morphemes = list(tok.tokenize(orig, tokenizer.Tokenizer.SplitMode.A))
-        if len(morphemes) < 2:
-            return None
-        surfaces = [m.surface() for m in morphemes]
+        surface = m.surface()
+        if surface in READING_OVERRIDES:
+            return READING_OVERRIDES[surface]
+        if surface == "方" and previous is not None:
+            # ほう after の, た or an adjective (その方が): "the side"; かた after a verb stem (やり方): "way of".
+            tags = previous.part_of_speech()
+            side = previous.surface() in ("の", "た", "だ") or tags[0] in ("形容詞", "連体詞") or tags[5].startswith(("連体形", "終止形"))
+            return "ほう" if side else "かた"
+        if surface == "何":
+            return "なに" if following[:1] in NANI_BEFORE else "なん"
+        reading = kks_hira(m.reading_form())
+        if reading and KANA_ONLY.fullmatch(reading):
+            return reading
+        return kks_hira("".join(t["hira"] for t in kks.convert(surface)))
 
-        def options(i: int) -> list[str]:
-            """How the word may be read: as kakasi reads it, or as Sudachi does (kana-only words read as written)."""
-            spoken = kks_hira("".join(t["hira"] for t in kks.convert(surfaces[i])))
-            return [spoken, kks_hira(morphemes[i].reading_form())]
+    def readings_for(sentence: str, english: str = "") -> list[str]:
+        """The kana of each Sudachi word of the sentence (the word itself when it holds no kanji).
 
-        readings: list[str | None] = [None] * len(surfaces)
-        front = 0
-        for i in range(len(surfaces)):
-            fit = next((r for r in options(i) if r and hira.startswith(r, front)), None)
-            if fit is None:
-                break
-            readings[i] = fit
-            front += len(fit)
-        back = len(hira)
-        for i in range(len(surfaces) - 1, -1, -1):
-            if readings[i] is not None:
-                break
-            fit = next((r for r in options(i) if r and hira.endswith(r) and back - len(r) >= front), None)
-            if fit is None:
-                break
-            readings[i] = fit
-            back -= len(fit)
-        missing = [i for i, r in enumerate(readings) if r is None]
-        if len(missing) == 1:
-            readings[missing[0]] = hira[front:back]
-        if any(not r for r in readings) or "".join(r or "" for r in readings) != hira:
-            return None
-        return "".join(annotate(surf, r or "") for surf, r in zip(surfaces, readings))
+        A kanji word starts with the rule-based reading. Where Sudachi, kakasi and the rules disagree about a run of
+        kanji words, Jev picks between the candidates from the whole sentence (see jev_readings.py).
+        """
+        if sentence in resolved:
+            return resolved[sentence]
+        morphemes = list(tok.tokenize(sentence, tokenizer.Tokenizer.SplitMode.A))
+        options: list[list[str]] = []
+        for i, m in enumerate(morphemes):
+            surface = m.surface()
+            if not KANJI.search(surface):
+                options.append([surface])
+            elif surface in READING_OVERRIDES:
+                options.append([READING_OVERRIDES[surface]])
+            else:
+                nxt = morphemes[i + 1].surface() if i + 1 < len(morphemes) else ""
+                own = [
+                    reading_of(m, morphemes[i - 1] if i else None, nxt),
+                    kks_hira(m.reading_form()),
+                    kks_hira("".join(t["hira"] for t in kks.convert(surface))),
+                ]
+                options.append(list(dict.fromkeys(r for r in own if r and KANA_ONLY.fullmatch(r))))
+        chosen = [o[0] for o in options]
+        i = 0
+        while i < len(morphemes):
+            if not KANJI.search(morphemes[i].surface()):
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(morphemes) and KANJI.search(morphemes[j + 1].surface()):
+                j += 1
+            combos = {"".join(c): c for c in itertools.islice(itertools.product(*options[i : j + 1]), MAX_CHOICES + 1)}
+            if 1 < len(combos) <= MAX_CHOICES:
+                word = "".join(m.surface() for m in morphemes[i : j + 1])
+                before = "".join(m.surface() for m in morphemes[:i])
+                after = "".join(m.surface() for m in morphemes[j + 1 :])
+                sentences = {
+                    reading: "".join(chosen[:i]) + reading + "".join(chosen[j + 1 :]) for reading in combos
+                }
+                pick = resolver.choose(sentence, english, f"{before}【{word}】{after}", sentences)
+                if pick in combos:
+                    chosen[i : j + 1] = combos[pick]
+            i = j + 1
+        resolved[sentence] = chosen
+        return chosen
 
-    def convert(sentence: str) -> tuple[str, str]:
+    def convert(sentence: str, english: str = "") -> tuple[str, str]:
         """Returns the kana-only text and the original with readings next to each kanji word."""
         kana, annotated = "", ""
-        tokens = []
-        for t in kks.convert(sentence):
-            # kakasi reads 今日は as the greeting こんにちは, but in a sentence it is きょう plus the particle は.
-            if t["orig"] == "今日は":
-                tokens += [{"orig": "今日", "hira": "きょう"}, {"orig": "は", "hira": "は"}]
-            else:
-                tokens.append(t)
-        for t in tokens:
-            orig, hira = t["orig"], t["hira"]
-            if not KANJI.search(orig):
-                kana += orig
-                annotated += orig
-                continue
+        for m, hira in zip(tok.tokenize(sentence, tokenizer.Tokenizer.SplitMode.A), readings_for(sentence, english)):
+            surface = m.surface()
             kana += hira
-            annotated += split_words(orig, hira) or annotate(orig, hira)
+            annotated += annotate(surface, hira) if KANJI.search(surface) else surface
         return kana, annotated
 
     def kks_hira(katakana: str) -> str:
@@ -244,11 +281,9 @@ def main() -> None:
         """
         out, joined = "", ""
         words: list[str] = []
-        for m in tok.tokenize(original, tokenizer.Tokenizer.SplitMode.A):
+        morphemes = list(tok.tokenize(original, tokenizer.Tokenizer.SplitMode.A))
+        for m, k in zip(morphemes, readings_for(original)):
             surface = m.surface()
-            # A word alone can be read differently from the same word in the sentence, so take the reading that fits.
-            readings = [convert(surface)[0], kks_hira(m.reading_form())]
-            k = next((r for r in readings if r and kana.startswith(r, len(joined))), readings[0])
             pos = m.part_of_speech()
             letters = ["n"] * len(k)
             if pos[0] == "助詞":
@@ -272,6 +307,26 @@ def main() -> None:
                 words.append(surface if lemma in ("", surface) else f"{surface}:{lemma}")
         return (out, "|".join(words)) if joined == kana else ("", "")
 
+    def explain(sentence: str, english: str) -> None:
+        """Prints the candidate readings of each kanji word, asks Jev about the disagreements, shows the result."""
+        for m in tok.tokenize(sentence, tokenizer.Tokenizer.SplitMode.A):
+            if KANJI.search(m.surface()):
+                found = [reading_of(m, None, ""), kks_hira(m.reading_form())]
+                print(f"{m.surface()}: rules/Sudachi {' / '.join(dict.fromkeys(found))}")
+        kana, annotated = convert(sentence, english)
+        print(f"kana: {kana}\nruby: {annotated}")
+
+    if args.sentence:
+        explain(args.sentence, args.english)
+        return
+
+    jpn = {r[0]: r[2] for r in rows(fetch("jpn")) if len(r) >= 3}
+    eng = {r[0]: r[2] for r in rows(fetch("eng")) if len(r) >= 3}
+    first_translation: dict[str, str] = {}
+    for a, b, *_ in rows(fetch("links")):
+        if a in jpn and b in eng and a not in first_translation:
+            first_translation[a] = eng[b]
+
     candidates = []
     for sid, original in jpn.items():
         english = first_translation.get(sid)
@@ -282,22 +337,36 @@ def main() -> None:
         candidates.append((original, english))
 
     random.Random(args.seed).shuffle(candidates)
-    pools: dict[int, list[list[str]]] = {n: [] for n in range(1, 6)}
-    seen: set[str] = set()
-    skipped = 0
-    for original, english in candidates:
-        if all(len(p) >= args.per_set for p in pools.values()):
-            break
-        level = sentence_level(original, tok, vocab)
-        if len(pools[level]) >= args.per_set:
-            continue
-        kana, annotated = convert(original)
-        if KANJI.search(kana) or not (8 <= len(kana) <= 42) or kana in seen:
-            continue
-        seen.add(kana)
-        marks, words = marks_for(original, kana)
-        pools[level].append([kana, annotated, english, marks, words])
-        skipped += 0 if marks else 1
+
+    def fill() -> tuple[dict[int, list[list[str]]], int]:
+        pools: dict[int, list[list[str]]] = {n: [] for n in range(1, 6)}
+        seen: set[str] = set()
+        skipped = 0
+        for original, english in candidates:
+            if all(len(p) >= args.per_set for p in pools.values()):
+                break
+            level = sentence_level(original, tok, vocab)
+            if len(pools[level]) >= args.per_set:
+                continue
+            kana, annotated = convert(original, english)
+            if KANJI.search(kana) or not (8 <= len(kana) <= 42) or kana in seen:
+                continue
+            seen.add(kana)
+            marks, words = marks_for(original, kana)
+            pools[level].append([kana, annotated, english, marks, words])
+            skipped += 0 if marks else 1
+        return pools, skipped
+
+    pools, skipped = fill()
+    if resolver.pending:
+        resolver.fetch()
+        resolved.clear()
+        pools, skipped = fill()
+    if resolver.unasked:
+        print(
+            f"{resolver.unasked} ambiguous words use the rule-based reading: set TYPESAFE_API_KEY to ask Jev",
+            file=sys.stderr,
+        )
 
     target = ROOT / "src" / "data" / "sets"
     target.mkdir(parents=True, exist_ok=True)

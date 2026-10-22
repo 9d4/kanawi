@@ -5,3 +5,4 @@ scripts/.cache
 package-lock.json
 src/data/sentences.json
 src/styles/fonts
+scripts/readings-cache.json

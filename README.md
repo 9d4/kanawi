@@ -16,31 +16,23 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # unit tests, including "every sentence is typeable"
 npm run build      # typecheck + production build into dist/
+npm run data       # regenerate the sentence sets (see below)
 ```
+
+In `npm run dev`, `?find=君` practises only sentences containing that text (kanji, kana or English), handy for checking a reading. It is stripped from production builds.
 
 kanawi is an installable PWA and works offline: a service worker (`vite-plugin-pwa`) caches the app, every sentence set and the default font on the first visit. Other fonts are cached when first used, or all at once from settings. A new version waits behind a "reload" toast. App icons are rendered from `design/icon*.svg` with `npm run icons`.
 
-## How it is laid out
+### Sentence data
 
-```
-src/core/     pure logic, no DOM or storage, fully unit-tested
-  kana.ts       kana tables and script conversion
-  romaji.ts     kana text -> typing units with every accepted spelling
-  run.ts        one test: key handling, mistakes, timing
-  stats.ts      kana/min, accuracy, consistency, per-second series
-  drills.ts     generated practice text, weak-kana weighting
-  source.ts     sentence supplier (bank or drills)
-  analytics.ts  summaries over saved results
-  kanastats.ts  per-kana statistics
-src/store/    localStorage persistence (settings, history), never throws
-src/data/     sets/ (the sentence sets, one small file each), themes, chart layouts
-src/ui/       DOM pages (test, stats, settings, about), command palette, chart
-tests/        vitest
-scripts/      build-fonts.mjs trims the @fontsource fonts to the slices the app needs (runs before dev and build)
-scripts/      build_sentences.py (Japanese, split into JLPT levels) and build_korean.py (split into length bands) regenerate the sentence sets from Tatoeba, with grammar marks, word splits and word meanings (JMdict, and the English Wiktionary through kaikki.org, about 200 MB, both cached in `scripts/.cache`) from Sudachi and Kiwi. `npm run data` runs both (needs the venv in the script header plus `pip install kiwipiepy`)
+`npm run data` rebuilds `src/data/sets` and `src/data/gloss` from Tatoeba. Set it up once:
+
+```sh
+python3 -m venv scripts/.cache/venv
+scripts/.cache/venv/bin/pip install pykakasi sudachipy sudachidict_core kiwipiepy typesafe-sdk
 ```
 
-Add a theme: append an entry to `src/data/themes.ts`. Change the sentences: `npm run data` (see the headers of the two scripts), then `npm test` verifies every sentence can be typed.
+Kanji readings come from Sudachi plus a few rules (`READING_OVERRIDES` in `scripts/build_sentences.py` wins over everything). Where the candidates disagree, [Jev](https://docs.typesafe.ai) picks the reading from the whole sentence. Its answers are cached in `scripts/readings-cache.json`, which is committed, so a normal rebuild needs no API key. To ask about new sentences, export `TYPESAFE_API_KEY` (from console.typesafe.ai) before `npm run data` and commit the updated cache. Without a key, unseen words keep the rule-based reading. To see how one sentence is read and what Jev answers (nothing is written): `scripts/.cache/venv/bin/python scripts/build_sentences.py --sentence "君に会いたい。" --english "I want to see you."`.
 
 ## Credits and licence
 

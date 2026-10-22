@@ -8,6 +8,7 @@ import { jamoRoman } from '../../core/hangul';
 import { pronounceKorean, soundReasons, type SoundGroup } from '../../core/korean-sound';
 import { parseRuby } from '../../core/ruby';
 import { createSupplier } from '../../core/source';
+import { debugFilter } from '../../debug';
 import { computeStats, type RunStats } from '../../core/stats';
 import type { Sentence } from '../../core/types';
 import { activeSet, CHOICES, languageLabel, scriptLabel, setLabel, setsOf, SOURCES, type SetId } from '../../store/settings';
@@ -215,7 +216,13 @@ export function testPage(ctx: AppContext): Page {
     run = new Run(
       replay?.length
         ? replaySupplier(replay)
-        : createSupplier({ source: s.source, script: s.script, language: s.language, bank: ctx.bank(), stats: () => history.kanaStats() }),
+        : createSupplier({
+            source: s.source,
+            script: s.script,
+            language: s.language,
+            bank: debugFilter(ctx.bank()),
+            stats: () => history.kanaStats(),
+          }),
       s.mode === 'time' ? { type: 'time', amount: s.seconds } : { type: 'count', amount: s.count },
       s.onMistake,
       s.pronunciation,

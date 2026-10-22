@@ -21,6 +21,15 @@ describe('sentence bank', () => {
 
   it('is not empty', () => expect(entries.length).toBeGreaterThan(100));
 
+  it('reads common words the way they are said, not one kanji at a time', () => {
+    const readings = (word: string): Set<string> =>
+      new Set(entries.flatMap((e) => [...e[1].matchAll(new RegExp(`\\[${word}\\|([^\\]]*)\\]`, 'g'))].map((m) => m[1] as string)));
+    expect(readings('彼')).toEqual(new Set(['かれ']));
+    expect(readings('私')).toEqual(new Set(['わたし']));
+    expect(readings('君').has('きみ')).toBe(true);
+    expect(readings('入').has('いっ')).toBe(false);
+  });
+
   it('reads 今日は as きょう plus the particle, not as the greeting', () => {
     expect(entries.filter((e) => e[1].includes('[今日|こんにち]'))).toEqual([]);
   });
