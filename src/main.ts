@@ -2,6 +2,7 @@ import './styles/main.css';
 import type { BankEntry, Language } from './core/source';
 import { h } from './ui/dom';
 import { mountApp } from './ui/app';
+import { registerOffline } from './pwa';
 
 const root = document.getElementById('app') as HTMLElement;
 
@@ -28,3 +29,4 @@ async function boot(): Promise<void> {
 }
 
 void boot();
+registerOffline();

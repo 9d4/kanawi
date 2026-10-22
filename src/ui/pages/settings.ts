@@ -5,6 +5,7 @@ import { field, segmented } from '../controls';
 import { h, type Page } from '../dom';
 import type { Language } from '../../core/source';
 import { FONT_NOTES, loadFont } from '../fonts';
+import { offlineReady, offlineSupported, planFontDownload } from '../../pwa';
 
 export function settingsPage(ctx: AppContext): Page {
   const { settings, history } = ctx;
@@ -160,6 +161,18 @@ export function settingsPage(ctx: AppContext): Page {
         undefined,
         segmented(CHOICES.fontSize, s.fontSize, (v) => settings.set('fontSize', v)),
       ),
+      ...(offlineSupported
+        ? [
+            h('h2', {}, 'offline'),
+            h(
+              'p',
+              { class: 'muted' },
+              'kanawi works without a connection, and can be installed from your browser menu. Every sentence set and the default font are saved on your first visit. Other fonts are saved the first time you use them.',
+            ),
+            h('div', { class: 'row' }, fontsButton),
+            offlineMessage,
+          ]
+        : []),
       h('h2', {}, 'your data'),
       h('p', { class: 'muted' }, 'Everything stays in this browser. Export a backup to move it to another device.'),
       h(
@@ -172,6 +185,33 @@ export function settingsPage(ctx: AppContext): Page {
       message,
       file,
     );
+  }
+
+  const offlineMessage = h('p', { class: 'muted', role: 'status' });
+  const fontsButton = h('button', { type: 'button', class: 'btn', onClick: () => void saveFonts() }, 'save all fonts for offline');
+  if (offlineSupported) {
+    void offlineReady.then((ready) => {
+      offlineMessage.textContent = ready ? 'Ready to use offline.' : 'Not saved for offline use yet. Reload once online.';
+    });
+  }
+
+  async function saveFonts(): Promise<void> {
+    fontsButton.disabled = true;
+    try {
+      const plan = await planFontDownload();
+      if (!plan.total) {
+        offlineMessage.textContent = 'All fonts are already saved.';
+        return;
+      }
+      const mb = Math.max(1, Math.round(plan.bytes / 1e6));
+      if (!confirm(`Save ${plan.total} font files (about ${mb} MB) for offline use?`)) return;
+      const { failed } = await plan.run((done) => (offlineMessage.textContent = `Saving fonts ${done} of ${plan.total}`));
+      offlineMessage.textContent = failed ? `${failed} files could not be saved. Check your connection and try again.` : 'All fonts saved.';
+    } catch {
+      offlineMessage.textContent = 'Could not reach the font list. Check your connection and try again.';
+    } finally {
+      fontsButton.disabled = false;
+    }
   }
 
   const file = h('input', { type: 'file', accept: 'application/json', hidden: true, onChange: importData });

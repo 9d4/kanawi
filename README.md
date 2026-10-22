@@ -18,7 +18,7 @@ npm test           # unit tests, including "every sentence is typeable"
 npm run build      # typecheck + production build into dist/
 ```
 
-Deploying is any static host. `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages on every push to `main`.
+kanawi is an installable PWA and works offline: a service worker (`vite-plugin-pwa`) caches the app, every sentence set and the default font on the first visit. Other fonts are cached when first used, or all at once from settings. A new version waits behind a "reload" toast. App icons are rendered from `design/icon*.svg` with `npm run icons`.
 
 ## How it is laid out
 

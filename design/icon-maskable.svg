@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+ <!-- Full-bleed version of icon.svg for maskable and Apple icons: the OS crops the corners, so the glyph stays in the middle 80%. -->
+ <style>.cjk { font-family: 'Droid Sans Fallback', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif; }</style>
+ <rect width="512" height="512" fill="#1c1f2a"/>
+ <text x="256" y="336" class="cjk" font-size="240" text-anchor="middle" fill="#f2a65a">か</text>
+</svg>
