@@ -21,6 +21,10 @@ describe('sentence bank', () => {
 
   it('is not empty', () => expect(entries.length).toBeGreaterThan(100));
 
+  it('reads 今日は as きょう plus the particle, not as the greeting', () => {
+    expect(entries.filter((e) => e[1].includes('[今日|こんにち]'))).toEqual([]);
+  });
+
   for (const script of ['as-is', 'hiragana', 'katakana'] as Script[]) {
     it(`every sentence can be typed completely in ${script}, canonical and shortest spellings`, () => {
       const failures: string[] = [];

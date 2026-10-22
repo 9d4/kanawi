@@ -217,7 +217,14 @@ def main() -> None:
     def convert(sentence: str) -> tuple[str, str]:
         """Returns the kana-only text and the original with readings next to each kanji word."""
         kana, annotated = "", ""
+        tokens = []
         for t in kks.convert(sentence):
+            # kakasi reads 今日は as the greeting こんにちは, but in a sentence it is きょう plus the particle は.
+            if t["orig"] == "今日は":
+                tokens += [{"orig": "今日", "hira": "きょう"}, {"orig": "は", "hira": "は"}]
+            else:
+                tokens.append(t)
+        for t in tokens:
             orig, hira = t["orig"], t["hira"]
             if not KANJI.search(orig):
                 kana += orig
