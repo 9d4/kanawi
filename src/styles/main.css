@@ -105,7 +105,7 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 24px 0;
+  padding: 16px 0;
   transition: opacity 0.3s;
 }
 .logo {
@@ -138,7 +138,7 @@ nav a.on {
 main {
   flex: 1;
   width: 100%;
-  padding-bottom: 40px;
+  padding-bottom: 16px;
 }
 footer {
   display: flex;
@@ -147,7 +147,7 @@ footer {
   justify-content: center;
   color: var(--sub);
   font-size: 13px;
-  padding: 20px 0 28px;
+  padding: 12px 0 20px;
   transition: opacity 0.3s;
 }
 body.typing header,
@@ -164,7 +164,7 @@ body.typing .hint {
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  margin: 8px 0 40px;
+  margin: 4px 0 24px;
   transition: opacity 0.3s;
 }
 .seg {
@@ -195,7 +195,7 @@ body.typing .hint {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 12px;
 }
 .live {
   display: flex;
@@ -219,7 +219,7 @@ body.typing .hint {
   font-size: var(--word-size);
   font-family: var(--kana);
   line-height: 1.25;
-  min-height: 3.4em;
+  min-height: 2.7em;
   align-content: flex-start;
   user-select: none;
 }
@@ -465,7 +465,9 @@ body.typing .hint {
 .notice {
   color: var(--error);
   font-size: 14px;
-  min-height: 20px;
+}
+.notice:empty {
+  display: none;
 }
 .restart-row {
   display: flex;
@@ -476,7 +478,7 @@ body.typing .hint {
   border: 0;
   color: var(--sub);
   font-size: 26px;
-  padding: 8px 18px;
+  padding: 4px 18px;
   border-radius: var(--radius);
 }
 .restart:hover,
@@ -1275,7 +1277,7 @@ body.sheet-open {
 }
 
 .notes-slot {
-  min-height: 44px;
+  min-height: 36px;
 }
 .note-chips {
   display: flex;
