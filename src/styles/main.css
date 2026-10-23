@@ -440,27 +440,41 @@ body.typing .hint {
 .bd-meaning {
   color: var(--text);
 }
-.help {
+.help-bubble {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 4;
   display: flex;
-  flex-wrap: wrap;
+  gap: 6px;
   align-items: baseline;
-  justify-content: center;
-  gap: 4px 14px;
-  min-height: 28px;
-  font-size: 15px;
+  margin-top: 1px;
+  transform: translateX(-50%);
   color: var(--sub);
-}
-.help-kana {
-  font-family: var(--kana);
-  color: var(--main);
-  font-size: 20px;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: help-pop 0.14s ease-out;
 }
 .help-keys {
-  font: 18px var(--mono);
-  color: var(--text);
+  font: 700 14px var(--mono);
+  color: var(--main);
+  letter-spacing: 0.04em;
 }
 .help-parts {
   font-family: var(--kana);
+}
+@keyframes help-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-bubble {
+    animation: none;
+  }
 }
 .notice {
   color: var(--error);

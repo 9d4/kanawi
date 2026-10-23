@@ -52,7 +52,7 @@ export function testPage(ctx: AppContext): Page {
     ),
   );
   const notice = h('div', { class: 'notice', role: 'status' });
-  const help = h('div', { class: 'help', 'aria-live': 'polite' });
+  const help = h('div', { class: 'sr-only', 'aria-live': 'polite' });
   const notes = h('div', { class: 'notes-slot' });
   const tip = h('div', { class: 'note-tip', role: 'tooltip' });
   let tipTimer = 0;
@@ -66,9 +66,9 @@ export function testPage(ctx: AppContext): Page {
     { class: 'play' },
     live,
     words,
+    help,
     typed,
     meaning,
-    help,
     notes,
     tip,
     notice,
@@ -474,16 +474,26 @@ export function testPage(ctx: AppContext): Page {
     paintHelp();
   }
 
-  /** After repeated misses on one syllable: what to type for it, and for Hangul which letter is which. */
+  let bubble: HTMLElement | null = null;
+
+  /** After repeated misses on one syllable: what to type for it, and for Hangul which letter is which. Floats above that syllable. */
   function paintHelp(): void {
+    bubble?.remove();
+    bubble = null;
     const unit = settings.get().hints ? run.struggling : null;
     if (!unit) return void help.replaceChildren();
     const letters = unit.parts?.length ? unit.parts.map((p) => `${p.key} ${jamoRoman(p.key)}`).join('  ·  ') : '';
-    help.replaceChildren(
-      h('span', { class: 'help-kana', lang: settings.get().language }, unit.disp),
-      h('span', { class: 'help-keys' }, unit.opts[0] ?? ''),
+    const keys = unit.opts[0] ?? '';
+    help.replaceChildren(`${unit.disp} ${keys} ${letters}`.trim());
+    const host = unitEls[run.units.indexOf(unit)]?.[0];
+    if (!host) return;
+    bubble = h(
+      'span',
+      { class: 'help-bubble', 'aria-hidden': 'true' },
+      h('span', { class: 'help-keys' }, keys),
       ...(letters ? [h('span', { class: 'help-parts', lang: 'ko' }, letters)] : []),
     );
+    host.append(bubble);
   }
 
   const clock = (seconds: number): string => {
