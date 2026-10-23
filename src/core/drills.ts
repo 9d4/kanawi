@@ -5,7 +5,21 @@ import type { KanaStat, Sentence } from './types';
 
 export type Rng = () => number;
 
-const pick = <T>(a: readonly T[], rng: Rng): T => a[Math.floor(rng() * a.length)] as T;
+const decks = new WeakMap<readonly unknown[], unknown[]>();
+
+/** Draws from a shuffled deck of the pool and reshuffles once it runs out, so every item shows up before any repeats. */
+function pick<T>(pool: readonly T[], rng: Rng): T {
+  let deck = decks.get(pool) as T[] | undefined;
+  if (!deck || deck.length === 0) {
+    deck = pool.slice();
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [deck[i], deck[j]] = [deck[j] as T, deck[i] as T];
+    }
+    decks.set(pool, deck);
+  }
+  return deck.pop() as T;
+}
 
 const ALL_HIRAGANA = [...KANA_SETS.basic, ...KANA_SETS.dakuten, ...KANA_SETS.yoon];
 
